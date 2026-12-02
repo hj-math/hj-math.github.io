@@ -171,6 +171,18 @@ body.hasnav{padding-bottom:84px}.bnav{position:fixed;left:0;right:0;bottom:0;z-i
 .stm{font-size:13px;font-weight:700;white-space:nowrap}.stm.ok{color:#188038}.stm.no{color:#9aa0a6;font-weight:600}
 .hwrow .hwl1{gap:3px}.hwrow .hwdue{font-size:12.5px;font-weight:500;color:#80868b}
 .whor{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:18px 6px 4px;font-size:13px;color:#80868b}.whor .link{font-size:12.5px;margin-left:8px}
+.cltab .cct{margin-bottom:10px}
+.clyt{display:block;text-align:center;text-decoration:none;border-radius:12px;background:#e8f0fe;color:#1a4fd0;font-size:16px;font-weight:800;padding:13px}
+.clpdf{display:block;text-decoration:none;margin-top:8px;border-radius:12px;background:#fff;border:1.5px solid #d0d4da;color:#1f2328;font-size:15px;font-weight:700;padding:12px 14px;line-height:1.35;word-break:keep-all}
+.clno{font-size:13px;color:#9aa0a6;text-align:center;padding:6px 0 2px}
+.clrow{padding:12px 2px;border-bottom:1px solid #eef0f2}.clrow:last-child{border-bottom:none}
+.clrow b{display:block;font-size:15px;line-height:1.35;word-break:keep-all}.clrow .cld{font-size:12.5px;color:#80868b}
+.clbs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.clb{text-decoration:none;border-radius:10px;padding:8px 11px;font-size:13.5px;font-weight:800;background:#f1f3f5;color:#1f2328;line-height:1.3;word-break:keep-all}.clb.v{background:#e8f0fe;color:#1a4fd0}.clb.x{background:none;color:#b0b5bb;font-weight:600;padding-left:2px}
+.lk{padding:2px 16px;margin-top:14px}.lkr{display:flex;align-items:center;gap:12px;text-decoration:none;color:#1f2328;padding:13px 0;border-bottom:1px solid #eef0f2}.lkr:last-child{border-bottom:none}
+.lki{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:14px;flex:none}.lki.yt{background:#ff0033;color:#fff}.lki.ph{background:#fee500}
+.lkt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.lkt b{font-size:15px}.lkt b span{font-size:13.5px;color:#667;font-weight:500;margin-left:6px}.lkt .lks{font-size:12.5px;color:#8a8f98}
+.lkg{color:#1a4fd0;font-weight:700;font-size:14px;white-space:nowrap}
 .frhint{font-size:12px;color:#1a4fd0;background:#eef3fd;border-radius:8px;padding:5px 9px;margin:4px 0 2px;display:inline-block}
 .due.past{background:#eef0f2;color:#5f6368}
 .rank.late{font-size:13.5px;color:#80868b;font-weight:600}
@@ -255,7 +267,7 @@ body.hasnav{padding-bottom:84px}.bnav{position:fixed;left:0;right:0;bottom:0;z-i
 <body><div class="wrap" id="app"><div class="center">불러오는 중…</div></div>
 <script>
 window.SHELL = true;
-var SHELL_EXEC = "https://script.google.com/macros/s/AKfycbxjb1lhGBwB_EK6MaEa2hzrxqkjD56IYyRwzgLrKzq2Qv6nVJBbD0pZ1dUdG6jf0qjj/exec", SHELL_VER = "v9_1129-2", SHELL_T0 = Date.now();
+var SHELL_EXEC = "https://script.google.com/macros/s/AKfycbxjb1lhGBwB_EK6MaEa2hzrxqkjD56IYyRwzgLrKzq2Qv6nVJBbD0pZ1dUdG6jf0qjj/exec", SHELL_VER = "v9_1202", SHELL_T0 = Date.now();
 ['pointerdown', 'keydown'].forEach(function (ev) { window.addEventListener(ev, function () { window.__touched = true; }, true); });
 // 새 버전 확인: 구글 응답의 버전(v)이 이 화면 버전과 다르면 → 새 화면을 받아 저장하고 바로 새로 고침
 // (열자마자면 바로, 쓰는 중이면 입력이 날아가지 않게 위에 '새로 고침' 띠만 띄움)
@@ -931,6 +943,7 @@ function showBoot(r, setTab) {
   if (setTab) { S.tab = h5Fresh() ? 'h5' : 'hw'; S.hw = null; H.sel = null; S.autoTab = true; }
   else { h5AutoTab(prevId); if (S.autoTab && S.tab === 'h5' && !H.sel && !h5Fresh()) S.tab = 'hw'; S.autoTab = false; }   // 캐시로 연 탭이 최신 정보와 다르면 맞춤 (학생이 탭을 안 건드렸을 때만)
   S.past = r.past || S.past || [];
+  S.cls = r.cls || S.cls || null;   // v9_1202: 수업 탭
   S.screen = 'app';
 }
 /* 설치 앱(v7): 새 공개 정보가 오면 반·이름 고르는 화면일 때만 다시 그림 */
@@ -974,10 +987,17 @@ function render() {
   if (db) a.appendChild(db);
   if (S.syncing) a.appendChild(h('div', { 'class': 'syncbar', text: '최신 정보 확인 중…' }));
   var hasH5 = !!(H.d && H.d.current);
-  if (TAB_POS === 'bottom') { document.body.classList.add('hasnav'); if (hasH5) a.appendChild(bottomNav()); } else document.body.classList.remove('hasnav');
+  if (TAB_POS === 'bottom') { document.body.classList.add('hasnav'); if (hasH5 || hasCls()) a.appendChild(bottomNav()); } else document.body.classList.remove('hasnav');
   var tabs = TAB_POS === 'top' ? h5Tabs() : null;
   var al = alertCard();
   if (al) a.appendChild(al);
+  if (S.tab === 'cls' && hasCls()) {   // v9_1202: 수업 탭
+    if (tabs) a.appendChild(tabs);
+    var cw = tabs ? h('div', { 'class': 'tabbody cltab' }) : a;
+    clsTab(cw);
+    if (tabs) a.appendChild(cw);
+    return;
+  }
   if (hasH5 && S.tab === 'h5') {
     if (tabs) a.appendChild(tabs);
     var wrap = tabs ? h('div', { 'class': 'tabbody' }) : a;
@@ -1084,18 +1104,22 @@ function h5Full() { return H.d.title === 'H5' ? 'H5 하이파이브' : H.d.title
 function h5Badge() { var c = H.d && H.d.current; return c && !c.submitted ? h('span', { 'class': 'nbadge', text: '!' }) : null; }
 function goTab(t) { return function () { S.autoTab = false; if (S.tab === t) { if (t === 'hw') S.hw = null; else H.sel = null; } S.tab = t; render(); window.scrollTo(0, 0); }; }   // v9: 지금 탭을 또 누르면 목록으로
 /** v9: 위쪽 폴더 탭 (고른 탭만 하얗게 이어짐, 상태는 빨간 배지) */
+function hasCls() { return !!(S.cls && ((S.cls.list && S.cls.list.length) || S.cls.yt || S.cls.tel)); }   // v9_1202
 function h5Tabs() {
-  if (!H.d || !H.d.current) return null;
+  var h5 = !!(H.d && H.d.current), cl = hasCls();
+  if (!h5 && !cl) return null;
   return h('div', { 'class': 'ftabs' }, [
     h('button', { 'class': S.tab === 'hw' ? 'on' : '', onclick: goTab('hw') }, [h('span', { 'class': 'fe', text: '✋' }), document.createTextNode('숙제 질문')]),
-    h('button', { 'class': S.tab === 'h5' ? 'on' : '', onclick: goTab('h5') }, [h('img', { src: H5_ICON, alt: '' }), document.createTextNode(h5Full()), h5Badge()])
+    h5 ? h('button', { 'class': S.tab === 'h5' ? 'on' : '', onclick: goTab('h5') }, [h('img', { src: H5_ICON, alt: '' }), document.createTextNode(cl ? 'H5' : h5Full()), h5Badge()]) : null,
+    cl ? h('button', { 'class': S.tab === 'cls' ? 'on' : '', onclick: goTab('cls') }, [h('span', { 'class': 'fe', text: '📺' }), document.createTextNode('수업')]) : null
   ]);
 }
 /** v9: 아래 메뉴 (카톡처럼 화면 맨 아래 고정) */
 function bottomNav() {
   return h('div', { 'class': 'bnav' }, [
     h('button', { 'class': S.tab === 'hw' ? 'on' : '', onclick: goTab('hw') }, [h('span', { 'class': 'fe', text: '✋' }), h('span', { text: '숙제 질문' })]),
-    h('button', { 'class': S.tab === 'h5' ? 'on' : '', onclick: goTab('h5') }, [h('span', { 'class': 'ni' }, [h('img', { src: H5_ICON, alt: '' }), h5Badge()]), h('span', { text: h5Full() })])
+    H.d && H.d.current ? h('button', { 'class': S.tab === 'h5' ? 'on' : '', onclick: goTab('h5') }, [h('span', { 'class': 'ni' }, [h('img', { src: H5_ICON, alt: '' }), h5Badge()]), h('span', { text: h5Full() })]) : null,
+    hasCls() ? h('button', { 'class': S.tab === 'cls' ? 'on' : '', onclick: goTab('cls') }, [h('span', { 'class': 'fe', text: '📺' }), h('span', { text: '수업' })]) : null
   ]);
 }
 /** v9: 알림 줄 (H5 시험이 있거나 안 낸 시험이 있을 때만). 누르면 H5로 */
@@ -1134,6 +1158,36 @@ function whoRow(h5) {   // v9: 내 정보 바꾸기는 목록 맨 아래 (숙제
       h('button', { 'class': 'link', text: '이름 바꾸기', onclick: logout })
     ])
   ]);
+}
+/** v9_1202: 수업 탭 — 최근 수업(영상 + 자료 한 줄씩) · 이전 수업(짧은 이름) · 유튜브·연락처 */
+function clsTab(a) {
+  var c = S.cls || {}, L = c.list || [];
+  function ln(cls, url, text) { return h('a', { 'class': cls, href: url, target: '_blank', rel: 'noopener', text: text }); }
+  if (L.length) {
+    var r = L[0];
+    a.appendChild(h('div', { 'class': 'lblx', text: '지난 수업' }));
+    a.appendChild(h('div', { 'class': 'card curc' }, [
+      h('div', { 'class': 'cc1' }, [h('span', { 'class': 'cctag', text: '최근 수업' }), h('span', { 'class': 'ccdate', text: r.date })]),
+      h('div', { 'class': 'cct', text: r.title }),
+      r.yt ? ln('clyt', r.yt, '▶ 수업 영상') : h('div', { 'class': 'clno', text: '이 수업은 영상이 없어요' })
+    ].concat(r.files.map(function (x) { return ln('clpdf', x.url, '📄 ' + x.name); }))));
+    if (L.length > 1) {
+      a.appendChild(h('div', { 'class': 'lblx', text: '이전 수업' }));
+      a.appendChild(h('div', { 'class': 'card' }, L.slice(1).map(function (x) {
+        return h('div', { 'class': 'clrow' }, [
+          h('b', { text: x.title }), h('span', { 'class': 'cld', text: x.date }),
+          h('div', { 'class': 'clbs' }, [x.yt ? ln('clb v', x.yt, '▶ 영상') : h('span', { 'class': 'clb x', text: '영상 없음' })]
+            .concat(x.files.map(function (y) { return ln('clb', y.url, '📄 ' + (x.files.length > 1 ? y.short : '자료')); })))
+        ]);
+      })));
+    }
+  } else a.appendChild(h('div', { 'class': 'card' }, [h('div', { 'class': 'cls', text: '아직 올라온 수업 자료가 없어요.' })]));
+  var lk = [];
+  if (c.yt) lk.push(h('a', { 'class': 'lkr', href: c.yt, target: '_blank', rel: 'noopener' }, [h('span', { 'class': 'lki yt', text: '▶' }),
+    h('span', { 'class': 'lkt' }, [h('b', {}, [document.createTextNode('유튜브'), h('span', { text: c.ytName || '' })]), h('span', { 'class': 'lks', text: '지난 수업 영상을 볼 수 있어요' })]), h('span', { 'class': 'lkg', text: '열기 ›' })]));
+  if (c.tel) lk.push(h('a', { 'class': 'lkr', href: c.vcf || ('tel:' + c.tel), target: '_blank', rel: 'noopener' }, [h('span', { 'class': 'lki ph', text: '📞' }),
+    h('span', { 'class': 'lkt' }, [h('b', {}, [document.createTextNode('연락처'), h('span', { text: c.tel })]), h('span', { 'class': 'lks', text: '저장하고 카톡으로 질문해요' })]), h('span', { 'class': 'lkg', text: '저장 ›' })]));
+  if (lk.length) a.appendChild(h('div', { 'class': 'card lk' }, lk));
 }
 function hwList(a) {
   var al = h5Alert(); if (al) a.appendChild(al);
