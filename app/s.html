@@ -175,10 +175,10 @@ body.hasnav{padding-bottom:84px}.bnav{position:fixed;left:0;right:0;bottom:0;z-i
 .clyt+.clyt{margin-top:8px}.clyt{display:block;text-align:center;text-decoration:none;border-radius:12px;background:#e8f0fe;color:#1a4fd0;font-size:16px;font-weight:800;padding:13px}
 .clpdf{display:block;text-decoration:none;margin-top:8px;border-radius:12px;background:#fff;border:1.5px solid #d0d4da;color:#1f2328;font-size:15px;font-weight:700;padding:12px 14px;line-height:1.35;word-break:keep-all}
 .clno{font-size:13px;color:#9aa0a6;text-align:center;padding:6px 0 2px}
-.clrow{padding:12px 2px;border-bottom:1px solid #eef0f2}.clrow:last-child{border-bottom:none}
-.clrow b{display:block;font-size:16px;font-weight:800;color:#1f2328;line-height:1.35}.clrow .cld{font-size:12.5px;color:#80868b}
-.clbs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.clb{text-decoration:none;border-radius:10px;padding:8px 11px;font-size:13.5px;font-weight:800;background:#f1f3f5;color:#1f2328;line-height:1.3;word-break:keep-all}.clb.v{background:#e8f0fe;color:#1a4fd0}.clb.x{background:none;color:#b0b5bb;font-weight:600;padding-left:2px}
+.clrow{display:flex;align-items:flex-start;gap:10px;padding:9px 2px;border-bottom:1px solid #eef0f2}.clrow:last-child{border-bottom:none}
+.clrow b{flex:0 0 66px;font-size:14.5px;font-weight:800;color:#1f2328;line-height:1.3;padding-top:6px}.clmore{display:block;width:100%;border:none;background:none;font-family:inherit;color:#1a73e8;font-size:13.5px;font-weight:700;padding:10px 0 4px;cursor:pointer}.clrow .cld{font-size:12.5px;color:#80868b}
+.clbs{flex:1;display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.clb{text-decoration:none;border-radius:9px;padding:6px 9px;font-size:13px;font-weight:800;background:#f1f3f5;color:#1f2328;line-height:1.3;word-break:keep-all}.clb.v{background:#e8f0fe;color:#1a4fd0}.clb.x{background:none;color:#b0b5bb;font-weight:600;padding-left:2px}
 .lk{padding:2px 16px;margin-top:14px}.lkr{display:flex;align-items:center;gap:12px;text-decoration:none;color:#1f2328;padding:13px 0;border-bottom:1px solid #eef0f2}.lkr:last-child{border-bottom:none}
 .lki{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:14px;flex:none}.lki.yt{background:#ff0033;color:#fff}.lki.ph{background:#fee500}
 .lkt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.lkt b{font-size:15px}.lkt b span{font-size:13.5px;color:#667;font-weight:500;margin-left:6px}.lkt .lks{font-size:12.5px;color:#8a8f98}
@@ -267,7 +267,7 @@ body.hasnav{padding-bottom:84px}.bnav{position:fixed;left:0;right:0;bottom:0;z-i
 <body><div class="wrap" id="app"><div class="center">불러오는 중…</div></div>
 <script>
 window.SHELL = true;
-var SHELL_EXEC = "https://script.google.com/macros/s/AKfycbxjb1lhGBwB_EK6MaEa2hzrxqkjD56IYyRwzgLrKzq2Qv6nVJBbD0pZ1dUdG6jf0qjj/exec", SHELL_VER = "v9_1203", SHELL_T0 = Date.now();
+var SHELL_EXEC = "https://script.google.com/macros/s/AKfycbxjb1lhGBwB_EK6MaEa2hzrxqkjD56IYyRwzgLrKzq2Qv6nVJBbD0pZ1dUdG6jf0qjj/exec", SHELL_VER = "v9_1204", SHELL_T0 = Date.now();
 ['pointerdown', 'keydown'].forEach(function (ev) { window.addEventListener(ev, function () { window.__touched = true; }, true); });
 // 새 버전 확인: 구글 응답의 버전(v)이 이 화면 버전과 다르면 → 새 화면을 받아 저장하고 바로 새로 고침
 // (열자마자면 바로, 쓰는 중이면 입력이 날아가지 않게 위에 '새로 고침' 띠만 띄움)
@@ -1165,20 +1165,22 @@ function clsTab(a) {
   function ln(cls, url, text) { return h('a', { 'class': cls, href: url, target: '_blank', rel: 'noopener', text: text }); }
   if (L.length) {
     var r = L[0];
-    a.appendChild(h('div', { 'class': 'lblx', text: '지난 수업' }));
     a.appendChild(h('div', { 'class': 'card curc' }, [
       h('div', { 'class': 'cc1' }, [h('span', { 'class': 'cctag', text: '최근 수업' })]),
       h('div', { 'class': 'cct', text: r.date }),
     ].concat((r.yts || []).length ? r.yts.map(function (u, i) { return ln('clyt', u, '▶ 수업 영상' + (r.yts.length > 1 ? ' ' + (i + 1) : '')); }) : [h('div', { 'class': 'clno', text: '이 수업은 영상이 없어요' })]).concat(r.files.map(function (x) { return ln('clpdf', x.url, '📄 ' + x.name); }))));
     if (L.length > 1) {
       a.appendChild(h('div', { 'class': 'lblx', text: '이전 수업' }));
-      a.appendChild(h('div', { 'class': 'card' }, L.slice(1).map(function (x) {
+      var prev = L.slice(1), shown = S.clsAll ? prev : prev.slice(0, 3);   /* v9_1204: 이전 수업은 한 줄씩, 최근 3개만 (나머지는 더 보기) */
+      var pc = h('div', { 'class': 'card' }, shown.map(function (x) {
         return h('div', { 'class': 'clrow' }, [
           h('b', { text: x.date }),
-          h('div', { 'class': 'clbs' }, ((x.yts || []).length ? x.yts.map(function (u, i) { return ln('clb v', u, '▶ 영상' + (x.yts.length > 1 ? ' ' + (i + 1) : '')); }) : [h('span', { 'class': 'clb x', text: '영상 없음' })])
+          h('div', { 'class': 'clbs' }, (x.yts || []).map(function (u, i) { return ln('clb v', u, '▶ 영상' + (x.yts.length > 1 ? ' ' + (i + 1) : '')); })
             .concat(x.files.map(function (y) { return ln('clb', y.url, '📄 ' + (y.short || y.name)); })))
         ]);
-      })));
+      }));
+      if (prev.length > 3) pc.appendChild(h('button', { 'class': 'clmore', text: S.clsAll ? '접기 ▴' : '지난 수업 더 보기 (' + (prev.length - 3) + ') ▾', onclick: function () { S.clsAll = !S.clsAll; render(); } }));
+      a.appendChild(pc);
     }
   } else a.appendChild(h('div', { 'class': 'card' }, [h('div', { 'class': 'cls', text: '아직 올라온 수업 자료가 없어요.' })]));
   var lk = [];
