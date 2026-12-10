@@ -267,7 +267,7 @@ body.hasnav{padding-bottom:84px}.bnav{position:fixed;left:0;right:0;bottom:0;z-i
 <body><div class="wrap" id="app"><div class="center">불러오는 중…</div></div>
 <script>
 window.SHELL = true;
-var SHELL_EXEC = "https://script.google.com/macros/s/AKfycbxjb1lhGBwB_EK6MaEa2hzrxqkjD56IYyRwzgLrKzq2Qv6nVJBbD0pZ1dUdG6jf0qjj/exec", SHELL_VER = "v9_1204-2", SHELL_T0 = Date.now();
+var SHELL_EXEC = "https://script.google.com/macros/s/AKfycbxjb1lhGBwB_EK6MaEa2hzrxqkjD56IYyRwzgLrKzq2Qv6nVJBbD0pZ1dUdG6jf0qjj/exec", SHELL_VER = "v9_1204-3", SHELL_T0 = Date.now();
 ['pointerdown', 'keydown'].forEach(function (ev) { window.addEventListener(ev, function () { window.__touched = true; }, true); });
 // 새 버전 확인: 구글 응답의 버전(v)이 이 화면 버전과 다르면 → 새 화면을 받아 저장하고 바로 새로 고침
 // (열자마자면 바로, 쓰는 중이면 입력이 날아가지 않게 위에 '새로 고침' 띠만 띄움)
@@ -1186,8 +1186,8 @@ function clsTab(a) {
   var lk = [];
   if (c.yt) lk.push(h('a', { 'class': 'lkr', href: c.yt, target: '_blank', rel: 'noopener' }, [h('span', { 'class': 'lki yt', text: '▶' }),
     h('span', { 'class': 'lkt' }, [h('b', {}, [document.createTextNode('유튜브'), h('span', { text: c.ytName || '' })]), h('span', { 'class': 'lks', text: '지난 수업 영상을 볼 수 있어요' })]), h('span', { 'class': 'lkg', text: '열기 ›' })]));
-  var isAnd = /Android/i.test(navigator.userAgent), telN = String(c.tel || '').replace(/[^0-9+]/g, '');   /* v9_1204-2: 안드로이드는 연락처 앱 '새 연락처' 화면(이름·번호 채움), 안 되면 연락처 파일 */
-  var telHref = isAnd && telN ? 'intent:#Intent;action=android.intent.action.INSERT;type=vnd.android.cursor.dir/contact;S.name=' + encodeURIComponent(c.telName || '') + ';S.phone=' + telN + (c.vcf ? ';S.browser_fallback_url=' + encodeURIComponent(c.vcf) : '') + ';end' : (c.vcf || ('tel:' + telN));
+  var isAnd = /Android/i.test(navigator.userAgent), telN = String(c.tel || '').replace(/[^0-9+]/g, '');   /* v9_1204-3: 안드로이드는 전화 앱에 번호가 찍힌 채로 (연락처에 추가는 학생이), 그 밖에는 연락처 파일 */
+  var telHref = isAnd && telN ? 'tel:' + telN : (c.vcf || ('tel:' + telN));
   if (c.tel) lk.push(h('a', { 'class': 'lkr', href: telHref, target: isAnd ? '_top' : '_blank', rel: 'noopener' }, [h('span', { 'class': 'lki ph', text: '📞' }),
     h('span', { 'class': 'lkt' }, [h('b', {}, [document.createTextNode('연락처'), h('span', { text: c.tel })]), h('span', { 'class': 'lks', text: '저장하고 카톡으로 질문해요' })]), h('span', { 'class': 'lkg', text: '저장 ›' })]));
   if (lk.length) a.appendChild(h('div', { 'class': 'card lk' }, lk));
