@@ -1,67 +1,52 @@
 {
- "v": "2026-12-18b",
- "note": "칸 이름 → 그림 파일(확장자 없으면 .webp). 여러 장이면 날마다 돌아가며 보여 줌. f_ = 달밤 마을 친구",
+ "v": "2026-12-18d",
+ "note": "칸 이름 → 그림 파일(확장자 없으면 .webp). 여러 장이면 날마다 돌아가며 보여 줌",
  "slots": {
   "login": [
    "duo_stand"
   ],
   "names": [
-   "duo_stand",
-   "duo_hug"
+   "duo_stand"
   ],
   "hw": [
-   "rabbit_board",
-   "otter_read",
-   "rabbit_write",
-   "rabbit_idea",
-   "f_frog",
-   "f_owl"
+   "otter_study",
+   "rabbit_read",
+   "otter_point"
   ],
   "hwdone": [
-   "rabbit_happy",
-   "duo_hug",
-   "duo_proud",
-   "otter_star",
-   "f_hedgehog"
+   "otter_cheer",
+   "rabbit_cheer",
+   "otter_thumb"
   ],
   "hwold": [
-   "rabbit_moon",
-   "otter_read",
-   "f_firefly"
+   "rabbit_read",
+   "otter_study"
   ],
   "h5go": [
-   "otter_circle",
-   "rabbit_key",
-   "duo_ox",
-   "f_magpie"
+   "otter_compass",
+   "rabbit_point",
+   "otter_point"
   ],
   "h5wait": [
-   "rabbit_moon"
+   "rabbit_sleepy"
   ],
   "r5": [
-   "duo_cheer",
-   "otter_trophy",
-   "duo_proud"
+   "duo_highfive"
   ],
   "r4": [
-   "otter_star",
-   "rabbit_happy",
-   "rabbit_idea"
+   "otter_thumb",
+   "rabbit_point"
   ],
   "r3": [
-   "duo_detective",
-   "rabbit_write",
-   "otter_what"
+   "rabbit_search"
   ],
   "rlow": [
-   "otter_sweat",
-   "duo_sweat",
-   "rabbit_droop"
+   "otter_worried",
+   "rabbit_wonder"
   ],
   "cls": [
-   "otter_read",
-   "rabbit_board",
-   "f_owl"
+   "otter_study",
+   "rabbit_read"
   ]
  }
 }
