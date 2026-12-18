@@ -1,50 +1,69 @@
 {
- "v": "2026-12-18d",
+ "v": "2026-12-18e",
  "note": "칸 이름 → 그림 파일(확장자 없으면 .webp). 여러 장이면 날마다 돌아가며 보여 줌",
  "slots": {
   "login": [
+   "n_duo_thumbs",
    "duo_stand"
   ],
   "names": [
-   "duo_stand"
+   "n_duo_thumbs",
+   "duo_stand",
+   "n_duo_highfive"
   ],
   "hw": [
+   "n_rabbit_wave",
    "otter_study",
+   "f_owl",
    "rabbit_read",
+   "f_raccoon",
    "otter_point"
   ],
   "hwdone": [
+   "n_rabbit_cheer",
    "otter_cheer",
-   "rabbit_cheer",
-   "otter_thumb"
+   "f_firefly",
+   "otter_thumb",
+   "rabbit_cheer"
   ],
   "hwold": [
+   "n_otter_read",
    "rabbit_read",
-   "otter_study"
+   "f_hedgehog"
   ],
   "h5go": [
    "otter_compass",
+   "f_frog",
    "rabbit_point",
+   "f_magpie",
    "otter_point"
   ],
   "h5wait": [
    "rabbit_sleepy"
   ],
   "r5": [
-   "duo_highfive"
+   "n_duo_highfive",
+   "duo_highfive",
+   "n_duo_thumbs"
   ],
   "r4": [
+   "n_rabbit_cheer",
    "otter_thumb",
    "rabbit_point"
   ],
   "r3": [
-   "rabbit_search"
+   "n_duo_thumbs",
+   "rabbit_search",
+   "f_hedgehog"
   ],
   "rlow": [
+   "n_otter_think",
    "otter_worried",
    "rabbit_wonder"
   ],
   "cls": [
+   "n_otter_read",
+   "f_owl",
    "otter_study",
    "rabbit_read"
   ]
