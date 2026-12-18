@@ -218,6 +218,26 @@ body.hasnav{padding-bottom:84px}.bnav{position:fixed;left:0;right:0;bottom:0;z-i
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .chip{font-size:14px;background:#fff;border:1px solid #d0d4da;border-radius:999px;padding:5px 11px}
 .nickin{width:100%;margin-top:12px;border:1px solid #d0d4da;border-radius:10px;padding:12px;font-size:18px;font-family:inherit;text-align:center}
+/* v9_1218: 마스코트·디자인 */
+body{background:#f4f6fb}
+.card{box-shadow:0 1px 3px rgba(31,35,40,.06)}
+.masc{display:block;object-fit:contain;pointer-events:none;-webkit-user-select:none;user-select:none}
+.mlog{height:104px;margin:-4px auto 6px}
+.mban{display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#fff8e8,#eef4ff);border-radius:16px;padding:8px 12px 8px 6px;margin-bottom:12px;min-height:96px}
+.mban .masc{width:86px;height:92px;flex:none}
+.mbub{flex:1;min-width:0;position:relative;background:#fff;border-radius:14px;padding:10px 12px;box-shadow:0 1px 3px rgba(31,35,40,.08)}
+.mbub::before{content:'';position:absolute;left:-7px;top:50%;margin-top:-7px;border:7px solid transparent;border-right-color:#fff;border-left:0}
+.mbub b{display:block;font-size:15px;font-weight:800;color:#1f2328;line-height:1.35;word-break:keep-all}
+.mbub span{display:block;font-size:13px;color:#5f6368;margin-top:3px;line-height:1.45;word-break:keep-all}
+.mres{display:flex;align-items:center;gap:8px;margin-top:12px}
+.mres .masc{width:92px;height:96px;flex:none}
+.mres .cheer{flex:1;margin:0;text-align:left;background:#eef3fe;color:#1a3f9e;border-radius:14px;padding:10px 12px;position:relative}
+.mres .cheer::before{content:'';position:absolute;left:-7px;top:50%;margin-top:-7px;border:7px solid transparent;border-right-color:#eef3fe;border-left:0}
+.mres.full{flex-direction:column;gap:4px}.mres.full .masc{width:auto;height:150px}
+.mres.full .cheer{text-align:center;width:100%;background:#fff6dc;color:#7a5600}.mres.full .cheer::before{display:none}
+.mnm{display:flex;justify-content:center;margin:-2px 0 6px}.mnm .masc{height:92px}
+@keyframes mpop{0%{transform:scale(.85);opacity:0}60%{transform:scale(1.04);opacity:1}100%{transform:scale(1)}}
+.masc.pop{animation:mpop .45s ease-out both}
 
 .mx{display:inline-flex;align-items:center;font-size:20px;line-height:1.25;vertical-align:middle}
 .mp{display:inline-flex;align-items:center;white-space:pre}
@@ -267,7 +287,7 @@ body.hasnav{padding-bottom:84px}.bnav{position:fixed;left:0;right:0;bottom:0;z-i
 <body><div class="wrap" id="app"><div class="center">불러오는 중…</div></div>
 <script>
 window.SHELL = true;
-var SHELL_EXEC = "https://script.google.com/macros/s/AKfycbxjb1lhGBwB_EK6MaEa2hzrxqkjD56IYyRwzgLrKzq2Qv6nVJBbD0pZ1dUdG6jf0qjj/exec", SHELL_VER = "v9_1204-3", SHELL_T0 = Date.now();
+var SHELL_EXEC = "https://script.google.com/macros/s/AKfycbxjb1lhGBwB_EK6MaEa2hzrxqkjD56IYyRwzgLrKzq2Qv6nVJBbD0pZ1dUdG6jf0qjj/exec", SHELL_VER = "v9_1218", SHELL_T0 = Date.now();
 ['pointerdown', 'keydown'].forEach(function (ev) { window.addEventListener(ev, function () { window.__touched = true; }, true); });
 // 새 버전 확인: 구글 응답의 버전(v)이 이 화면 버전과 다르면 → 새 화면을 받아 저장하고 바로 새로 고침
 // (열자마자면 바로, 쓰는 중이면 입력이 날아가지 않게 위에 '새로 고침' 띠만 띄움)
@@ -786,6 +806,7 @@ function renderNames() {
     grid.appendChild(h('button', { 'class': 'nb', text: n, onclick: function () { pickName(n); } }));
   });
   a.appendChild(h('div', { 'class': 'card' }, [
+    h('div', { 'class': 'mnm' }, [mascImg('names')]),
     h('div', { 'class': 'lbl', text: '내 이름을 눌러 주세요' }),
     h('div', { 'class': 'cls', text: SHARED ? '이름을 누르고 비밀번호 4자리를 넣으세요. 공용 기기라 다음 사람에게 내 기록이 남지 않아요.' : '이름을 누르고 비밀번호 4자리를 넣으면, 이 기기에서는 다음부터 자동으로 들어가요.' }),
     grid,
@@ -834,6 +855,7 @@ function pinRender() {
     : P.mode === 'change' ? '바꾸면 다른 기기에서는 새 비밀번호를 다시 넣어야 해요.'
     : '한 번 입력하면 이 기기에서는 매번 입력하지 않아도 돼요.\n까먹었으면 선생님께 물어보세요.';
   var kids = [
+    mascImg('login', 'mlog'),
     h('div', { 'class': 'cls', text: S.d.className }),
     h('div', { 'class': 'pname', text: P.name }),
     h('div', { 'class': 'pintit', text: pinTitle() }),
@@ -1100,6 +1122,38 @@ function h5Head(t, suffix) {
 /** 숙제 질문 | H5 탭. 시작한 H5가 한 번이라도 있을 때만 보임. 안 낸 H5가 있으면 빨간 점 */
 /* v8_1127-4: 이름 'H5 하이파이브' (설정 시트 이름이 H5일 때), 아이콘은 앱 아이콘 */
 var H5_ICON = window.SHELL ? '../icon-192.png' : 'https://hj-math.github.io/icon-192.png';
+/* v9_1218: 마스코트 — 그림 목록(m/list.json)은 GitHub에서 받음. 칸마다 여러 장이면 날마다 바뀜 */
+var MASC_BASE = window.SHELL ? '../m/' : (/^(localhost|127[.])/.test(location.hostname) ? '/m/' : 'https://hj-math.github.io/m/');
+var MASC_DEF = { login: ['duo_stand'], names: ['duo_stand'], hw: ['otter_study', 'rabbit_read', 'otter_point'], hwdone: ['otter_cheer', 'rabbit_cheer', 'otter_thumb'], hwold: ['rabbit_read', 'otter_study'],
+  h5go: ['otter_compass', 'rabbit_point', 'otter_point'], h5wait: ['rabbit_sleepy'], r5: ['duo_highfive'], r4: ['otter_thumb', 'rabbit_point'], r3: ['rabbit_search'], rlow: ['otter_worried', 'rabbit_wonder'], cls: ['otter_study', 'rabbit_read'] };
+var MASC = MASC_DEF;
+try { var mj = JSON.parse(lsGet('h5_masc') || 'null'); if (mj && mj.slots) MASC = mj.slots; } catch (e) {}
+function mascLoad() {
+  try { fetch(MASC_BASE + 'list.json?nosw=1&t=' + Math.floor(Date.now() / 36e5)).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j && j.slots) { MASC = j.slots; lsSet('h5_masc', JSON.stringify(j)); } }).catch(function () {}); } catch (e) {}
+}
+function mascDay() { return Math.floor((Date.now() + 9 * 36e5) / 864e5); }
+function mascPick(slot) {
+  var L = (MASC && MASC[slot]) || MASC_DEF[slot] || [];
+  if (!L.length) return null;
+  var k = 0; for (var i = 0; i < slot.length; i++) k = (k * 31 + slot.charCodeAt(i)) % 997;
+  return L[(mascDay() + k) % L.length];
+}
+function mascImg(slot, cls) {
+  var n = mascPick(slot); if (!n) return null;
+  var im = h('img', { 'class': 'masc ' + (cls || ''), src: MASC_BASE + n + (n.indexOf('.') >= 0 ? '' : '.webp'), alt: '' });
+  im.onerror = function () { im.style.display = 'none'; };
+  return im;
+}
+function mascBan(slot, title, sub) {
+  var im = mascImg(slot); if (!im) return null;
+  return h('div', { 'class': 'mban' }, [im, h('div', { 'class': 'mbub' }, [h('b', { text: title }), sub ? h('span', { text: sub }) : null])]);
+}
+function callName() { var n = String(S.name || ''); return /^[가-힣]{3}$/.test(n) ? n.slice(1) : n; }
+function hello() {
+  var hr = new Date(Date.now() + 9 * 36e5).getUTCHours();
+  return hr >= 5 && hr < 11 ? '좋은 아침' : hr < 17 ? '안녕' : hr < 23 ? '오늘도 수고했어' : '늦게까지 고생 많아';
+}
+mascLoad();
 function h5Full() { return H.d.title === 'H5' ? 'H5 하이파이브' : H.d.title; }
 function h5Badge() { var c = H.d && H.d.current; return c && !c.submitted ? h('span', { 'class': 'nbadge', text: '!' }) : null; }
 function goTab(t) { return function () { S.autoTab = false; if (S.tab === t) { if (t === 'hw') S.hw = null; else H.sel = null; } S.tab = t; render(); window.scrollTo(0, 0); }; }   // v9: 지금 탭을 또 누르면 목록으로
@@ -1162,6 +1216,8 @@ function whoRow(h5) {   // v9: 내 정보 바꾸기는 목록 맨 아래 (숙제
 /** v9_1202: 수업 탭 — 최근 수업(영상 + 자료 한 줄씩) · 이전 수업(짧은 이름) · 유튜브·연락처 */
 function clsTab(a) {
   var c = S.cls || {}, L = c.list || [];
+  var mb = mascBan('cls', '수업 영상·자료는 여기 있어요 📚', L.length ? '최근 수업부터 보여 줘요. 복습할 때 열어 보세요.' : '수업 자료가 올라오면 여기에 모여요.');
+  if (mb) a.appendChild(mb);
   function ln(cls, url, text) { return h('a', { 'class': cls, href: url, target: '_blank', rel: 'noopener', text: text }); }
   if (L.length) {
     var r = L[0];
@@ -1195,6 +1251,10 @@ function clsTab(a) {
 function hwList(a) {
   var al = h5Alert(); if (al) a.appendChild(al);
   var r = S.d.round, go = function (id) { return function () { S.hw = id; render(); window.scrollTo(0, 0); }; };
+  var mb = r.overdue ? mascBan('hwold', callName() + ', ' + hello() + '!', '다음 숙제가 올라오면 여기에서 질문할 수 있어요.')
+    : S.saved ? mascBan('hwdone', '숙제 제출 완료! 👍', '질문은 수업 시간에 같이 풀어 보자. 고칠 게 있으면 다시 내도 돼요.')
+    : mascBan('hw', callName() + ', ' + hello() + '!', '숙제하다 막힌 문제가 있으면 번호만 눌러서 남겨 줘.');
+  if (mb) a.appendChild(mb);
   a.appendChild(h('div', { 'class': 'lblx', text: '이번 숙제' }));
   a.appendChild(curCard({ tag: r.overdue ? '마감' : '진행 중', tagCls: r.overdue ? 'old' : '', date: r.due || '', done: !!S.saved, alt: r.overdue,
     title: r.parts.map(function (p) { return p.label + ' ' + (p.rt || p.from + '~' + p.to) + '번'; }).join(', '),
@@ -1437,7 +1497,8 @@ function h5Result(c) {
     c.late ? h('div', { 'class': 'rank late', text: '늦게 낸 답이라 순위에는 안 들어가요' }) : h('div', { 'class': 'rank', text: c.count + '명 중 ' + c.rank + '등' }),
     h('div', { 'class': 'rcmp' }, chips),
     marks, note,
-    h('div', { 'class': 'cheer' + (c.score === 5 ? ' big' : ''), text: c.cheer }),
+    (function () { var sl = c.score === 5 ? 'r5' : c.score === 4 ? 'r4' : c.score === 3 ? 'r3' : 'rlow', im = mascImg(sl, 'pop'), ch = h('div', { 'class': 'cheer' + (c.score === 5 ? ' big' : ''), text: c.cheer });
+      return im ? h('div', { 'class': 'mres' + (c.score === 5 ? ' full' : '') }, [im, ch]) : ch; })(),
     h5Pdf(c)
   ]);
   // 내 H5 기록: 최근 5개 (오늘 포함), 막대 = 내 점수, 점선 = 그날 반 평균
@@ -1535,6 +1596,12 @@ function h5Pick(t) {
 }
 function h5List(a) {
   var c = H.d.current;
+  var mb = !c.submitted ? (c.today ? mascBan('h5go', '오늘의 H5 하이파이브!', '종이에 푼 답 5개를 입력하면 바로 채점해 줘요.') : mascBan('h5go', '아직 안 낸 시험이 있어요', '지금 풀어서 내도 채점해 줘요.'))
+    : c.score === 5 ? mascBan('r5', '만점! 하이파이브 🙌', '5문제 모두 정답이에요.')
+    : c.score === 4 ? mascBan('r4', '거의 다 왔어!', '한 문제만 해설로 확인하면 완벽해요.')
+    : c.score === 3 ? mascBan('r3', '틀린 문제만 다시 보자 🔍', '결과에서 문제·해설을 볼 수 있어요.')
+    : mascBan('rlow', '이번 건 어려웠지?', '해설 보고 다시 풀어 보면 다음엔 더 잘할 수 있어요.');
+  if (mb) a.appendChild(mb);
   a.appendChild(h('div', { 'class': 'lblx', text: '이번 시험' }));
   a.appendChild(curCard({ tag: c.submitted ? '최근 시험' : c.today ? '진행 중' : '아직 안 냄', tagCls: c.submitted ? '' : c.today ? 'new' : 'old', date: c.date, done: c.submitted,
     title: c.title || h5Full(), btn: c.submitted ? '결과 보기' : '답 입력하기', onclick: h5Pick(c) }));

@@ -1,0 +1,52 @@
+{
+ "v": "2026-12-18",
+ "note": "칸 이름 → 그림 파일(확장자 없으면 .webp). 여러 장이면 날마다 돌아가며 보여 줌",
+ "slots": {
+  "login": [
+   "duo_stand"
+  ],
+  "names": [
+   "duo_stand"
+  ],
+  "hw": [
+   "otter_study",
+   "rabbit_read",
+   "otter_point"
+  ],
+  "hwdone": [
+   "otter_cheer",
+   "rabbit_cheer",
+   "otter_thumb"
+  ],
+  "hwold": [
+   "rabbit_read",
+   "otter_study"
+  ],
+  "h5go": [
+   "otter_compass",
+   "rabbit_point",
+   "otter_point"
+  ],
+  "h5wait": [
+   "rabbit_sleepy"
+  ],
+  "r5": [
+   "duo_highfive"
+  ],
+  "r4": [
+   "otter_thumb",
+   "rabbit_point"
+  ],
+  "r3": [
+   "rabbit_search"
+  ],
+  "rlow": [
+   "otter_worried",
+   "rabbit_wonder"
+  ],
+  "cls": [
+   "otter_study",
+   "rabbit_read"
+  ]
+ }
+}
