@@ -1,24 +1,13 @@
 {
- "v": "2026-12-18e",
- "note": "칸 이름 → 그림 파일(확장자 없으면 .webp). 여러 장이면 날마다 돌아가며 보여 줌",
+ "v": "2026-12-20a",
+ "note": "칸 이름 → 그림 파일. 빈 목록 [] 이면 그 자리에 캐릭터 안 나옴(배너째 숨김). 여러 장이면 날마다 바뀜. 선생님 방침(12-20): 전면 배치 말고 군데군데만",
  "slots": {
   "login": [
    "n_duo_thumbs",
    "duo_stand"
   ],
-  "names": [
-   "n_duo_thumbs",
-   "duo_stand",
-   "n_duo_highfive"
-  ],
-  "hw": [
-   "n_rabbit_wave",
-   "otter_study",
-   "f_owl",
-   "rabbit_read",
-   "f_raccoon",
-   "otter_point"
-  ],
+  "names": [],
+  "hw": [],
   "hwdone": [
    "n_rabbit_cheer",
    "otter_cheer",
@@ -26,46 +15,17 @@
    "otter_thumb",
    "rabbit_cheer"
   ],
-  "hwold": [
-   "n_otter_read",
-   "rabbit_read",
-   "f_hedgehog"
-  ],
-  "h5go": [
-   "otter_compass",
-   "f_frog",
-   "rabbit_point",
-   "f_magpie",
-   "otter_point"
-  ],
-  "h5wait": [
-   "rabbit_sleepy"
-  ],
+  "hwold": [],
+  "h5go": [],
+  "h5wait": [],
   "r5": [
    "n_duo_highfive",
    "duo_highfive",
    "n_duo_thumbs"
   ],
-  "r4": [
-   "n_rabbit_cheer",
-   "otter_thumb",
-   "rabbit_point"
-  ],
-  "r3": [
-   "n_duo_thumbs",
-   "rabbit_search",
-   "f_hedgehog"
-  ],
-  "rlow": [
-   "n_otter_think",
-   "otter_worried",
-   "rabbit_wonder"
-  ],
-  "cls": [
-   "n_otter_read",
-   "f_owl",
-   "otter_study",
-   "rabbit_read"
-  ]
+  "r4": [],
+  "r3": [],
+  "rlow": [],
+  "cls": []
  }
 }
