@@ -222,20 +222,20 @@ body.hasnav{padding-bottom:84px}.bnav{position:fixed;left:0;right:0;bottom:0;z-i
 body{background:#f4f6fb}
 .card{box-shadow:0 1px 3px rgba(31,35,40,.06)}
 .masc{display:block;object-fit:contain;pointer-events:none;-webkit-user-select:none;user-select:none}
-.mlog{height:104px;margin:-4px auto 6px}
-.mban{display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#fff8e8,#eef4ff);border-radius:16px;padding:8px 12px 8px 6px;margin-bottom:12px;min-height:96px}
-.mban .masc{width:86px;height:92px;flex:none}
-.mbub{flex:1;min-width:0;position:relative;background:#fff;border-radius:14px;padding:10px 12px;box-shadow:0 1px 3px rgba(31,35,40,.08)}
-.mbub::before{content:'';position:absolute;left:-7px;top:50%;margin-top:-7px;border:7px solid transparent;border-right-color:#fff;border-left:0}
-.mbub b{display:block;font-size:15px;font-weight:800;color:#1f2328;line-height:1.35;word-break:keep-all}
-.mbub span{display:block;font-size:13px;color:#5f6368;margin-top:3px;line-height:1.45;word-break:keep-all}
+.mlog{height:60px;margin:0 auto 6px}
+.mban{display:flex;align-items:center;gap:8px;background:#f6f8fc;border-radius:12px;padding:6px 10px 6px 6px;margin-bottom:10px}
+.mban .masc{width:44px;height:46px;flex:none}
+.mbub{flex:1;min-width:0;position:relative;padding:2px 0}
+.mbub::before{display:none}
+.mbub b{display:block;font-size:14px;font-weight:800;color:#1f2328;line-height:1.35;word-break:keep-all}
+.mbub span{display:block;font-size:12px;color:#5f6368;margin-top:3px;line-height:1.45;word-break:keep-all}
 .mres{display:flex;align-items:center;gap:8px;margin-top:12px}
-.mres .masc{width:92px;height:96px;flex:none}
+.mres .masc{width:52px;height:54px;flex:none}
 .mres .cheer{flex:1;margin:0;text-align:left;background:#eef3fe;color:#1a3f9e;border-radius:14px;padding:10px 12px;position:relative}
 .mres .cheer::before{content:'';position:absolute;left:-7px;top:50%;margin-top:-7px;border:7px solid transparent;border-right-color:#eef3fe;border-left:0}
-.mres.full{flex-direction:column;gap:4px}.mres.full .masc{width:auto;height:150px}
+.mres.full{flex-direction:column;gap:4px}.mres.full .masc{width:auto;height:84px}
 .mres.full .cheer{text-align:center;width:100%;background:#fff6dc;color:#7a5600}.mres.full .cheer::before{display:none}
-.mnm{display:flex;justify-content:center;margin:-2px 0 6px}.mnm .masc{height:92px}
+.mnm{display:flex;justify-content:center;margin:-2px 0 6px}.mnm .masc{height:56px}
 @keyframes mpop{0%{transform:scale(.85);opacity:0}60%{transform:scale(1.04);opacity:1}100%{transform:scale(1)}}
 .masc.pop{animation:mpop .45s ease-out both}
 
@@ -287,7 +287,7 @@ body{background:#f4f6fb}
 <body><div class="wrap" id="app"><div class="center">불러오는 중…</div></div>
 <script>
 window.SHELL = true;
-var SHELL_EXEC = "https://script.google.com/macros/s/AKfycbxjb1lhGBwB_EK6MaEa2hzrxqkjD56IYyRwzgLrKzq2Qv6nVJBbD0pZ1dUdG6jf0qjj/exec", SHELL_VER = "v9_1218", SHELL_T0 = Date.now();
+var SHELL_EXEC = "https://script.google.com/macros/s/AKfycbxjb1lhGBwB_EK6MaEa2hzrxqkjD56IYyRwzgLrKzq2Qv6nVJBbD0pZ1dUdG6jf0qjj/exec", SHELL_VER = "v9_1220", SHELL_T0 = Date.now();
 ['pointerdown', 'keydown'].forEach(function (ev) { window.addEventListener(ev, function () { window.__touched = true; }, true); });
 // 새 버전 확인: 구글 응답의 버전(v)이 이 화면 버전과 다르면 → 새 화면을 받아 저장하고 바로 새로 고침
 // (열자마자면 바로, 쓰는 중이면 입력이 날아가지 않게 위에 '새로 고침' 띠만 띄움)

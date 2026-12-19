@@ -1,27 +1,28 @@
 {
- "v": "2026-12-20a",
+ "v": "2026-12-20b",
  "note": "칸 이름 → 그림 파일. 빈 목록 [] 이면 그 자리에 캐릭터 안 나옴(배너째 숨김). 여러 장이면 날마다 바뀜. 선생님 방침(12-20): 전면 배치 말고 군데군데만",
  "slots": {
   "login": [
-   "n_duo_thumbs",
-   "duo_stand"
+   "t_duo",
+   "t_highfive",
+   "t_duo_hug"
   ],
   "names": [],
   "hw": [],
   "hwdone": [
-   "n_rabbit_cheer",
-   "otter_cheer",
-   "f_firefly",
-   "otter_thumb",
-   "rabbit_cheer"
+   "t_stamp_rabbit_star",
+   "t_stamp_otter_thumb",
+   "t_owl",
+   "t_stamp_rabbit_wink",
+   "t_firefly"
   ],
   "hwold": [],
   "h5go": [],
   "h5wait": [],
   "r5": [
-   "n_duo_highfive",
-   "duo_highfive",
-   "n_duo_thumbs"
+   "t_stamp_highfive",
+   "t_highfive",
+   "t_otter_trophy"
   ],
   "r4": [],
   "r3": [],
