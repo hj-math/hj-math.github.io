@@ -1,5 +1,5 @@
 {
- "v": "2026-12-20b",
+ "v": "2026-12-20c",
  "note": "칸 이름 → 그림 파일. 빈 목록 [] 이면 그 자리에 캐릭터 안 나옴(배너째 숨김). 여러 장이면 날마다 바뀜. 선생님 방침(12-20): 전면 배치 말고 군데군데만",
  "slots": {
   "login": [
@@ -21,12 +21,21 @@
   "h5wait": [],
   "r5": [
    "t_stamp_highfive",
-   "t_highfive",
-   "t_otter_trophy"
+   "t_otter_trophy",
+   "t_stamp_highfive",
+   "t_highfive"
   ],
-  "r4": [],
-  "r3": [],
-  "rlow": [],
+  "r4": [
+   "t_stamp_otter_thumb",
+   "t_stamp_rabbit_star"
+  ],
+  "r3": [
+   "t_stamp_rabbit_wink",
+   "t_stamp_otter_thumb"
+  ],
+  "rlow": [
+   "t_stamp_rabbit_wink"
+  ],
   "cls": []
  }
 }
