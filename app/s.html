@@ -287,7 +287,7 @@ body{background:#f4f6fb}
 <body><div class="wrap" id="app"><div class="center">불러오는 중…</div></div>
 <script>
 window.SHELL = true;
-var SHELL_EXEC = "https://script.google.com/macros/s/AKfycbxjb1lhGBwB_EK6MaEa2hzrxqkjD56IYyRwzgLrKzq2Qv6nVJBbD0pZ1dUdG6jf0qjj/exec", SHELL_VER = "v9_1220-2", SHELL_T0 = Date.now();
+var SHELL_EXEC = "https://script.google.com/macros/s/AKfycbxjb1lhGBwB_EK6MaEa2hzrxqkjD56IYyRwzgLrKzq2Qv6nVJBbD0pZ1dUdG6jf0qjj/exec", SHELL_VER = "v9_1220-3", SHELL_T0 = Date.now();
 ['pointerdown', 'keydown'].forEach(function (ev) { window.addEventListener(ev, function () { window.__touched = true; }, true); });
 // 새 버전 확인: 구글 응답의 버전(v)이 이 화면 버전과 다르면 → 새 화면을 받아 저장하고 바로 새로 고침
 // (열자마자면 바로, 쓰는 중이면 입력이 날아가지 않게 위에 '새로 고침' 띠만 띄움)
@@ -777,6 +777,7 @@ function endDemo() {
 
 function headCard(withWho) {
   var d = S.d, inApp = S.screen === 'app', kids = inApp ? [] : [h('div', { 'class': 'cls', text: d.className })];   // v9: 숙제 화면에서는 반 이름 뺌 (목록에 있음)
+  if (!d.round) { kids.push(h('div', { 'class': 'cls', text: d.className })); return h('div', { 'class': 'card' }, kids.slice(-1)); }   // v9_1220-3: 숙제 없음 → 반 이름만
   if (d.round.due) {
     kids.push(h('div', { 'class': 'due' + (d.round.overdue ? ' old' : ''), text: d.round.due + (inApp ? ' 숙제' : ' 수업까지 숙제') }));
     if (d.round.overdue) kids.push(h('div', { 'class': 'old-note', text: '수업일이 지나서 이제 내거나 고칠 수 없어요.' }));
@@ -938,7 +939,7 @@ function chooseName(n, noSave, onAuthFail, pre) {
   // v7: 이 기기에 저장해 둔 지난 화면을 먼저 보여 주고, 뒤에서 최신으로 바꿈 (공용·기억 안 함·체험은 저장 안 함)
   var keep = !SHARED && (DEMO || !noSave), ck = 'h5me_' + CODE + '_' + n, hit = null, snap = null;   // v8: 체험 화면도 이 기기에 저장 → 다음 체험은 바로
   if (keep) { try { hit = JSON.parse(lsGet(ck) || 'null'); } catch (e) { hit = null; } }
-  if (hit && hit.tok === (S.tok || '') && hit.r && hit.r.round) {
+  if (hit && hit.tok === (S.tok || '') && hit.r && hit.r.ok) {
     showBoot(hit.r, true); S.syncing = true; render();
     snap = JSON.stringify([S.sel, S.progress, H.view, H.form]);
   } else if (!pre) center('불러오는 중…');
@@ -1030,7 +1031,7 @@ function render() {
   if (tabs) a.appendChild(tabs);
   var body = tabs ? h('div', { 'class': 'tabbody' }) : a;
   if (tabs) a.appendChild(body);
-  if (!S.hw) { hwList(body); return; }   // v9: 숙제 목록이 첫 화면
+  if (!S.hw || (S.hw === 'cur' && !d.round)) { hwList(body); return; }   // v9: 숙제 목록이 첫 화면
   if (S.hw !== 'cur') { hwPast(body); return; }
   body.appendChild(h('button', { 'class': 'backl', text: '← 숙제 목록', onclick: function () { S.hw = null; render(); window.scrollTo(0, 0); } }));
   body.appendChild(headCard(false));
@@ -1251,6 +1252,16 @@ function clsTab(a) {
 function hwList(a) {
   var al = h5Alert(); if (al) a.appendChild(al);
   var r = S.d.round, go = function (id) { return function () { S.hw = id; render(); window.scrollTo(0, 0); }; };
+  if (!r) {   // v9_1220-3: 아직 숙제가 없는 반
+    var mb0 = mascBan('hwold', callName() + ', ' + hello() + '!', '숙제가 올라오면 여기에서 질문할 수 있어요.');
+    if (mb0) a.appendChild(mb0);
+    a.appendChild(h('div', { 'class': 'lblx', text: '이번 숙제' }));
+    a.appendChild(h('div', { 'class': 'card' }, [h('div', { 'class': 'cls', text: '아직 숙제가 없어요.' })]));
+    var pl0 = pastList('지난 숙제', (S.past || []).map(function (x) { return { title: x.parts, date: x.due, done: !!x.prog, onclick: go(x.id) }; }));
+    if (pl0) a.appendChild(pl0);
+    a.appendChild(whoRow());
+    return;
+  }
   var mb = r.overdue ? mascBan('hwold', callName() + ', ' + hello() + '!', '다음 숙제가 올라오면 여기에서 질문할 수 있어요.')
     : S.saved ? mascBan('hwdone', '숙제 제출 완료! 👍', '질문은 수업 시간에 같이 풀어 봐요.|고칠 게 있으면 다시 내도 돼요.')
     : mascBan('hw', callName() + ', ' + hello() + '!', '숙제하다 막힌 문제가 있으면 번호만 눌러서 남겨 줘.');
