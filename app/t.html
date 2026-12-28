@@ -157,16 +157,31 @@ a.line{display:block;color:#1a73e8}
 .chv{font-weight:700;letter-spacing:.5px}
 .agv .chv{font-size:15px;white-space:nowrap;letter-spacing:0}
 .chn{font-size:12px;white-space:nowrap}
+.omr{display:grid;grid-template-columns:34px repeat(5,1fr);gap:7px;align-items:center;padding:5px 0}
+.omr+.omr{border-top:1px solid #eef0f2}
+.omr .ano,.arow.sm .ano{border:0;background:none;padding:0;font-family:inherit;font-weight:700;font-size:15px;min-width:26px;text-align:center;cursor:pointer}
+.omr.on .ano{color:#1a73e8}
+.ob{height:42px;border:1px solid #c4c9d0;border-radius:21px;background:#fff;color:#1f2328;font-size:15px;font-weight:600;font-family:inherit;cursor:pointer;padding:0}
+.ob.on{background:#1a73e8;border-color:#1a73e8;color:#fff}
+.af .arow.sm{min-height:46px;padding:4px 12px 4px 4px;margin:5px 0}
 .ksw{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:12px;padding:8px 10px;background:#f8f9fb;border:1px solid #e3e6ea;border-radius:10px}
 .ksw .kl{font-size:13px;color:#4b5058;font-weight:700}
 .ksw .kb{min-width:38px;height:34px;padding:0 8px;border:1px solid #d0d4da;border-radius:8px;background:#fff;font-size:15px;font-family:inherit;cursor:pointer}
 .ksw .kb.on{background:#1a73e8;border-color:#1a73e8;color:#fff;font-weight:700}
 
+.cntr{display:grid;grid-template-columns:repeat(4,1fr) 38px auto 38px;gap:5px;align-items:center}.cntr .b{padding:10px 0}.cntr>b{font-size:13.5px;text-align:center;white-space:nowrap}
+.qkr{display:flex;gap:6px}.qkr input{flex:1;min-width:0}.qkr .b{white-space:nowrap}
+.wq{display:grid;grid-template-columns:24px 42px 1fr 42px;gap:4px 8px;align-items:center;padding:11px 0;border-bottom:1px solid #eef0f2;cursor:pointer;font-size:14px}
+.wc{width:22px;height:22px;border:1.5px solid #b8bec7;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:800}.wq.on .wc{background:#1a73e8;border-color:#1a73e8}
+.wb{height:8px;border-radius:8px;background:#eef0f3;overflow:hidden}.wb i{display:block;height:8px;border-radius:8px;background:#e2574c}.wr{text-align:right;font-weight:700}
+.wn{grid-column:2/5;font-size:12.5px;color:#5a616b;line-height:1.5}
+.wpk{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:14px;padding:12px;border-radius:12px;background:#eef4ff;font-size:14px;font-weight:700;line-height:1.45}.wpk .b{white-space:nowrap;padding:10px 16px}
+.hl .mini{margin-left:auto}
 </style></head>
 <body><div class="wrap" id="app"><div class="center">불러오는 중…</div></div>
 <script>
 window.SHELL = true;
-var SHELL_EXEC = "https://script.google.com/macros/s/AKfycbxjb1lhGBwB_EK6MaEa2hzrxqkjD56IYyRwzgLrKzq2Qv6nVJBbD0pZ1dUdG6jf0qjj/exec", SHELL_VER = "v9_1220-3", SHELL_T0 = Date.now();
+var SHELL_EXEC = "https://script.google.com/macros/s/AKfycbxjb1lhGBwB_EK6MaEa2hzrxqkjD56IYyRwzgLrKzq2Qv6nVJBbD0pZ1dUdG6jf0qjj/exec", SHELL_VER = "v9_1228", SHELL_T0 = Date.now();
 ['pointerdown', 'keydown'].forEach(function (ev) { window.addEventListener(ev, function () { window.__touched = true; }, true); });
 // 새 버전 확인: 구글 응답의 버전(v)이 이 화면 버전과 다르면 → 새 화면을 받아 저장하고 바로 새로 고침
 // (열자마자면 바로, 쓰는 중이면 입력이 날아가지 않게 위에 '새로 고침' 띠만 띄움)
@@ -224,6 +239,10 @@ SHELL_WHEN_READY(function () {
 var KEY = SHELL_KEY;
 var TBOOT = window.__TBOOT;
 var INAPP = true;   // 설치 앱(선생님 앱) 안에서 열렸는지   // 페이지와 함께 받은 모든 반 데이터 (v6: 반을 바꿀 때 바로 넘어감)
+function mcText(v) { return v ? '①②③④⑤'.charAt(v - 1) : ''; }
+
+function mcParse(text) { var v = '①②③④⑤'.indexOf(String(text == null ? '' : text).trim() || '-') + 1; return v ? { mc: 1, v: v } : null; }
+
 function mathParse(text) {
   var s = String(text == null ? '' : text).replace(/\s+/g, '');
   var flat = [], grp = null;
@@ -362,6 +381,7 @@ function chText(c, withN) {
 function chKey(c) { return chText(c, false); }
 
 function uiMath(a, caret) {
+  if (a.mc) return h('span', { 'class': 'mx mcv', text: mcText(a.v) || '−' });
   function part(t, active, lead, ph) {
     var sp = h('span', { 'class': 'mp' }), i = 0, placed = false;
     while (i < t.length) {
@@ -413,17 +433,17 @@ function uiMath(a, caret) {
   return row;
 }
 
-function uiAns(text) { return chParse(text) || mathParse(text) || { items: [], foc: null }; }
+function uiAns(text) { return mcParse(text) || chParse(text) || mathParse(text) || { items: [], foc: null }; }
 
-function uiAnsText(a) { return uiIsEmpty(a) ? '' : a.ch ? chText(a, false) : mathText(a); }
+function uiAnsText(a) { return uiIsEmpty(a) ? '' : a.mc ? mcText(a.v) : a.ch ? chText(a, false) : mathText(a); }
 
 function uiKeyText(a) { return a && a.ch ? chText(a, true) : uiAnsText(a); }
 
-function uiIsEmpty(a) { return !a || (a.ch ? !a.sel.length : !a.items.length); }
+function uiIsEmpty(a) { return !a || (a.mc ? !a.v : a.ch ? !a.sel.length : !a.items.length); }
 
-function uiAnsErr(a) { if (uiIsEmpty(a) || a.ch) return ''; var v = mathValue(a); return v.err || ''; }
+function uiAnsErr(a) { if (uiIsEmpty(a) || a.ch || a.mc) return ''; var v = mathValue(a); return v.err || ''; }
 
-function uiBlank(n) { return n ? { ch: 1, n: n, sel: [] } : { items: [], foc: null }; }
+function uiBlank(n) { return n < 0 ? { mc: 1, v: 0 } : n ? { ch: 1, n: n, sel: [] } : { items: [], foc: null }; }
 
 function uiPadPress(a, k) {
   var fr = a.foc ? a.items[a.foc.i] : null;
@@ -499,21 +519,16 @@ function uiPad(a, onChange) {
 }
 
 function uiAnsForm(F, rerender, kindSwitch) {
-  var box = h('div', { 'class': 'af' });
-  F.vals.forEach(function (a, k) {
-    var on = F.cur === k, err = on ? '' : uiAnsErr(a);
-    box.appendChild(h('div', { 'class': 'arow' + (on ? ' on' : '') + (err ? ' bad' : ''), onclick: function () { F.cur = k; rerender(); } }, [
-      h('span', { 'class': 'ano', text: (k + 1) + '번' }),
-      h('span', { 'class': 'aval' }, [uiIsEmpty(a) && !on ? h('span', { 'class': 'aph', text: '눌러서 입력' }) : uiMath(a, on)]),
-      err ? h('span', { 'class': 'aerr', text: err }) : null
-    ]));
-  });
-  if (kindSwitch) {   // 정답 등록: 문항 유형 [숫자 | ㄱㄴㄷ] + 보기 개수
-    var cur = F.vals[F.cur], L = chLetters();
+  var box = h('div', { 'class': 'af' }), L = chLetters();
+  var long = F.vals.length > 5 || F.vals.some(function (a) { return a.mc; });   // 문항이 많거나 객관식이 있으면 답안지 모양
+  var pad = function () { return uiPad(F.vals[F.cur], function (cmd) { if (cmd === 'next') F.cur = (F.cur + 1) % F.vals.length; rerender(); }); };
+  var kinds = function () {   // 정답 등록: 문항 유형 [객관식 | 숫자 | ㄱㄴㄷ] + 보기 개수
+    var cur = F.vals[F.cur], set = function (n) { return function () { F.vals[F.cur] = uiBlank(n); rerender(); }; };
     var sw = h('div', { 'class': 'ksw' }, [
       h('span', { 'class': 'kl', text: (F.cur + 1) + '번' }),
-      h('button', { 'class': 'kb' + (cur.ch ? '' : ' on'), type: 'button', text: '숫자', onclick: function () { if (cur.ch) { F.vals[F.cur] = uiBlank(0); rerender(); } } }),
-      h('button', { 'class': 'kb' + (cur.ch ? ' on' : ''), type: 'button', text: 'ㄱㄴㄷ', onclick: function () { if (!cur.ch) { F.vals[F.cur] = uiBlank(3); rerender(); } } })
+      h('button', { 'class': 'kb' + (cur.mc ? ' on' : ''), type: 'button', text: '객관식', onclick: cur.mc ? null : set(-1) }),
+      h('button', { 'class': 'kb' + (cur.ch || cur.mc ? '' : ' on'), type: 'button', text: '숫자', onclick: cur.ch || cur.mc ? set(0) : null }),
+      h('button', { 'class': 'kb' + (cur.ch ? ' on' : ''), type: 'button', text: 'ㄱㄴㄷ', onclick: cur.ch ? null : set(3) })
     ]);
     if (cur.ch) {
       sw.appendChild(h('span', { 'class': 'kl', style: 'margin-left:auto', text: '보기' }));
@@ -521,9 +536,27 @@ function uiAnsForm(F, rerender, kindSwitch) {
       sw.appendChild(h('span', { 'class': 'kl', text: cur.n + '개' }));
       sw.appendChild(h('button', { 'class': 'kb', type: 'button', text: '+', onclick: function () { if (cur.n < L.length) { cur.n++; rerender(); } } }));
     }
-    box.appendChild(sw);
-  }
-  box.appendChild(uiPad(F.vals[F.cur], function (cmd) { if (cmd === 'next') F.cur = (F.cur + 1) % F.vals.length; rerender(); }));
+    return sw;
+  };
+  F.vals.forEach(function (a, k) {
+    var on = F.cur === k, err = on ? '' : uiAnsErr(a);
+    if (a.mc) {
+      var r = h('div', { 'class': 'omr' + (on && kindSwitch ? ' on' : '') }, [h('button', { 'class': 'ano', type: 'button', text: String(k + 1), onclick: function () { F.cur = k; rerender(); } })]);
+      [1, 2, 3, 4, 5].forEach(function (v) {
+        r.appendChild(h('button', { 'class': 'ob' + (a.v === v ? ' on' : ''), type: 'button', 'aria-label': (k + 1) + '번 ' + v, 'aria-pressed': a.v === v ? 'true' : 'false', text: String(v), onclick: function () { a.v = a.v === v ? 0 : v; F.cur = k; rerender(); } }));
+      });
+      box.appendChild(r);
+    } else box.appendChild(h('div', { 'class': 'arow' + (long ? ' sm' : '') + (on ? ' on' : '') + (err ? ' bad' : ''), onclick: function () { F.cur = k; rerender(); } }, [
+      h('span', { 'class': 'ano', text: long ? String(k + 1) : (k + 1) + '번' }),
+      h('span', { 'class': 'aval' }, [uiIsEmpty(a) && !on ? h('span', { 'class': 'aph', text: '눌러서 입력' }) : uiMath(a, on)]),
+      err ? h('span', { 'class': 'aerr', text: err }) : null
+    ]));
+    if (long && on) {   // 고른 문항 바로 아래에 유형·입력판
+      if (kindSwitch) box.appendChild(kinds());
+      if (!a.mc) box.appendChild(pad());
+    }
+  });
+  if (!long) { if (kindSwitch) box.appendChild(kinds()); box.appendChild(pad()); }
   return box;
 }
 var T = { code: null, roundId: null, d: null, tab: 'hw', hwSeg: 'q', stuSeg: 'now', hwForm: false, showRounds: false, confirmNew: false, msg: '', msgCls: '', form: null, hist: null, mode: 'new', cache: TBOOT || {} };
@@ -1193,7 +1226,7 @@ function h5Tab() {
     var sel = h('select', { onchange: function () { TH.testId = sel.value; TH.mode = 'view'; TH.form = null; TH.open = null; TH.confirm = ''; h5Load(); } });
     D.tests.forEach(function (x) { var o = h('option', { value: x.id, text: x.label }); if (t && x.id === t.id) o.selected = true; sel.appendChild(o); });
     top.appendChild(sel);
-  } else top.appendChild(h('div', { 'class': 'sub', style: 'margin-top:6px', text: '아직 등록한 ' + D.title + '가 없어요. 수업 전에 정답 5개를 등록해 두세요.' }));
+  } else top.appendChild(h('div', { 'class': 'sub', style: 'margin-top:6px', text: '아직 등록한 ' + D.title + '가 없어요. 수업 전에 정답을 등록해 두세요.' }));
   if (TH.mode === 'view') top.appendChild(h('button', { 'class': 'b pri', style: 'width:100%;margin-top:10px', text: '+ 새 ' + D.title + ' 등록', onclick: function () { h5StartForm(null); } }));
   wrap.appendChild(top);
 
@@ -1201,7 +1234,7 @@ function h5Tab() {
   if (TH.mode === 'proxy') { wrap.appendChild(h5ProxyCard()); return wrap; }
   if (t) {
     wrap.appendChild(h5TestCard());
-    if (t.live) wrap.appendChild(h5StudentsCard());
+    if (t.live) { var wc = h5WrongCard(); if (wc) wrap.appendChild(wc); wrap.appendChild(h5StudentsCard()); }
   } else if (TH.msg) top.appendChild(h5MsgEl());
   if (D.cum && D.cum.tests) wrap.appendChild(h5CumCard());
   return wrap;
@@ -1211,9 +1244,68 @@ function h5StartForm(test) {
   TH.mode = test ? 'edit' : 'new'; TH.msg = ''; TH.confirm = '';
   TH.form = {
     title: test ? test.title : '', pdf: test ? test.pdf : '',
-    ans: { vals: (test ? test.answers : ['', '', '', '', '']).map(uiAns), cur: 0 }
+    ans: { vals: (test ? test.answers : ['', '', '', '', '']).map(uiAns), cur: 0 }, quick: ''
   };
   render(); window.scrollTo(0, 0);
+}
+
+/** 문항 수 바꾸기: 이미 넣은 정답은 그대로 두고 뒤에서 늘리거나 줄임 */
+function h5SetN(A, n) {
+  n = Math.max(5, Math.min(30, n));
+  var empty = A.vals.every(uiIsEmpty);
+  if (empty) A.vals = A.vals.map(function () { return uiBlank(n > 5 ? -1 : 0); });
+  while (A.vals.length < n) A.vals.push(uiBlank(-1));
+  A.vals.length = n; if (A.cur >= n) A.cur = n - 1;
+}
+function h5CountRow(A) {
+  var n = A.vals.length, r = h('div', { 'class': 'cntr' });
+  [5, 10, 20, 22].forEach(function (k) { r.appendChild(h('button', { 'class': 'b' + (n === k ? ' pri' : ''), type: 'button', text: String(k), onclick: function () { h5SetN(A, k); render(); } })); });
+  r.appendChild(h('button', { 'class': 'b', type: 'button', 'aria-label': '문항 하나 줄이기', text: '−', onclick: function () { h5SetN(A, n - 1); render(); } }));
+  r.appendChild(h('b', { text: n + '문항' }));
+  r.appendChild(h('button', { 'class': 'b', type: 'button', 'aria-label': '문항 하나 늘리기', text: '+', onclick: function () { h5SetN(A, n + 1); render(); } }));
+  return r;
+}
+/** 1번부터 이어서: 1~5 = 객관식 정답, 0 = 숫자로 답하는 문항(정답은 아래에서 따로) */
+function h5Quick(F) {
+  var i = h('input', { type: 'text', inputmode: 'numeric', placeholder: '예: 31425 (단답형은 0)' });
+  i.value = F.quick || ''; i.oninput = function () { F.quick = i.value; };
+  return h('div', { 'class': 'qkr' }, [i, h('button', { 'class': 'b', type: 'button', text: '채우기', onclick: function () {
+    var d = String(F.quick || '').replace(/[\s,]/g, '');
+    if (!d || /[^0-5]/.test(d) || d.length > 30) { TH.msg = !d ? '정답 숫자를 넣어 주세요.' : d.length > 30 ? '최대 30문항까지 넣을 수 있어요.' : '1~5와 0만 넣을 수 있어요.'; TH.msgCls = 'red'; render(); return; }
+    if (d.length > F.ans.vals.length) h5SetN(F.ans, d.length);
+    d.split('').forEach(function (c, k) { if (c === '0') { if (F.ans.vals[k].mc) F.ans.vals[k] = uiBlank(0); } else F.ans.vals[k] = { mc: 1, v: Number(c) }; });
+    TH.msg = '1~' + d.length + '번을 채웠어요. 아래에서 확인해 주세요.'; TH.msgCls = 'green'; F.quick = ''; render();
+  } })]);
+}
+
+/** 문항별 오답: 오답률 높은 순, 틀린 학생, 해설할 문항 고르기 */
+function h5WrongCard() {
+  var D = TH.d, t = D.test, S1 = D.students.filter(function (s) { return s.submitted && !s.late; });
+  if (!S1.length) return null;
+  var rows = t.answers.map(function (x, k) {
+    var w = S1.filter(function (s) { return !s.marks[k]; });
+    return { k: k, w: w, r: Math.round(w.length / S1.length * 100) };
+  });
+  if (TH.pickId !== t.id) { TH.pickId = t.id; TH.pick = {}; rows.forEach(function (x) { if (x.r >= 50) TH.pick[x.k] = 1; }); TH.byNo = false; TH.allq = false; }
+  if (!TH.byNo) rows.sort(function (a, b) { return b.r - a.r || a.k - b.k; });
+  var shown = TH.allq || t.answers.length <= 10 ? rows : TH.byNo ? rows : rows.slice(0, 10);
+  var picks = Object.keys(TH.pick).map(Number).sort(function (a, b) { return a - b; }).map(function (k) { return k + 1; });
+  var c = h('div', { 'class': 'card' }, [
+    h('div', { 'class': 'hl' }, [h('span', { text: '문항별 오답' }), h('button', { 'class': 'mini', text: TH.byNo ? '오답률 순으로' : '번호 순으로', onclick: function () { TH.byNo = !TH.byNo; render(); } })]),
+    h('div', { 'class': 'sub', text: '해설할 문항을 눌러 고르세요. 절반 이상 틀린 문항은 미리 골라 두었어요.' })
+  ]);
+  shown.forEach(function (x) {
+    var on = !!TH.pick[x.k];
+    c.appendChild(h('div', { 'class': 'wq' + (on ? ' on' : ''), onclick: function () { if (on) delete TH.pick[x.k]; else TH.pick[x.k] = 1; render(); } }, [
+      h('span', { 'class': 'wc', text: on ? '✓' : '' }), h('b', { text: (x.k + 1) + '번' }),
+      h('span', { 'class': 'wb' }, [h('i', { style: 'width:' + x.r + '%' })]), h('span', { 'class': 'wr', text: x.r + '%' }),
+      h('div', { 'class': 'wn', text: x.w.length ? x.w.map(function (s) { var m = mcParse(s.answers[x.k]); return s.name + (m ? ' ' + mcText(m.v) : s.answers[x.k] ? '' : ' (빈칸)'); }).join(', ') : '모두 맞혔어요' })
+    ]));
+  });
+  if (shown.length < rows.length) c.appendChild(h('button', { 'class': 'b', style: 'width:100%;margin-top:10px', text: '나머지 ' + (rows.length - shown.length) + '문항 보기', onclick: function () { TH.allq = true; render(); } }));
+  c.appendChild(h('div', { 'class': 'wpk' }, [h('span', { text: picks.length ? '해설할 문항 ' + picks.length + '개: ' + picks.join(', ') + '번' : '고른 문항이 없어요' }),
+    picks.length ? h('button', { 'class': 'b pri', text: TH.copied ? '복사했어요' : '복사', onclick: function () { copy((t.title || '시험') + ' 해설 문항: ' + picks.join(', ') + '번'); TH.copied = true; render(); setTimeout(function () { TH.copied = false; if (T.tab === 'h5') render(); }, 1500); } }) : null]));
+  return c;
 }
 
 function h5FormCard() {
@@ -1227,7 +1319,9 @@ function h5FormCard() {
     h('div', { 'class': 'big', text: edit ? '시험 이름·정답·파일 수정' : '새 ' + D.title + ' 등록 · ' + T.d.cls.name }),
     h('div', { 'class': 'sub', text: edit ? (t.live ? '정답을 고치면 이미 낸 학생도 자동으로 다시 채점돼요.' : '아직 시작 전이에요.') : '저장하면 준비 상태로 남아요. 학생에게는 [시작]을 눌러야 보여요.' }),
     h('label', { text: '시험 이름' }), title,
-    h('label', { text: '정답 5개 (문항마다 숫자 / ㄱㄴㄷ 선택 · 학생과 같은 버튼)' }), uiAnsForm(F.ans, render, true),
+    h('label', { text: '문항 수' }), h5CountRow(F.ans),
+    h('label', { text: '객관식 정답 한 번에 넣기' }), h5Quick(F),
+    h('label', { text: '정답 (문항마다 객관식 / 숫자 / ㄱㄴㄷ 선택)' }), uiAnsForm(F.ans, render, true),
     h('label', { text: '문제·해설 PDF 링크 (드라이브 공유 링크)' }), pdf,
     h('button', { 'class': 'b pri', style: 'width:100%;margin-top:14px', text: '저장', onclick: function () {
       var bad = [];
@@ -1261,7 +1355,7 @@ function h5TestCard() {
       h('div', { 'class': 'm' }, [h('b', { text: String(st.avg) }), h('span', { text: '평균' })]),
       h('div', { 'class': 'm' }, [h('b', { text: String(st.full) }), h('span', { text: '만점' })])
     ]));
-    if (st.count) kids.push(h('div', { 'class': 'line', text: '점수별: ' + st.dist.filter(function (x) { return x.n; }).map(function (x) { return x.score + '점 ' + x.n + '명'; }).join(' · ') }));
+    if (st.count) kids.push(h('div', { 'class': 'line', text: '점수별: ' + st.dist.filter(function (x) { return x.n; }).map(function (x) { return (x.lo == null || x.lo === x.hi ? x.score : x.lo + '~' + x.hi) + '점 ' + x.n + '명'; }).join(' · ') }));
     kids.push(h('div', { 'class': 'line ' + (st.missing.length ? 'red' : 'green'), text: '미응시: ' + (st.missing.length ? st.missing.join(', ') : '없음') }));
   }
   kids.push(t.pdf ? h('a', { 'class': 'line', href: t.pdf, target: '_blank', rel: 'noopener', text: '📄 문제·해설 PDF 열기' })
@@ -1299,7 +1393,7 @@ function h5StudentsCard() {
       h('span', { 'class': 'n', text: s.name }),
       h('span', { 'class': 'v' }, [
         s.submitted ? h('b', { text: s.score + '점  ' }) : h('span', { 'class': 'red', text: '미응시  ' }),
-        s.submitted ? h('span', { 'class': 'okx', text: s.marks.map(function (m) { return m ? '○' : '×'; }).join(' ') }) : null,
+        s.submitted ? h('span', { 'class': 'okx', text: s.marks.length > 5 ? (s.score === s.marks.length ? '모두 정답' : '틀림 ' + s.marks.map(function (m, k) { return m ? 0 : k + 1; }).filter(Boolean).join(', ')) : s.marks.map(function (m) { return m ? '○' : '×'; }).join(' ') }) : null,
         h('span', { 'class': 'muted', text: '  ' + (s.nick || '닉네임 없음') })
       ]),
       s.time ? h('span', { 'class': 'tm', text: (s.late ? '늦게 냄(순위 제외) · ' : '') + (s.by === '선생님' ? '대신 입력 · ' : '') + s.time }) : null
@@ -1328,7 +1422,7 @@ function h5StuPanel(s) {
   } else {
     p.appendChild(h('button', { 'class': 'b pri', style: 'width:100%', text: '대신 입력 (시험지 보고)', onclick: function () {
       TH.mode = 'proxy'; TH.proxyName = s.name; TH.msg = '';
-      TH.form = { ans: { vals: t.answers.map(function (x) { var c = chParse(x); return uiBlank(c ? c.n : 0); }), cur: 0 } };
+      TH.form = { ans: { vals: t.answers.map(function (x) { var c = chParse(x); return uiBlank(mcParse(x) ? -1 : c ? c.n : 0); }), cur: 0 } };
       render(); window.scrollTo(0, 0);
     } }));
   }
@@ -1366,7 +1460,7 @@ function h5ProxyCard() {
 
 function h5CumCard() {
   var C = TH.d.cum, tb = h('table', { 'class': 'tbl' });
-  tb.appendChild(h('tr', null, ['학생', '닉네임', '응시', '평균', '만점'].map(function (x) { return h('th', { text: x }); })));
+  tb.appendChild(h('tr', null, ['학생', '닉네임', '응시', C.mixed ? '정답률' : '평균', '만점'].map(function (x) { return h('th', { text: x }); })));
   C.rows.forEach(function (r) {
     tb.appendChild(h('tr', null, [
       h('td', { text: r.name }), h('td', { 'class': 'muted', text: r.nick || '-' }),
