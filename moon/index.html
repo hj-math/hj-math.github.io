@@ -882,7 +882,7 @@ function hwFoot(same) {
   var n = picks().length, T = tagSort(A.d.tags || []), G = A.d.progress || ['다 했어요', '일부만 했어요', '못 했어요'], x = '';
   focus(W.cur || W.ask || W.drop);
   if (W.drop) return foot('<div class="sheet"><h2>수정한 내용을 버릴까요?</h2><div class="s" style="margin:3px 0 14px">전에 낸 질문은 그대로 있어요</div><div class="fx"><button class="b" data-a="drop">버리기</button><button class="b p" data-a="shut">계속 수정하기</button></div></div>', same);
-  if (W.ask) x = (PEEK ? '<div class="sheet"><div class="sb"><h2>제출할 질문</h2><button class="lk" data-a="shut">닫기</button></div>' + sumUp() + '<h2 style="margin-top:16px">숙제를 얼마나 했나요?</h2><div class="pr">' : '<div class="sheet"><div class="sb"><h2>숙제를 얼마나 했나요?</h2><button class="lk" data-a="shut">닫기</button></div><div class="s" style="margin-top:3px">제출한 뒤에도 수업 날까지 수정할 수 있어요</div><div class="pr">') + G.map(function (g) { return '<button class="chip' + (W.prog === g ? ' on' : '') + '" data-a="prog" data-v="' + esc(g) + '">' + esc(g === '일부만 했어요' ? '일부만' : g) + '</button>'; }).join('') + '</div></div>';
+  if (W.ask) x = '<div class="sheet"><div class="sb"><h2>제출할 질문</h2><button class="lk" data-a="shut">닫기</button></div>' + sumUp() + '<h2 style="margin-top:16px">숙제를 얼마나 했나요?</h2><div class="pr">' + G.map(function (g) { return '<button class="chip' + (W.prog === g ? ' on' : '') + '" data-a="prog" data-v="' + esc(g) + '">' + esc(g === '일부만 했어요' ? '일부만' : g) + '</button>'; }).join('') + '</div></div>';
   else if (W.cur) {
     var s = W.sel[W.cur], q = W.cur.split('|')[1];
     x = '<div class="sheet"><div class="sb"><h2><span>' + q + '</span>번</h2><span class="s" style="margin-right:auto">번호를 다시 누르면 빠져요</span><button class="lk" data-a="shut">닫기</button></div><div class="chips two' + (T.length % 2 ? '' : ' ev') + '">' +
@@ -890,7 +890,7 @@ function hwFoot(same) {
       '<input class="in" data-i="memo" maxlength="300" placeholder="직접 입력" aria-label="직접 입력" enterkeyhint="done" value="' + esc(s.memo) + '"></div>' +
       '</div>';
   }
-  foot(x + '<div class="bar"><span' + (W.err ? ' class="w"' : W.ask && PEEK ? ' class="s"' : '') + '>' + esc(W.err || (W.ask && PEEK ? '수업 날까지 수정할 수 있어요' : n ? '질문 ' + n + '개' : W.ask ? '질문 없음' : '질문이 없으면 그대로 제출')) + '</span><button class="b p" data-a="' + (W.ask ? 'send' : 'ask') + '"' + (W.ask && !W.prog ? ' disabled' : '') + '>' + (W.ask ? '제출하기' : '제출') + '</button></div>', same);
+  foot(x + '<div class="bar"><span' + (W.err ? ' class="w"' : W.ask ? ' class="s"' : '') + '>' + esc(W.err || (W.ask ? '수업 날까지 수정할 수 있어요' : n ? '질문 ' + n + '개' : '질문이 없으면 그대로 제출')) + '</span><button class="b p" data-a="' + (W.ask ? 'send' : 'ask') + '"' + (W.ask && !W.prog ? ' disabled' : '') + '>' + (W.ask ? '제출하기' : '제출') + '</button></div>', same);
 }
 function hwSend() {
   A.gen++;
