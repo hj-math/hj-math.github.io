@@ -283,14 +283,14 @@ svg.a{width:8px;height:14px;fill:none;stroke:var(--sub);stroke-width:1.6;stroke-
 
 .pnl .tr .tv{paint-order:stroke;stroke:var(--pn);stroke-width:4px;stroke-linejoin:round}
 .pnl .rkb{margin:0 0 0 5px}.pnl .mini svg.a{margin-left:8px}
-.h1{gap:20px;padding:2px 4px 0 2px}.ring{position:relative;width:132px;height:132px;flex:none}.ring svg{width:100%;height:100%;display:block}
-.ring circle{fill:none;stroke:var(--gl);stroke-width:8}.ring .y{stroke:var(--on)}.ring .sc{position:absolute;inset:0;text-align:center;font-size:42px;line-height:132px}.ring .sc s{font-size:17px}
-.hr{display:flex;flex-direction:column;align-items:flex-end;gap:8px}.av1{display:flex;align-items:baseline;gap:8px}.av1 b{font-size:22px;letter-spacing:-.02em}.hr .mini{margin-top:4px}
-.hs{align-items:flex-end}.hs .s{text-align:right}.hs .s b{display:block;font-size:22px;line-height:1.25}
-.sbar{display:flex;gap:5px;margin-top:18px}.sbar i{flex:1;height:7px;border-radius:4px;background:var(--gl)}.sbar .y{background:var(--on)}.sbar.th{gap:3px}
 .h3c{text-align:center;padding-top:2px}.h3c .sc{margin:12px 0 16px}.h3r{display:flex;align-items:center;justify-content:center;gap:16px}.h3r .s b{font-size:15px}
-.go .y{animation:seg .3s ease-out backwards}@keyframes seg{from{stroke:var(--gl);background:var(--gl)}}@media(prefers-reduced-motion:reduce){.go .y{animation:none}}
 .pnl .g.many .x{background:var(--in);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--on);font-weight:700}.pnl .g.many .x.cur{background:var(--on);color:var(--onk)}
+/* 지난 시험 나눠 보기 */
+/* 실전 테스트: 먼저 다시 볼 문항 */
+.rv{margin:8px -8px -6px}.rv button{display:flex;align-items:center;gap:12px;width:100%;height:44px;padding:0 10px;border-radius:12px;text-align:left;font-size:15px}.rv b{width:44px;flex:none}.rv .cur{background:var(--in)}
+.bar2{flex:1;height:7px;border-radius:4px;background:var(--gl)}.bar2 i{display:block;height:100%;border-radius:4px;background:var(--on)}.rv em{font-style:normal;font-weight:500;width:44px;text-align:right;font-variant-numeric:tabular-nums}
+.rvm{width:100%;margin-top:14px;height:42px}
+.tabs.kd{margin:0 0 10px}.tabs.kd button{background:var(--pn);height:38px;padding:0 15px}.kd+.rows{margin-top:0}
 
 </style></head><body><div id="app"></div>
 <script>
@@ -898,8 +898,14 @@ function exFresh() { var x = h5(), c = x && x.current; return !!(c && c.today &&
 function exAll() { var x = h5(); return x ? [x.current].concat(x.history || []).filter(Boolean) : []; }
 function exBy(id) { return exAll().filter(function (t) { return t.id === id; })[0]; }
 function exN(t) { return t.n || (t.kinds && t.kinds.length) || (t.marks && t.marks.length) || 5; }
+var REAL = 10;   // 이 문항 수부터 실전 테스트, 그 아래는 미니테스트
+function isMini(t) { return exN(t) < REAL; }
+function kindOf(t) { return isMini(t) ? '미니테스트' : '실전 테스트'; }
 function inAns() { return A.tab === 'ex' && A.sub === 'ans'; }
 function exName(t) { return t.title || '시험'; }
+function exRow(t) {
+  return '<button class="row" data-a="' + (t.submitted ? 'exRes' : 'exOpen') + '" data-v="' + esc(t.id) + '"><span><small class="dt">' + dayW(t.date) + '</small>' + esc(exName(t)) + '</span><span class="r">' + (t.submitted ? '<span class="q">' + t.score + '<s>/' + exN(t) + '</s></span><span class="mini">결과</span>' : '<span class="mini">답 적기</span>') + '</span></button>';
+}
 function vEx(o) {
   if (A.sub === 'ans') return vAns(o);
   if (A.sub === 'res') return vRes(o);
@@ -907,12 +913,15 @@ function vEx(o) {
   var L = exAll(), c = L[0], x = '';
   if (!c) return show(head('시험') + Sec('<p class="s" style="margin:0">아직 본 시험이 없어요</p>'));
   var dr = c.submitted ? null : getJ(kEx(c.id)), k = dr ? dr.filter(Boolean).length : 0;
-  x += '<h2>' + esc(exName(c)) + '</h2><div class="s" style="margin-top:3px">' + dayW(c.date) + (/문항/.test(exName(c)) ? '' : ' · ' + exN(c) + '문항') + '</div>' +
+  x += '<div class="s">' + kindOf(c) + ' · ' + dayW(c.date) + '</div><h2 style="margin-top:3px">' + esc(exName(c)) + (/문항/.test(exName(c)) ? '' : ' <span class="s" style="font-weight:500">' + exN(c) + '문항</span>') + '</h2>' +
     (c.submitted ? '<div class="q sc" style="margin-top:18px">' + c.score + '<s>/' + exN(c) + '</s></div><button class="b" style="margin-top:20px" data-a="exRes" data-v="' + esc(c.id) + '">결과 보기</button>' : '<button class="b p" style="margin-top:16px" data-a="exOpen" data-v="' + esc(c.id) + '">' + (k ? '이어서 적기 · ' + k + '문항 적음' : '답 적기') + '</button>');
   var R = L.slice(1); x = head('시험') + Sec(x);
-  if (R.length) x += Rows('지난 시험', R.map(function (t) {
-    return '<button class="row" data-a="' + (t.submitted ? 'exRes' : 'exOpen') + '" data-v="' + esc(t.id) + '"><span><small class="dt">' + dayW(t.date) + '</small>' + esc(exName(t)) + '</span><span class="r">' + (t.submitted ? '<span class="q">' + t.score + '<s>/' + exN(t) + '</s></span><span class="mini">결과</span>' : '<span class="mini">답 적기</span>') + '</span></button>';
-  }));
+  if (R.length) {
+    var mi = R.filter(isMini), re = R.filter(function (t) { return !isMini(t); }), two = mi.length && re.length, real = two && A.exk === 'real';   // 둘 다 있을 때만 나눠 보기
+    var P = two ? (real ? re : mi) : R, all = A.exAll || P.length < 8;
+    x += '<h2 class="lh">지난 시험</h2>' + (two ? '<div class="tabs kd"><button data-a="exKind" data-v="mini" class="' + (real ? '' : 'on') + '">미니테스트</button><button data-a="exKind" data-v="real" class="' + (real ? 'on' : '') + '">실전 테스트</button></div>' : '') +
+      Rows('', (all ? P : P.slice(0, 6)).map(exRow)) + (P.length >= 8 ? '<button class="b more" data-a="exMore">' + (A.exAll ? '접기' : '지난 시험 더 보기') + '</button>' : '');
+  }
   show(x, '', o);
 }
 function vBlank(k) { return k === -1 ? { mc: 1, v: 0 } : uiBlank(k); }
@@ -976,32 +985,34 @@ function exSend() {
 function vRes(o) {
   var t = exBy(A.arg); if (!t || !t.submitted) { home(); return render(); }
   var n = exN(t), wr = []; t.marks.forEach(function (m, i) { if (!m) wr.push(i); });
-  if (E.rid !== t.id) { E.rid = t.id; E.pick = wr.length ? wr[0] : -1; }
+  if (E.rid !== t.id) { E.rid = t.id; E.rall = false; E.pick = wr.length ? wr[0] : -1; }
   var first = E.shown !== t.id; E.shown = t.id;
   show(head(exName(t), '', true) + heroOf(t, first) +
-    Sec('<h2>' + (wr.length ? '틀린 문항 ' + wr.length + '개' : '모두 맞혔어요') + '</h2><div class="g no rs ox ' + (n <= 5 ? 'five' : n <= 8 ? 'four' : n <= 10 ? 'five' : 'many') + '" id="res">' + t.marks.map(function (m, i) { return '<button data-a="pick" data-v="' + i + '" data-x="' + (m ? '' : 'x') + '" aria-label="' + (i + 1) + '번 ' + (m ? '맞음' : '틀림') + '"><small>' + (i + 1) + '</small><svg viewBox="0 0 16 16"><path d="' + (m ? 'M3 8.5l3.4 3.4L13 5' : 'M4 4l8 8M12 4l-8 8') + '"/></svg></button>'; }).join('') + '</div>' + (t.late ? '<p class="s" style="margin:12px 0 0">늦게 낸 답이라 순위에는 들어가지 않아요</p>' : '')) + trend(t), '', o);
+    Sec('<h2>' + (wr.length ? '틀린 문항 ' + wr.length + '개' : '모두 맞혔어요') + '</h2><div class="g no rs ox ' + (n <= 5 ? 'five' : n <= 8 ? 'four' : n <= 10 ? 'five' : 'many') + '" id="res">' + t.marks.map(function (m, i) { return '<button data-a="pick" data-v="' + i + '" data-x="' + (m ? '' : 'x') + '" aria-label="' + (i + 1) + '번 ' + (m ? '맞음' : '틀림') + '"><small>' + (i + 1) + '</small><svg viewBox="0 0 16 16"><path d="' + (m ? 'M3 8.5l3.4 3.4L13 5' : 'M4 4l8 8M12 4l-8 8') + '"/></svg></button>'; }).join('') + '</div>' + (t.late ? '<p class="s" style="margin:12px 0 0">늦게 낸 답이라 순위에는 들어가지 않아요</p>' : '')) + (isMini(t) ? trend(t) : review(t)), '', o);
   resPaint(); resFoot(t, true);
   E.rk = null; if (first) count(t.score);
 }
-/** 결과 맨 위: 점수, 반 평균, 등수 */
+/** 결과 맨 위: 점수, 그 아래 반 평균과 등수 */
 function heroOf(t, first) {
-  var n = exN(t), V = +(/[?&]hv=(\d)/.exec(location.search) || [0, 1])[1], sc = '<span id="score">' + (first ? 0 : t.score) + '</span><s>/' + n + '</s>',
-    rk = '<button class="mini" data-a="sub" data-v="rank" data-w="' + esc(t.id) + '">' + (t.rank ? t.count + '명 중 <b class="rkb">' + t.rank + '등</b>' : '반 순위') + IC.arr + '</button>';
-  var go = first ? ' go' : '', dl = function (i) { return 'style="animation-delay:' + Math.round(i * Math.min(110, 700 / n)) + 'ms"'; }, o = '', i;
-  if (V === 1) {
-    var R = 57, gap = n > 12 ? 5 : 9, C = 2 * Math.PI * R, sg = C / n - gap;   // 문항 수만큼 나뉜 고리, 맞힌 개수만큼 채움
-    for (i = 0; i < n; i++) o += '<circle class="' + (i < t.score ? 'y' : '') + '" ' + dl(i) + ' cx="66" cy="66" r="' + R + '" stroke-dasharray="' + sg.toFixed(2) + ' ' + (C - sg).toFixed(2) + '" transform="rotate(' + (-90 + 360 * i / n + gap / 2 / C * 360).toFixed(2) + ' 66 66)"/>';
-    return Sec('<div class="h1 sb"><div class="ring' + go + '"><svg viewBox="0 0 132 132" aria-hidden="true">' + o + '</svg><div class="q sc">' + sc + '</div></div><div class="hr"><div class="s">' + dayW(t.date) + '</div><div class="av1"><span class="s">반 평균</span><b>' + esc(t.avg) + '</b></div>' + rk + '</div></div>');
-  }
-  if (V === 2) {
-    for (i = 0; i < n; i++) o += '<i class="' + (i < t.score ? 'y' : '') + '" ' + dl(i) + '></i>';
-    return Sec('<div class="sb"><span class="s">' + dayW(t.date) + '</span>' + rk + '</div><div class="sb hs" style="margin-top:8px"><div class="q sc">' + sc + '</div><div class="s">반 평균<b>' + esc(t.avg) + '</b></div></div><div class="sbar' + go + (n > 12 ? ' th' : '') + '">' + o + '</div>');
-  }
-  return Sec('<div class="h3c"><div class="s">' + dayW(t.date) + '</div><div class="q sc">' + sc + '</div><div class="h3r"><span class="s">반 평균 <b>' + esc(t.avg) + '</b></span>' + rk + '</div></div>');
+  return Sec('<div class="h3c"><div class="s">' + kindOf(t) + ' · ' + dayW(t.date) + '</div><div class="q sc"><span id="score">' + (first ? 0 : t.score) + '</span><s>/' + exN(t) + '</s></div><div class="h3r"><span class="s">반 평균 <b>' + esc(t.avg) + '</b></span><button class="mini" data-a="sub" data-v="rank" data-w="' + esc(t.id) + '">' +
+    (t.rank ? t.count + '명 중 <b class="rkb">' + t.rank + '등</b>' : '반 순위') + IC.arr + '</button></div></div>');
 }
-/** 이 시험까지 최근 네 번: 내 점수(실선)와 반 평균(점선). 문항 수가 섞이면 정답률로 그림 */
+/** 문항별 반 정답률(%). 절반 넘게 내기 전에는 null */
+function rateOf(t, i) { var need = Math.min(t.total, Math.max(3, Math.ceil(t.total / 2))); return t.count >= need && t.right ? Math.round(t.right[i] / t.count * 100) : null; }
+/** 실전 테스트: 틀린 문항을 반 정답률이 높은 순서로. 친구들은 맞혔는데 나만 놓친 문항이 맨 위 */
+function review(t) {
+  var L = []; t.marks.forEach(function (m, i) { if (!m) L.push(i); }); if (!L.length) return '';
+  var on = rateOf(t, 0) !== null; if (on) L.sort(function (a, b) { return t.right[b] - t.right[a] || a - b; });
+  var P = E.rall || L.length <= 6 ? L : L.slice(0, 5);
+  var x = '<section class="pnl" id="rev"><div class="sb"><h2>먼저 다시 볼 문항</h2>' + (on ? '<span class="s">반 정답률</span>' : '') + '</div>' + (on ? '' : '<div class="s" style="margin-top:3px">친구들이 더 내면 정답률 순서로 보여요</div></section>');
+  if (!on) return x;
+  return x + '<div class="rv">' + P.map(function (i) {
+    var p = rateOf(t, i); return '<button data-a="pick" data-v="' + i + '"><b>' + (i + 1) + '번</b>' + (p === null ? '<span></span>' : '<span class="bar2"><i style="width:' + p + '%"></i></span><em>' + p + '%</em>') + '</button>';
+  }).join('') + '</div>' + (L.length > 6 ? '<button class="mini rvm" data-a="revAll">' + (E.rall ? '접기' : (L.length - 5) + '개 더 보기') + '</button>' : '') + '</section>';
+}
+/** 미니테스트만, 이 시험까지 최근 네 번: 내 점수(실선)와 반 평균(점선). 문항 수가 섞이면 정답률로 그림 */
 function trend(t) {
-  var A5 = exAll(), k = A5.indexOf(t), L = A5.slice(Math.max(k, 0)).filter(function (x) { return x.submitted || +x.avg >= 0; }).slice(0, 4).reverse();
+  var A5 = exAll(), k = A5.indexOf(t), L = A5.slice(Math.max(k, 0)).filter(function (x) { return isMini(x) && (x.submitted || +x.avg >= 0); }).slice(0, 4).reverse();
   if (L.filter(function (x) { return x.submitted; }).length < 2) return '';
   var N = exN(t), mix = L.some(function (x) { return exN(x) !== N; }), m = L.length, W = 346, H = 120, x0 = 26, x1 = W - 26, y0 = 28, y1 = H - 30;
   function X(i) { return x0 + (x1 - x0) * i / (m - 1); }
@@ -1018,13 +1029,13 @@ function trend(t) {
     o += '<text class="tx' + (last ? ' on' : '') + '" x="' + c + '" y="' + (H - 8) + '">' + esc(String(x.date).replace(/\(.*/, '')) + '</text>';
   });
   var say = L.map(function (x) { return x.date + ' ' + (x.submitted ? '내 점수 ' + lab(x) : '안 봄') + ', 반 평균 ' + (mix && !isNaN(av(x)) ? Math.round(av(x) / exN(x) * 100) + '%' : x.avg); }).join('. ');
-  return Sec('<div class="sb"><h2>' + (mix ? '최근 정답률' : '최근 점수') + '</h2><div class="lg"><span><i></i>내 점수</span><span><i class="v"></i>반 평균</span></div></div><svg class="tr" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(say) + '">' + o + '</svg>');
+  return Sec('<div class="sb"><h2>' + '최근 미니테스트' + '</h2><div class="lg"><span><i></i>내 점수</span><span><i class="v"></i>반 평균</span></div></div><svg class="tr" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(say) + '">' + o + '</svg>');
 }
-function resPaint() { [].forEach.call(document.querySelectorAll('#res button'), function (b) { b.className = (b.dataset.x ? 'x ' : '') + (+b.dataset.v === E.pick ? 'cur' : ''); }); }
+function resPaint() { [].forEach.call(document.querySelectorAll('#res button'), function (b) { b.className = (b.dataset.x ? 'x ' : '') + (+b.dataset.v === E.pick ? 'cur' : ''); }); [].forEach.call(document.querySelectorAll('.rv button'), function (b) { b.className = +b.dataset.v === E.pick ? 'cur' : ''; }); }
 function resFoot(t, same) {
   var i = E.pick, pdf = t.pdf ? '<a class="b" href="' + url(t.pdf) + '" target="_blank" rel="noopener">해설 보기</a>' : '<button class="b" disabled>해설은 곧 올라와요</button>';
   if (i < 0) return foot('<div class="sheet pl">' + pdf + '</div>', same);
-  var my = (t.mine || getJ(kMy(t.id)) || [])[i], need = Math.min(t.total, Math.max(3, Math.ceil(t.total / 2))), rate = t.count >= need && t.right ? Math.round(t.right[i] / t.count * 100) : null;
+  var my = (t.mine || getJ(kMy(t.id)) || [])[i], rate = rateOf(t, i);
   if (my) { var m = '①②③④⑤'.indexOf(my) + 1; my = m && my.length === 1 ? String(m) : my.replace(/-/g, '−'); }
   foot('<div class="sheet pl"><div class="sb"><h2><span>' + (i + 1) + '</span>번</h2><span class="s">' + (my !== undefined ? '내 답 <b class="q" style="font-size:15px">' + esc(my || '빈칸') + '</b>' : '') + (rate !== null ? '<span style="margin-left:14px">반 정답률 <b class="q" style="font-size:15px">' + rate + '%</b></span>' : '') + '</span></div><div class="fx" style="margin-top:13px">' + pdf + '</div></div>', same);
 }
@@ -1156,6 +1167,7 @@ var ACT = {
   resend: function () { if (!W.busy) { hwSend(); render(); } },
   edit: function () { W.edit = true; W.cur = ''; W.part = 0; render(); },
   les: function (v) { go('les', v); },
+  exKind: function (v) { A.exk = v; A.exAll = false; render(); }, exMore: function () { A.exAll = !A.exAll; render(); }, revAll: function () { E.rall = !E.rall; $('#rev').outerHTML = review(exBy(A.arg)); resPaint(); },
   lesAll: function () { A.all = !A.all; lesList(); if (!A.all) { var h = $('#les .lh'); if (h) h.scrollIntoView({ block: 'start' }); } },
   exOpen: exOpen, exRes: function (v) { E.rid = ''; go('res', v); },
   aq: function (v) { E.cur = +v; E.ask = false; ansPaint(); ansFoot(true); },
