@@ -150,6 +150,9 @@ input[type=date].t{-webkit-appearance:none;appearance:none;display:block}
 }
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
 
+.demo .sb b,.demo .sb small{display:block}.demo .sb small{font-size:12px;opacity:.8}.demo .fx{display:flex;gap:7px;flex:none}.pkw{color:#F6F1EA;text-align:center;margin:40vh 0 0;font-size:15px}
+.cl.two{grid-template-columns:1fr 1fr;max-height:56vh;overflow-y:auto}.cl.two button{min-height:50px;font-size:15px}
+.pad .fi{display:inline-flex;flex-direction:column;align-items:center;gap:2px}.fi i{width:11px;height:11px;border:1.6px solid var(--ink);border-radius:3px}.fi u{width:18px;height:1.6px;background:var(--ink)}.fi .on{background:var(--on);border-color:var(--on)}
 </style></head><body><div id="app"></div>
 <script>
 /* 답 읽기·채점·입력판: 서버 코드(질문관리_현재배포.gs)에서 그대로 가져옴 */
@@ -895,7 +898,7 @@ function exPaint() {
     if (E.mode !== 'proxy') x += '<div class="mc k">' + [['mc', '객관식'], ['no', '숫자'], ['ch', 'ㄱㄴㄷ']].map(function (k) { return '<button data-a="exKind" data-v="' + k[0] + '" class="' + (kd(a) === k[0] ? 'on' : '') + '">' + k[1] + '</button>'; }).join('') + '</div>';
     if (a.mc) x += '<div class="mc">' + [1, 2, 3, 4, 5].map(function (v) { return '<button data-a="mc" data-v="' + v + '" class="' + (a.v === v ? 'on' : '') + '">' + v + '</button>'; }).join('') + '</div>';
     else if (a.ch) { x += '<div class="mc">'; for (var i = 0; i < a.n; i++) x += '<button data-a="ch" data-v="' + i + '" class="' + (a.sel.indexOf(i) >= 0 ? 'on' : '') + '">' + chLetters().charAt(i) + '</button>'; x += '</div>' + (E.mode === 'proxy' ? '' : '<div class="nn" style="margin-top:10px"><span class="s" style="flex:1">보기 ㄱ~' + chLetters().charAt(a.n - 1) + '</span>' + mini('chN', '보기 줄이기', a.n - 1) + mini('chN', '보기 늘리기', a.n + 1) + '</div>'); }
-    else x += '<div class="av">' + uiMath(a, true).outerHTML + '</div><div class="pad">' + ['7', '8', '9', '⌫', '4', '5', '6', '√', '1', '2', '3', '분수', '−', '0', '.', '+', 'i', 'π', '전체 지움', '다음'].map(function (k) { return '<button data-a="pad" data-v="' + k + '" class="' + (k.length > 1 ? 'f' : '') + (k === '다음' ? ' p1' : '') + '"' + (k === '⌫' ? ' aria-label="지우기"' : '') + '>' + k + '</button>'; }).join('') + '</div>' + (a.foc ? '<div class="s" style="margin-top:6px">분수를 또 누르면 분모, 분자, 분수 밖으로 옮겨 가요</div>' : '');
+    else x += '<div class="av">' + uiMath(a, true).outerHTML + '</div><div class="pad">' + ['7', '8', '9', '⌫', '4', '5', '6', '√', '1', '2', '3', '분수', '−', '0', '.', '+', 'i', 'π', '전체 지움', '다음'].map(function (k) { return '<button data-a="pad" data-v="' + k + '" class="' + (k.length > 1 ? 'f' : '') + (k === '다음' ? ' p1' : '') + '"' + (k === '⌫' ? ' aria-label="지우기"' : '') + (k === '분수' ? ' aria-label="분수"' : '') + '>' + (k === '분수' ? fracKey(a) : k) + '</button>'; }).join('') + '</div>' + (a.foc ? '<div class="s" style="margin-top:6px">분수를 또 누르면 분모, 분자, 분수 밖으로 옮겨 가요</div>' : '');
     x += '</div>';
   }
   $('.foot').innerHTML = x + '<div class="bar"><span>' + (left ? '빈칸 ' + left + '개' : '모두 넣었어요') + '</span><button class="b p1" data-a="exSave"' + (A.busy ? ' disabled' : '') + '>저장</button></div>';
@@ -986,6 +989,7 @@ function vWho(keep) {
     var L = r.label.split(' · ');
     return '<div class="q1"><div class="sb"><span><span class="s">' + (r.due ? md(r.due) + ' 수업까지' : md(L[0])) + (r.current ? ', 이번 숙제' : '') + '</span><br><b>' + esc(L.slice(1).join(' · ')) + '</b></span><span class="r">' + prog(r) + '</span></div>' + (!r.submitted ? '' : !r.items.length ? '<div class="s" style="margin-top:4px">질문 없음</div>' : '<dl>' + r.items.map(function (q) { return '<dd style="margin-top:3px">' + esc(q.name) + ' <span class="s">' + esc(SHORT[q.tag] || q.tag || '') + '</span>' + (q.memo ? '<i>' + esc(q.memo) + '</i>' : '') + '</dd>'; }).join('') + '</dl>') + '</div>';
   }).join('') + '</div>' + (H.length > 6 && !A.whoHw ? '<button class="b more" data-a="whoHw">지난 기록 더 보기</button>' : '') : empty('아직 기록이 없어요'));
+  a = P('<button class="row" data-a="peek" data-v="' + esc(n) + '"><span>이 학생 화면으로 체험<small>눌러 봐도 저장되지 않아요</small></span>' + IC.arr + '</button>', 'l') + a;
   show({ t: n, s: esc(cname()), keep: keep, b: cols(a, b) });
 }
 
@@ -995,23 +999,40 @@ function kPin() { var d = D(); return !/손바닥|H5/.test(d.kakaoPin) ? d.kakao
 function kHw() { return String(D().kakaoHw || '').split('\n').map(function (l) { return /손바닥/.test(l) ? '(앱이 있으면 달 아이콘으로 열어도 돼요)' : l; }).join('\n'); }
 function vMenu(keep) {
   var d = D();
-  show({ t: '메뉴', s: esc(cname()), keep: keep, b: '<div class="narrow">' + P('<button class="row" data-a="demo"><span>학생 화면으로 보기<small>눌러 본 기록은 학생 통계에 들어가지 않아요</small></span>' + IC.arr + '</button>', 'l') +
+  show({ t: '메뉴', s: esc(cname()), keep: keep, b: '<div class="narrow">' + P('<button class="row" data-a="peekPick"><span>학생 화면으로 체험<small>학생을 고르면 지금 화면이 그대로 열려요. 저장되지 않아요</small></span>' + IC.arr + '</button>', 'l') +
     P('<h2>처음 안내 문구</h2><div class="s" style="margin:3px 0 12px">단체방 공지나 새 학생에게 보내세요</div><div class="ta">' + esc(kPin()) + '</div><div class="bs"><button class="b p1" data-a="copyPin">복사</button></div>') +
     P('<div class="row"><span>설치 주소<small>' + esc(d.appLink) + '</small></span>' + mini('copyT', '복사', d.appLink) + '</div><div class="row"><span>앱 바로 열기 주소<small>' + esc(d.appOpen) + '</small></span>' + mini('copyT', '복사', d.appOpen) + '</div>', 'l') +
     P('<div class="s">학생 추가와 퇴원, 새 반은 구글 시트에서 바꿔요. 바꾼 뒤 새로고침을 누르면 바로 반영돼요</div>') + '<p class="s" style="text-align:center;margin-top:18px">서버 ' + esc(d.version) + '</p></div>' });
 }
+function fracKey(a) { var w = a.foc ? a.foc.p : ''; return '<span class="fi"><i' + (w === 'num' ? ' class="on"' : '') + '></i><u></u><i' + (w === 'den' ? ' class="on"' : '') + '></i></span>'; }
 function copy(t, say) {
   function fb() { var a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(a); a.select(); var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} a.remove(); done(ok); }
   function done(ok) { if (ok) toast(say || '복사했어요'); else confirmDo({ t: '길게 눌러 복사해 주세요', html: '<div class="ta" style="margin-top:12px">' + esc(t) + '</div>', no: '닫기' }); }
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function () { done(true); }, fb); else fb();
 }
-/** 학생 앱을 체험으로 띄움. 지금 고른 반이 바로 열림 */
-function demo() {
-  put('h5_tkey', KEY);
-  var e = h('div', { 'class': 'demo' }), code = A.code; e.innerHTML = '<div class="sb"><span>학생 화면 · ' + esc(cname()) + '</span><button class="mini" data-a="demoEnd">닫기</button></div><iframe title="학생 화면" allow="clipboard-write"></iframe>';
-  var f = e.querySelector('iframe'); f.src = STUDENT + '?demo=1' + (LOCAL ? '&exec=' + encodeURIComponent(EXEC) : '');
-  f.onload = function () { try { f.contentWindow.ACT.cls(code); } catch (x) {} };
-  document.body.appendChild(e); A.demo = true; hold();
+/** 실제 학생의 지금 화면을 읽기만 하는 체험으로 띄움(학생 앱 ?as=1). 학생 이름은 주소에 넣지 않음 */
+function peekList() { return '<div class="cl two">' + D().stats.students.map(function (x) { return '<button data-a="peek" data-v="' + esc(x.name) + '"><span>' + esc(x.name) + '</span></button>'; }).join('') + '</div>'; }
+function peekTo(n) { try { sessionStorage.setItem('mm_peek', JSON.stringify({ code: A.code, name: n })); return true; } catch (e) { return false; } }
+function peekName(n) { var e = $('.demo .pkn'); if (e) e.textContent = n + ' 학생으로 체험 중'; }
+function peek(n) {
+  A.ask = null; ask(); put('h5_tkey', KEY); if (!peekTo(n)) return toast('이 브라우저에서는 열 수 없어요');
+  demoEnd(); var e = h('div', { 'class': 'demo' }), tries = 0;
+  e.innerHTML = '<div class="sb"><span><b class="pkn"></b><small>눌러 봐도 저장되지 않아요</small></span><span class="fx"><button class="mini" data-a="peekRe">처음부터</button><button class="mini" data-a="demoEnd">닫기</button></span></div><p class="pkw">불러오고 있어요</p><iframe title="학생 화면" allow="clipboard-write"></iframe>';
+  var f = e.querySelector('iframe');
+  A.peekGo = function () { f.style.display = 'none'; e.querySelector('.pkw').style.display = ''; f.src = STUDENT + '?as=1&nosw=1&r=' + Date.now() + (LOCAL ? '&exec=' + encodeURIComponent(EXEC) : ''); };
+  f.onload = function () {
+    var ok = false; try { ok = !!f.contentWindow.MM_PEEK; } catch (x) {}
+    if (ok) { e.querySelector('.pkw').style.display = 'none'; f.style.display = ''; return; }
+    if (tries++ > 1) { f.src = 'about:blank'; f.onload = null; e.querySelector('.pkw').textContent = '열지 못했어요. 잠시 뒤에 다시 해 주세요'; return; }
+    peekFresh().then(A.peekGo, A.peekGo);   // 기기에 예전 학생 앱이 저장돼 있으면 지우고 새로 받음(체험을 모르는 화면은 보여 주지 않음)
+  };
+  document.body.appendChild(e); A.demo = true; peekName(n); A.peekGo(); hold();
+}
+function peekFresh() {
+  var w = [];
+  if (window.caches) w.push(caches.keys().then(function (k) { return Promise.all(k.filter(function (x) { return x.indexOf('moon-') === 0; }).map(function (x) { return caches.delete(x); })); }));
+  if (navigator.serviceWorker) w.push(navigator.serviceWorker.getRegistrations().then(function (L) { return Promise.all(L.filter(function (x) { return /\/moon\/$/.test(x.scope); }).map(function (x) { return x.unregister(); })); }));
+  return Promise.all(w);
 }
 function demoEnd() { var e = $('.demo'); if (e) e.remove(); A.demo = false; }
 
@@ -1103,7 +1124,7 @@ var ACT = {
   },
   pinR: function (v) { var c = A.code; confirmDo({ t: v + ' 비밀번호를 초기화할까요?', s: '모든 기기에서 로그아웃되고, 다음에 들어올 때 새로 만들어요', yes: '초기화', f: function () { write('apiTeacherPinReset', [c, v], function (r) { A.pinv = ''; if (r.d && r.d.ok) A.C[c].extra.pins = r.d.list; save(); render(true); toast('초기화했어요'); }); } }); },
   /* 메뉴 */
-  copyPin: function () { copy(kPin(), '안내 문구를 복사했어요'); }, copyT: function (v) { copy(v); }, demo: demo, demoEnd: demoEnd
+  copyPin: function () { copy(kPin(), '안내 문구를 복사했어요'); }, copyT: function (v) { copy(v); }, demoEnd: demoEnd, peek: peek, peekRe: function () { A.peekGo(); }, peekPick: function () { A.ask = { t: '어느 학생으로 볼까요?', s: '그 학생의 지금 화면이 그대로 열려요', html: peekList(), no: '닫기' }; ask(); hold(); }
 };
 function blur() { var e = document.activeElement; if (e && e.blur) e.blur(); }
 document.addEventListener('click', function (e) { if (e.target.classList.contains('dim')) { if (A.ask && !A.ask.busy) ACT.askNo(); return; } var b = e.target.closest('[data-a]'); if (b && !b.disabled && ACT[b.dataset.a]) { A.touch = 1; ACT[b.dataset.a](b.dataset.v, b); hold(); } });

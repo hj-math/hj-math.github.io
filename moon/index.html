@@ -297,7 +297,11 @@ svg.a{width:8px;height:14px;fill:none;stroke:var(--sub);stroke-width:1.6;stroke-
 .pc.go path{stroke-dasharray:1 1.2;animation:pcl .24s ease-out backwards}@keyframes pcl{from{stroke-dashoffset:1.1}}
 @media(prefers-reduced-motion:reduce){.pc.go path{animation:none}}
 
-.pubn .mini{flex:none}.pubn span{flex:1}</style></head><body><div id="app"></div>
+.pubn .mini{flex:none}.pubn span{flex:1}.pnl .tabs{flex-wrap:wrap;overflow:visible}
+.fi{display:inline-flex;flex-direction:column;align-items:center;gap:2px}.fi i{width:11px;height:11px;border:1.6px solid var(--ink);border-radius:3px}.fi u{width:18px;height:1.6px;background:var(--ink)}.fi .on{background:var(--on);border-color:var(--on)}
+.su{margin-top:6px}.su .qs{padding:5px 0}
+.lit .bar .b:not(.p){background:var(--in)}
+</style></head><body><div id="app"></div>
 <script>
 function mathParse(text) {
   var s = String(text == null ? '' : text).replace(/\s+/g, '');
@@ -513,6 +517,10 @@ var EXEC = 'https://script.google.com/macros/s/AKfycbxjb1lhGBwB_EK6MaEa2hzrxqkjD
 var P0 = new URLSearchParams(location.search), LOCAL = /^(localhost|127\.)/.test(location.hostname);
 if (LOCAL && P0.get('exec')) EXEC = P0.get('exec');
 var SHARED = P0.get('shared') === '1', DEMO = P0.get('demo') === '1';
+/* 선생님 앱에서 여는 '실제 학생 체험'(?as=1): 그 학생의 지금 기록을 읽기만 함.
+   낸 숙제·시험·닉네임은 SIM에만 두고 서버에 저장하지 않으며, 이 기기의 저장 칸도 쓰지 않음(MEM) */
+var PEEK = P0.get('as') === '1', MEM = {}, SIM = {}, TKEY = '';
+if (PEEK) { window.MM_PEEK = 1; try { TKEY = localStorage.getItem('h5_tkey') || ''; var PK = JSON.parse(sessionStorage.getItem('mm_peek') || 'null'); if (PK) { MEM.q_ban = PK.code; MEM['qname_' + PK.code] = PK.name; MEM['qtok_' + PK.code] = 'peek'; } } catch (e) {} MEM.mm_spl = String(Date.now()); }
 
 /* ── 도구 ── */
 function $(s) { return document.querySelector(s); }
@@ -523,16 +531,17 @@ function h(tag, attrs, kids) {   // math.js가 씀
   (kids || []).forEach(function (c) { if (c) e.appendChild(c); });
   return e;
 }
-function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-function put(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-function del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+function get(k) { if (PEEK) return k in MEM ? MEM[k] : null; try { return localStorage.getItem(k); } catch (e) { return null; } }
+function put(k, v) { if (PEEK) { MEM[k] = String(v); return; } try { localStorage.setItem(k, v); } catch (e) {} }
+function del(k) { if (PEEK) { delete MEM[k]; return; } try { localStorage.removeItem(k); } catch (e) {} }
 function getJ(k) { try { return JSON.parse(get(k) || 'null'); } catch (e) { return null; } }
 function keep() { return !SHARED && !A.temp; }   // 이 기기에 남겨도 되는지
 function putJ(k, v) { if (keep()) put(k, JSON.stringify(v)); }
 function url(u) { return /^(https?:|tel:)/.test(String(u || '')) ? esc(u) : '#'; }
 /** 서버에 묻기. 불러오기는 구글이 가끔 오래 멈추므로 8초 안에 답이 없으면 하나 더 보내고 먼저 온 답을 씀(제출은 두 번 보내지 않음) */
-function api(fn, args, ok, bad) {
-  var done = false, left = 0, tried = false, L = [], read = fn === 'apiStudentBoot' || fn === 'apiStudentPublic';
+function api(fn, args, ok, bad) { if (PEEK) peekApi(fn, args, ok, bad); else apiNet(fn, args, ok, bad); }
+function apiNet(fn, args, ok, bad) {
+  var done = false, left = 0, tried = false, L = [], read = fn === 'apiStudentBoot' || fn === 'apiStudentPublic' || fn === 'apiTeacherPeek';
   function end(f, v) { if (done) return; done = true; clearTimeout(t); clearTimeout(h); L.forEach(function (c) { c.abort(); }); if (f) f(v); }
   var t = setTimeout(function () { end(bad, ''); }, 45000), h = read ? setTimeout(send, 8000) : 0;
   function send() {
@@ -547,6 +556,30 @@ function api(fn, args, ok, bad) {
       });
   }
   send();
+}
+/** 체험: 서버에는 읽기 전용 apiTeacherPeek만 보냄. 저장하는 요청은 여기서 끝남 */
+function peekApi(fn, a, ok, bad) {
+  var k = a[0] + '|' + (fn === 'apiSubmit' || fn === 'apiH5Submit' ? a[2] : a[1]), s = SIM[k] || (SIM[k] = { ex: [], nick: '', hw: null, seen: false }), c = a[0], n = k.slice(String(c).length + 1), old;
+  function soon(v) { setTimeout(function () { ok(v); }, 400); }
+  function net(f, no) {
+    apiNet('apiTeacherPeek', [TKEY, c, n, s.ex, s.nick], function (r) {
+      if (r && r.ok) {
+        if (s.seen && r.auth) r.auth.alert = 0;
+        if (s.hw && r.round && r.round.id === s.hw.id && !r.round.overdue) { r.mine = Object.assign({}, r.mine, { ok: true, submitted: true, items: s.hw.items, progress: s.hw.prog }); if (r.mine.me && r.mine.me.cal) r.mine.me.cal.days.forEach(function (x) { if (x.cur) x.p = s.hw.prog; }); }
+      }
+      f(r);
+    }, function (m) { if (no) no(); if (bad) bad(m); });
+  }
+  if (fn === 'apiStudentPublic') return apiNet(fn, a, ok, bad);
+  if (fn === 'apiStudentBoot') return net(ok);
+  if (fn === 'apiPinLogin' || fn === 'apiPinSet') return net(function (r) { ok(r && r.ok ? { ok: true, tok: 'peek', boot: r } : r); });
+  if (fn === 'apiPinChange') return soon({ ok: false, reason: 'peek', message: '체험에서는 비밀번호가 바뀌지 않아요' });
+  if (fn === 'apiPinAlertSeen') { s.seen = true; return soon({ ok: true }); }
+  if (fn === 'apiSubmit') { s.hw = { id: a[1], prog: a[3], items: a[4] }; return soon({ ok: true, time: '' }); }
+  if (fn === 'apiH5') return net(function (r) { ok(r && r.ok ? r.h5 : r); });
+  if (fn === 'apiH5Submit') { s.ex.push({ id: a[1], answers: a[3] }); return net(function (r) { if (r && r.ok) ok(r.h5); else { s.ex.pop(); ok(r); } }, function () { s.ex.pop(); }); }
+  if (fn === 'apiH5Nick') { old = s.nick; s.nick = a[2]; return net(function (r) { if (r && r.ok) ok(r.h5); else { s.nick = old; ok(r); } }, function () { s.nick = old; }); }
+  soon({ ok: false, message: '체험에서는 쓸 수 없어요' });
 }
 var IC = { arr: '<svg class="a" viewBox="0 0 8 14"><path d="M1 1l6 6-6 6"/></svg>',
   back: '<svg viewBox="0 0 10 18"><path d="M9 1L1 9l8 8"/></svg>',
@@ -761,7 +794,7 @@ function load(wait) {
 function enter(r, first, cached) {
   var old = A.d, oldId = old && old.h5 && old.h5.current ? old.h5.current.id : null, rid = old && old.round ? old.round.id : null, was = A.scr;
   var same = old && !first && sig(old) === sig(r) && !old._off;
-  A.d = r; A.scr = 'app';
+  A.d = r; A.scr = 'app'; if (PEEK) try { parent.peekName(A.name); } catch (e) {}
   if (!cached) { putJ(kMe(), { tok: A.tok, r: r }); A.at = Date.now(); }
   if (first || !old || rid !== (r.round ? r.round.id : null)) { W = { sel: {}, cur: '', part: 0, ask: false, edit: false, prog: '', busy: false, err: '' }; hwLoad(); }
   else if (!W.edit && !W.busy && !W.err && !dirty()) hwLoad();
@@ -827,7 +860,7 @@ function vHw(o) {
   show(head(W.edit && saved() ? '숙제 수정하기' : '숙제', undefined, W.edit && saved()) + Sec('<h2>' + esc(t) + '</h2>' + (c ? '<div class="s" style="margin-top:3px">' + c.m + '월 숙제 ' + c.all + '번 중 <b>' + c.done + '번</b> 제출</div>' : '') +
     (A.d.notice && !/(고칠|수정할) 수 있어요/.test(A.d.notice) ? '<div class="s" style="margin-top:8px">' + esc(A.d.notice) + '</div>' : '')) + Sec(
     (r.parts.length > 1 ? '<div class="tabs">' + r.parts.map(function (p, i) { return '<button data-a="part" data-v="' + i + '" class="' + (i === W.part ? 'on' : '') + '">' + esc(p.label) + '</button>'; }).join('') + '</div>' : '<h2>' + esc(r.parts[0].label) + '</h2>') +
-    '<div class="s hint" id="hint">질문할 번호를 눌러 주세요</div><div class="g no" id="grid">' + nums(r.parts[W.part]).map(function (q) { return '<button data-a="q" data-v="' + q + '">' + q + '</button>'; }).join('') + '</div>'), '', o);
+    '<div class="s hint" id="hint">질문할 번호를 눌러 주세요</div><div class="g no" id="grid">' + nums(r.parts[W.part]).map(function (q) { return '<button data-a="q" data-v="' + q + '">' + q + '</button>'; }).join('') + '</div>') + ((A.d.past || []).length && !W.edit ? '<div class="rows"><button class="row" data-a="sub" data-v="past"><span>지난 숙제</span><span class="r">' + IC.arr + '</span></button></div>' : ''), '', o);
   paint(); hwFoot(true);
 }
 function paint() {
@@ -841,11 +874,15 @@ var SHORT = { '풀었는데 더 좋은 풀이가 궁금해요': '다른 풀이�
 /* 보여 주는 순서: 못 풂 → 답·해설을 봐도 안 됨 → 그 밖. '더 좋은 풀이'는 이미 푼 학생이라 맨 뒤 */
 function tagSort(T) { var last = function (t) { return /더 좋은 풀이|다른 풀이/.test(t) ? 1 : 0; }; return T.slice().sort(function (a, b) { return last(a) - last(b); }); }
 function focus(on) { $('#app').classList.toggle('foc', !!on); }   // 고르는 동안 아래 메뉴 숨김
+/** 제출하기 전에 자료마다 고른 번호 목록을 보여 줌 */
+function sumUp() {
+  return '<div class="su">' + A.d.round.parts.map(function (p, i) { var L = picks(i); return '<div class="qs"><span class="s">' + esc(p.label) + '</span><div>' + (L.length ? chipsOf(L.map(function (k) { return k.split('|')[1]; })) : '<span class="s">질문 없음</span>') + '</div></div>'; }).join('') + '</div>';
+}
 function hwFoot(same) {
   var n = picks().length, T = tagSort(A.d.tags || []), G = A.d.progress || ['다 했어요', '일부만 했어요', '못 했어요'], x = '';
   focus(W.cur || W.ask || W.drop);
   if (W.drop) return foot('<div class="sheet"><h2>수정한 내용을 버릴까요?</h2><div class="s" style="margin:3px 0 14px">전에 낸 질문은 그대로 있어요</div><div class="fx"><button class="b" data-a="drop">버리기</button><button class="b p" data-a="shut">계속 수정하기</button></div></div>', same);
-  if (W.ask) x = '<div class="sheet"><div class="sb"><h2>숙제를 얼마나 했나요?</h2><button class="lk" data-a="shut">닫기</button></div><div class="s" style="margin-top:3px">제출한 뒤에도 수업 날까지 수정할 수 있어요</div><div class="pr">' + G.map(function (g) { return '<button class="chip' + (W.prog === g ? ' on' : '') + '" data-a="prog" data-v="' + esc(g) + '">' + esc(g === '일부만 했어요' ? '일부만' : g) + '</button>'; }).join('') + '</div></div>';
+  if (W.ask) x = (PEEK ? '<div class="sheet"><div class="sb"><h2>제출할 질문</h2><button class="lk" data-a="shut">닫기</button></div>' + sumUp() + '<h2 style="margin-top:16px">숙제를 얼마나 했나요?</h2><div class="pr">' : '<div class="sheet"><div class="sb"><h2>숙제를 얼마나 했나요?</h2><button class="lk" data-a="shut">닫기</button></div><div class="s" style="margin-top:3px">제출한 뒤에도 수업 날까지 수정할 수 있어요</div><div class="pr">') + G.map(function (g) { return '<button class="chip' + (W.prog === g ? ' on' : '') + '" data-a="prog" data-v="' + esc(g) + '">' + esc(g === '일부만 했어요' ? '일부만' : g) + '</button>'; }).join('') + '</div></div>';
   else if (W.cur) {
     var s = W.sel[W.cur], q = W.cur.split('|')[1];
     x = '<div class="sheet"><div class="sb"><h2><span>' + q + '</span>번</h2><span class="s" style="margin-right:auto">번호를 다시 누르면 빠져요</span><button class="lk" data-a="shut">닫기</button></div><div class="chips two' + (T.length % 2 ? '' : ' ev') + '">' +
@@ -853,7 +890,7 @@ function hwFoot(same) {
       '<input class="in" data-i="memo" maxlength="300" placeholder="직접 입력" aria-label="직접 입력" enterkeyhint="done" value="' + esc(s.memo) + '"></div>' +
       '</div>';
   }
-  foot(x + '<div class="bar"><span' + (W.err ? ' class="w"' : '') + '>' + esc(W.err || (n ? '질문 ' + n + '개' : W.ask ? '질문 없음' : '질문이 없으면 그대로 제출')) + '</span><button class="b p" data-a="' + (W.ask ? 'send' : 'ask') + '"' + (W.ask && !W.prog ? ' disabled' : '') + '>' + (W.ask ? '제출하기' : '제출') + '</button></div>', same);
+  foot(x + '<div class="bar"><span' + (W.err ? ' class="w"' : W.ask && PEEK ? ' class="s"' : '') + '>' + esc(W.err || (W.ask && PEEK ? '수업 날까지 수정할 수 있어요' : n ? '질문 ' + n + '개' : W.ask ? '질문 없음' : '질문이 없으면 그대로 제출')) + '</span><button class="b p" data-a="' + (W.ask ? 'send' : 'ask') + '"' + (W.ask && !W.prog ? ' disabled' : '') + '>' + (W.ask ? '제출하기' : '제출') + '</button></div>', same);
 }
 function hwSend() {
   A.gen++;
@@ -896,7 +933,7 @@ function partsOf(x) { return x.parts.split(/,\s(?=\D)|,\s(?=\d+\.\s)/).map(funct
 function vPast() {
   show(head('지난 숙제', '', true) + Rows('', (A.d.past || []).map(function (x) {
     var p = partsOf(x), on = x.qs.length || p.length > 1;   // 더 볼 것이 있을 때만 누를 수 있게
-    return (on ? '<button class="row" data-a="sub" data-v="day" data-w="' + esc(x.id) + '">' : '<div class="row">') + '<span><small class="dt">' + dayW(x.due) + '</small>' + esc(p[0][0]) + '<small>' + esc(p[0][1] + (p.length > 1 ? ' 외 ' + (p.length - 1) + '개' : '')) + '</small></span><span class="r">' + (x.prog ? (x.qs.length ? '질문 ' + x.qs.length + '개' : '질문 없음') : '<span class="w" style="font-weight:700">안 냈어요</span>') + (on ? IC.arr : '') + '</span>' + (on ? '</button>' : '</div>');
+    return (on ? '<button class="row" data-a="sub" data-v="day" data-w="' + esc(x.id) + '">' : '<div class="row">') + '<span><small class="dt">' + dayW(x.due) + '</small>' + esc(p[0][0]) + '<small>' + esc([p[0][1]].concat(p.slice(1).map(function (q) { return q.join(' ').trim(); })).join(', ')) + '</small></span><span class="r">' + (x.prog ? (x.qs.length ? '질문 ' + x.qs.length + '개' : '질문 없음') : '<span class="w" style="font-weight:700">안 냈어요</span>') + (on ? IC.arr : '') + '</span>' + (on ? '</button>' : '</div>');
   })));
 }
 function vDay() {
@@ -921,7 +958,7 @@ function kindOf(t) { return isMini(t) ? '미니테스트' : '실전 테스트'; 
 function inAns() { return A.tab === 'ex' && A.sub === 'ans'; }
 function exName(t) { return t.title || '시험'; }
 function exRow(t) {
-  return '<button class="row" data-a="' + (t.submitted ? 'exRes' : 'exOpen') + '" data-v="' + esc(t.id) + '"><span><small class="dt">' + dayW(t.date) + '</small>' + esc(exName(t)) + '</span><span class="r">' + (t.submitted ? '<span class="q">' + t.score + '<s>/' + exN(t) + '</s></span><span class="mini">결과</span>' : '<span class="mini">답 적기</span>') + '</span></button>';
+  return '<button class="row" data-a="' + (t.submitted ? 'exRes' : 'exOpen') + '" data-v="' + esc(t.id) + '"><span><small class="dt">' + dayW(t.date) + '</small>' + esc(exName(t)) + '</span><span class="r">' + (t.submitted ? '<span class="q">' + t.score + '<s>/' + exN(t) + '</s></span>' + IC.arr : '<span class="mini">답 적기</span>') + '</span></button>';
 }
 function vEx(o) {
   if (A.sub === 'ans') return vAns(o);
@@ -967,6 +1004,7 @@ function vAns(o) {
 function ansPaint() {
   $('#ans').innerHTML = E.vals.map(function (a, i) { var s = vShow(a); return '<button data-a="aq" data-v="' + i + '" class="' + (s ? 'an1' : '') + (i === E.cur && !E.ask ? ' cur' : '') + '" aria-label="' + (i + 1) + '번 ' + (s || '빈칸') + '"><small>' + (i + 1) + '</small><span class="' + (s.length > 3 ? 'l' : '') + '">' + esc(s.length > 7 ? s.slice(0, 6) + '…' : s || '·') + '</span></button>'; }).join('');
 }
+function fracKey(a) { var w = a.foc ? a.foc.p : ''; return '<span class="fi"><i' + (w === 'num' ? ' class="on"' : '') + '></i><u></u><i' + (w === 'den' ? ' class="on"' : '') + '></i></span>'; }
 function ansFoot(same) {
   var a = E.vals[E.cur], left = E.vals.filter(vEmpty).length, x = '';
   if (E.ask) {
@@ -974,11 +1012,11 @@ function ansFoot(same) {
     x = '<div class="sheet"><h2>이대로 제출할까요?</h2><div class="s" style="margin:4px 0 14px">' + (L.length ? '<b>' + L.join(', ') + '번</b>이 비어 있어요. ' : '') + '시험은 제출하면 수정할 수 없어요</div><div class="fx"><button class="b" data-a="exNo">다시 보기</button><button class="b p" data-a="exSend">제출하기</button></div>' + (E.err ? '<div class="w" style="margin-top:10px;font-size:13px">' + esc(E.err) + '</div>' : '') + '</div>';
     return foot(x, same);
   }
-  x = '<div class="sheet"><div class="sb"><h2><span>' + (E.cur + 1) + '</span>번 답</h2>' + (E.cur < E.vals.length - 1 ? '<button class="lk" data-a="skip">' + (vEmpty(a) ? '건너뛰기' : '다음 번호') + '</button>' : '') + '</div>';
+  x = '<div class="sheet"><div class="sb"><h2><span>' + (E.cur + 1) + '</span>번 답</h2>' + ((a.mc || a.ch) && E.cur < E.vals.length - 1 ? '<button class="lk" data-a="skip">' + (vEmpty(a) ? '건너뛰기' : '다음 번호') + '</button>' : '') + '</div>';
   if (a.mc) x += '<div class="mc">' + [1, 2, 3, 4, 5].map(function (v) { return '<button data-a="mc" data-v="' + v + '" class="' + (a.v === v ? 'on' : '') + '">' + v + '</button>'; }).join('') + '</div>';
   else if (a.ch) { x += '<div class="s" style="margin-top:4px">옳은 것을 모두 골라 주세요</div><div class="mc">'; for (var i = 0; i < a.n; i++) x += '<button data-a="ch" data-v="' + i + '" class="' + (a.sel.indexOf(i) >= 0 ? 'on' : '') + '">' + chLetters().charAt(i) + '</button>'; x += '</div>'; }
-  else x += '<div class="av">' + uiMath(a, true).outerHTML + '</div><div class="pad">' + ['7', '8', '9', '⌫', '4', '5', '6', '√', '1', '2', '3', '분수', '−', '0', '.', '+', 'i', 'π', '전체 지움', '다음'].map(function (k) { return '<button data-a="pad" data-v="' + k + '" class="' + (k.length > 1 ? 'f' : '') + (k === '다음' ? ' p' : '') + '"' + (k === '⌫' ? ' aria-label="지우기"' : '') + '>' + k + '</button>'; }).join('') + '</div>' + (a.foc ? '<div class="s" style="margin-top:8px;font-size:13px">분수를 또 누르면 분모, 분자, 분수 밖으로 옮겨 가요</div>' : '');
-  x += '</div><div class="bar"><span' + (E.err ? ' class="w"' : '') + '>' + esc(E.err || (left ? '남은 문항 ' + left + '개' : '모두 적었어요')) + '</span><button class="b p" data-a="exAsk">제출</button></div>';
+  else x += '<div class="av">' + uiMath(a, true).outerHTML + '</div><div class="pad">' + ['7', '8', '9', '⌫', '4', '5', '6', '√', '1', '2', '3', '분수', '−', '0', '.', '+', 'i', 'π', '전체 지움', '다음'].map(function (k) { return '<button data-a="pad" data-v="' + k + '" class="' + (k.length > 1 ? 'f' : '') + (k === '다음' && left ? ' p' : '') + '"' + (k === '⌫' ? ' aria-label="지우기"' : '') + (k === '분수' ? ' aria-label="분수"' : '') + '>' + (k === '분수' ? fracKey(a) : k) + '</button>'; }).join('') + '</div>' + (a.foc ? '<div class="s" style="margin-top:8px;font-size:13px">분수를 또 누르면 분모, 분자, 분수 밖으로 옮겨 가요</div>' : '');
+  x += '</div><div class="bar"><span' + (E.err ? ' class="w"' : '') + '>' + esc(E.err || (left ? '남은 문항 ' + left + '개' : '모두 적었어요')) + '</span><button class="b' + (left ? '' : ' p') + '" data-a="exAsk">제출</button></div>';
   foot(x, same);
   var c = $('#ans .cur'), b = $('.body'); if (c && b) { var r = c.getBoundingClientRect(), y = b.getBoundingClientRect(); if (r.bottom > y.bottom - 8 || r.top < y.top) b.scrollTop += r.bottom - y.bottom + 24; }
 }
@@ -1163,7 +1201,7 @@ function lesList() {
 /* ── 내 정보 ── */
 function vMe() {
   var c = A.d.cls || {}, x = h5(), R = function (a, t, r) { return '<button class="row" data-a="' + a + '"><span>' + t + '</span><span class="r">' + esc(r || '') + IC.arr + '</span></button>'; };
-  show(head(A.name, '', true) + '<div class="s" style="margin-top:6px">' + esc(A.d.className) + '</div>' + Sec((x && x.current ? R('nick', '닉네임 바꾸기', x.nick || '아직 없음') : '') + (DEMO ? '' : R('pinChange', '비밀번호 바꾸기') + R('outName', '다른 이름으로 들어가기')) + R('outClass', '반 바꾸기'), 'l') + (!c.yt && !c.tel ? '' : Sec( (c.yt ? '<a class="row" href="' + url(c.yt) + '" target="_blank" rel="noopener"><span>유튜브 채널</span><span class="r">' + esc(c.ytName) + IC.arr + '</span></a>' : '') + (c.tel ? '<a class="row" href="' + url(/Android/i.test(navigator.userAgent) ? 'tel:' + String(c.tel).replace(/[^0-9+]/g, '') : c.vcf || 'tel:' + c.tel) + '" target="_blank" rel="noopener"><span>선생님 연락처 저장</span><span class="r">' + esc(c.tel) + IC.arr + '</span></a>' : ''), 'l')));
+  show(head(A.name, '', true) + '<div class="s" style="margin-top:6px">' + esc(A.d.className) + '</div>' + Sec((x && x.current ? R('nick', '닉네임 바꾸기', x.nick || '아직 없음') : '') + (DEMO ? '' : R('pinChange', '비밀번호 바꾸기') + R('outAsk', '로그아웃')) + (DEMO ? R('outClass', '반 바꾸기') : ''), 'l') + (!c.yt && !c.tel ? '' : Sec( (c.yt ? '<a class="row" href="' + url(c.yt) + '" target="_blank" rel="noopener"><span>유튜브 채널</span><span class="r">' + esc(c.ytName) + IC.arr + '</span></a>' : '') + (c.tel ? '<a class="row" href="' + url(/Android/i.test(navigator.userAgent) ? 'tel:' + String(c.tel).replace(/[^0-9+]/g, '') : c.vcf || 'tel:' + c.tel) + '" target="_blank" rel="noopener"><span>선생님 연락처 저장</span><span class="r">' + esc(c.tel) + IC.arr + '</span></a>' : ''), 'l')));
 }
 
 /* ── 누르기 ── */
@@ -1179,6 +1217,8 @@ var ACT = {
   name: function (v) { var d = initOf(); A.name = v; pinOpen(v, d && d.pins && !d.pins[v] ? 'set' : 'login'); },
   pin: pinKey, pinCancel: function () { A.scr = 'app'; render(); },
   pinChange: function () { pinOpen(A.name, 'change'); }, outName: function () { logout(); pub(); }, outClass: function () { if (DEMO) { A.d = null; A.code = ''; home(); vClass(); return; } logout(true); pub(); },
+  outAsk: function () { focus(true); foot('<div class="sheet"><h2>로그아웃할까요?</h2><div class="s" style="margin:3px 0 14px">다시 들어올 때 반과 이름을 고르고 비밀번호를 눌러요</div><div class="fx"><button class="b" data-a="outNo">취소</button><button class="b p" data-a="outClass">로그아웃</button></div></div>'); },
+  outNo: function () { focus(false); foot(''); },
   alertOk: function () { A.d.auth.alert = 0; render({ keep: true }); api('apiPinAlertSeen', [A.code, A.name, A.tok], function () {}); },
   demoReset: function () { api('apiDemoReset', [A.tok], function () { if (A.code) { A.d = null; load(true); } }); },
   part: function (v) { W.part = +v; W.cur = ''; W.ask = false; render(); },
@@ -1204,7 +1244,7 @@ var ACT = {
   mc: function (v) { var a = E.vals[E.cur]; a.v = a.v === +v ? 0 : +v; exKeep(); if (a.v) nextQ(); ansPaint(); ansFoot(true); },
   ch: function (v) { var a = E.vals[E.cur], i = a.sel.indexOf(+v); if (i >= 0) a.sel.splice(i, 1); else a.sel.push(+v); a.sel.sort(function (x, y) { return x - y; }); exKeep(); ansPaint(); ansFoot(true); },
   pad: function (k) { if (k === '다음') return ACT.skip(); uiPadPress(E.vals[E.cur], k); exKeep(); ansPaint(); ansFoot(true); },
-  skip: function () { if (E.cur < E.vals.length - 1) E.cur++; else nextQ(); ansPaint(); ansFoot(true); },
+  skip: function () { if (E.cur === E.vals.length - 1 && !E.vals.some(vEmpty)) return ACT.exAsk(); if (E.cur < E.vals.length - 1) E.cur++; else nextQ(); ansPaint(); ansFoot(true); },
   exAsk: function () { E.ask = true; E.err = ''; ansPaint(); ansFoot(); }, exNo: function () { E.ask = false; ansPaint(); ansFoot(); }, exSend: exSend,
   pick: function (v) { var t = exBy(A.arg); E.pick = +v; resPaint(); resFoot(t, true); },
   nick: function () { E.nick = null; E.nerr = ''; go('nick'); },
@@ -1295,7 +1335,7 @@ ACT.open = function () { put('mm_open', '1'); begin(); };
 function begin() { start(); splash(); setTimeout(moonImg, 600); }
 skin();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
-if (INAPP || SHARED || DEMO || P0.get('app') === '1' || get('mm_open')) begin();
+if (INAPP || SHARED || DEMO || PEEK || P0.get('app') === '1' || get('mm_open')) begin();
 else {
   guide();
   if (KAKAO) location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(location.href);
