@@ -1,6 +1,6 @@
 // 화면·그림·글꼴을 휴대폰에 저장해 두고 바로 띄움. 새 버전은 뒤에서 받아 다음에 열 때 반영
 // 이 폴더(moon/)만 맡음. 예전 앱의 저장본(h5-*)은 건드리지 않음. 구글(데이터) 요청도 건드리지 않음
-var CACHE = 'moon-ebb0a6e5', CORE = ['./', 'wan.woff2', 'qs.woff2', 'moon_n.webp', 'moon_d.webp', 'w_otter.webp', 'w_rabbit.webp', 'icon-192.png'];
+var CACHE = 'moon-fe54a318', CORE = ['./', 'wan.woff2', 'qs.woff2', 'moon_n.webp', 'moon_d.webp', 'w_otter.webp', 'w_rabbit.webp', 'icon-192.png'];
 var MORE = ['w_hedgehog.webp', 'w_raccoon.webp', 'w_owl.webp', 'w_frog.webp', 'p_otter_thumb.webp', 'p_rabbit_hi.webp', 'p_hedgehog.webp', 'p_owl.webp', 'p_frog.webp', 'p_raccoon.webp', 'p_otter_cheer.webp', 'p_firefly.webp', 'p_rabbit_cheer.webp'];
 self.addEventListener('install', function (e) {
   self.skipWaiting();
