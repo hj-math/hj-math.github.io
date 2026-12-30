@@ -275,16 +275,22 @@ svg.a{width:8px;height:14px;fill:none;stroke:var(--sub);stroke-width:1.6;stroke-
 .lit .b.more{margin-top:8px;background:none;border:0;color:var(--sub);min-height:48px}
 .lit .b.more{color:var(--ink);border:1.5px solid var(--gl);border-radius:16px}.pnl>.vb:first-child{margin-top:0}
 .row small.dt{margin:0 0 1px}
-/* 시험 결과: 점수는 짙은 카드, 문항은 전부 보여 주고 틀린 것만 진하게 */
-.pnl.hero{--hr:#47358F;background:var(--hr);color:#fff;padding:14px 14px 20px 20px}.late .pnl.hero{--hr:#5B4B97}
-.hero .s,.hero .sc s{color:#D9D0F2}.hero .mini{background:rgba(255,255,255,.16);color:#fff}.hero .mini svg.a{stroke:#fff}.hero .rkb{margin-left:5px}
-.hs{align-items:flex-end;margin-top:16px;padding-right:6px}.hs .s{text-align:right}.hs .s b{display:block;color:#fff;font-size:22px;line-height:1.25}
+/* 시험 결과: 문항은 전부 보여 주고 틀린 것만 진하게 */
 .g.four{grid-template-columns:repeat(4,1fr)}
 .pnl .g.ox button{background:var(--in);color:var(--sub);height:58px}.pnl .g.ox .x{background:var(--on);color:var(--onk);box-shadow:none}
 .pnl .g.ox .cur{box-shadow:0 0 0 2px var(--pn),0 0 0 4px var(--on)}
 .pnl .g.many button{flex-direction:row;gap:4px;height:44px}.g.many svg{width:12px;height:12px;stroke-width:2.4}
 
 .pnl .tr .tv{paint-order:stroke;stroke:var(--pn);stroke-width:4px;stroke-linejoin:round}
+.pnl .rkb{margin:0 0 0 5px}.pnl .mini svg.a{margin-left:8px}
+.h1{gap:20px;padding:2px 4px 0 2px}.ring{position:relative;width:132px;height:132px;flex:none}.ring svg{width:100%;height:100%;display:block}
+.ring circle{fill:none;stroke:var(--gl);stroke-width:8}.ring .y{stroke:var(--on)}.ring .sc{position:absolute;inset:0;text-align:center;font-size:42px;line-height:132px}.ring .sc s{font-size:17px}
+.hr{display:flex;flex-direction:column;align-items:flex-end;gap:8px}.av1{display:flex;align-items:baseline;gap:8px}.av1 b{font-size:22px;letter-spacing:-.02em}.hr .mini{margin-top:4px}
+.hs{align-items:flex-end}.hs .s{text-align:right}.hs .s b{display:block;font-size:22px;line-height:1.25}
+.sbar{display:flex;gap:5px;margin-top:18px}.sbar i{flex:1;height:7px;border-radius:4px;background:var(--gl)}.sbar .y{background:var(--on)}.sbar.th{gap:3px}
+.h3c{text-align:center;padding-top:2px}.h3c .sc{margin:12px 0 16px}.h3r{display:flex;align-items:center;justify-content:center;gap:16px}.h3r .s b{font-size:15px}
+.go .y{animation:seg .3s ease-out backwards}@keyframes seg{from{stroke:var(--gl);background:var(--gl)}}@media(prefers-reduced-motion:reduce){.go .y{animation:none}}
+.pnl .g.many .x{background:var(--in);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--on);font-weight:700}.pnl .g.many .x.cur{background:var(--on);color:var(--onk)}
 
 </style></head><body><div id="app"></div>
 <script>
@@ -972,10 +978,26 @@ function vRes(o) {
   var n = exN(t), wr = []; t.marks.forEach(function (m, i) { if (!m) wr.push(i); });
   if (E.rid !== t.id) { E.rid = t.id; E.pick = wr.length ? wr[0] : -1; }
   var first = E.shown !== t.id; E.shown = t.id;
-  show(head(exName(t), '', true) + '<section class="pnl hero"><div class="sb"><span class="s">' + dayW(t.date) + '</span><button class="mini" data-a="sub" data-v="rank" data-w="' + esc(t.id) + '">' + (t.rank ? t.count + '명 중 <b class="rkb">' + t.rank + '등</b>' + IC.arr : '반 순위' + IC.arr) + '</button></div><div class="sb hs"><div class="q sc"><span id="score">' + (first ? 0 : t.score) + '</span><s>/' + n + '</s></div><div class="s">반 평균<b>' + esc(t.avg) + '</b></div></div></section>' +
+  show(head(exName(t), '', true) + heroOf(t, first) +
     Sec('<h2>' + (wr.length ? '틀린 문항 ' + wr.length + '개' : '모두 맞혔어요') + '</h2><div class="g no rs ox ' + (n <= 5 ? 'five' : n <= 8 ? 'four' : n <= 10 ? 'five' : 'many') + '" id="res">' + t.marks.map(function (m, i) { return '<button data-a="pick" data-v="' + i + '" data-x="' + (m ? '' : 'x') + '" aria-label="' + (i + 1) + '번 ' + (m ? '맞음' : '틀림') + '"><small>' + (i + 1) + '</small><svg viewBox="0 0 16 16"><path d="' + (m ? 'M3 8.5l3.4 3.4L13 5' : 'M4 4l8 8M12 4l-8 8') + '"/></svg></button>'; }).join('') + '</div>' + (t.late ? '<p class="s" style="margin:12px 0 0">늦게 낸 답이라 순위에는 들어가지 않아요</p>' : '')) + trend(t), '', o);
   resPaint(); resFoot(t, true);
   E.rk = null; if (first) count(t.score);
+}
+/** 결과 맨 위: 점수, 반 평균, 등수 */
+function heroOf(t, first) {
+  var n = exN(t), V = +(/[?&]hv=(\d)/.exec(location.search) || [0, 1])[1], sc = '<span id="score">' + (first ? 0 : t.score) + '</span><s>/' + n + '</s>',
+    rk = '<button class="mini" data-a="sub" data-v="rank" data-w="' + esc(t.id) + '">' + (t.rank ? t.count + '명 중 <b class="rkb">' + t.rank + '등</b>' : '반 순위') + IC.arr + '</button>';
+  var go = first ? ' go' : '', dl = function (i) { return 'style="animation-delay:' + Math.round(i * Math.min(110, 700 / n)) + 'ms"'; }, o = '', i;
+  if (V === 1) {
+    var R = 57, gap = n > 12 ? 5 : 9, C = 2 * Math.PI * R, sg = C / n - gap;   // 문항 수만큼 나뉜 고리, 맞힌 개수만큼 채움
+    for (i = 0; i < n; i++) o += '<circle class="' + (i < t.score ? 'y' : '') + '" ' + dl(i) + ' cx="66" cy="66" r="' + R + '" stroke-dasharray="' + sg.toFixed(2) + ' ' + (C - sg).toFixed(2) + '" transform="rotate(' + (-90 + 360 * i / n + gap / 2 / C * 360).toFixed(2) + ' 66 66)"/>';
+    return Sec('<div class="h1 sb"><div class="ring' + go + '"><svg viewBox="0 0 132 132" aria-hidden="true">' + o + '</svg><div class="q sc">' + sc + '</div></div><div class="hr"><div class="s">' + dayW(t.date) + '</div><div class="av1"><span class="s">반 평균</span><b>' + esc(t.avg) + '</b></div>' + rk + '</div></div>');
+  }
+  if (V === 2) {
+    for (i = 0; i < n; i++) o += '<i class="' + (i < t.score ? 'y' : '') + '" ' + dl(i) + '></i>';
+    return Sec('<div class="sb"><span class="s">' + dayW(t.date) + '</span>' + rk + '</div><div class="sb hs" style="margin-top:8px"><div class="q sc">' + sc + '</div><div class="s">반 평균<b>' + esc(t.avg) + '</b></div></div><div class="sbar' + go + (n > 12 ? ' th' : '') + '">' + o + '</div>');
+  }
+  return Sec('<div class="h3c"><div class="s">' + dayW(t.date) + '</div><div class="q sc">' + sc + '</div><div class="h3r"><span class="s">반 평균 <b>' + esc(t.avg) + '</b></span>' + rk + '</div></div>');
 }
 /** 이 시험까지 최근 네 번: 내 점수(실선)와 반 평균(점선). 문항 수가 섞이면 정답률로 그림 */
 function trend(t) {
