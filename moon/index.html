@@ -296,7 +296,7 @@ svg.a{width:8px;height:14px;fill:none;stroke:var(--sub);stroke-width:1.6;stroke-
 .pc.go path{stroke-dasharray:1 1.2;animation:pcl .24s ease-out backwards}@keyframes pcl{from{stroke-dashoffset:1.1}}
 @media(prefers-reduced-motion:reduce){.pc.go path{animation:none}}
 
-</style></head><body><div id="app"></div>
+.pubn .mini{flex:none}.pubn span{flex:1}</style></head><body><div id="app"></div>
 <script>
 function mathParse(text) {
   var s = String(text == null ? '' : text).replace(/\s+/g, '');
@@ -603,6 +603,7 @@ function foot(html, same) { var f = $('.foot'); f.className = 'foot' + (same ? '
 function note() {
   if (DEMO) return '<div class="note"><span>선생님 체험이에요. 기록에 남지 않아요</span><button class="lk" data-a="demoReset">처음부터</button></div>';
   if (A.scr !== 'app') return '';
+  if (SHARED && A.name && A.d && !(A.d.auth && A.d.auth.alert)) return '<div class="note pubn"><span>' + (A.po ? '보내지 않은 내용이 지워져요' : '<b>' + esc(A.name) + '</b>') + '</span>' + (A.po ? '<button class="lk" data-a="pubNo">계속하기</button>' : '') + '<button class="mini" data-a="pubOut">나가기</button></div>';
   if (A.d && A.d.auth && A.d.auth.alert) return '<div class="note"><span>내 이름으로 비밀번호를 ' + A.d.auth.alert + '번 틀린 기록이 있어요</span><button class="lk" data-a="alertOk">확인</button></div>';
   if (A.off) return '<div class="note"><span>인터넷이 끊겨 저장된 내용을 보여 드려요</span><button class="lk" data-a="again">다시</button></div>';
   return '';
@@ -720,8 +721,9 @@ function pinCall(fn, args) {
 }
 function lost(r) { del('qtok_' + A.code); del(kMe()); A.tok = ''; A.d = null; home(); pinOpen(A.name, r && (r.hasPin === false || (r.auth && r.auth.hasPin === false)) ? 'set' : 'login', '비밀번호를 다시 눌러 주세요'); }
 function logout(all) {
-  del(kMe()); del('qname_' + A.code); del('qtok_' + A.code); A.name = ''; A.tok = ''; A.temp = false; A.d = null; home();
-  if (all) { del('q_ban'); A.code = ''; vClass(); } else vName();
+  A.po = false; W.sel = {}; W.cur = ''; W.edit = false; E.vals = []; E.id = '';
+  if (!SHARED) del(kMe()), del('qname_' + A.code), del('qtok_' + A.code); A.name = ''; A.tok = ''; A.temp = false; A.d = null; home();
+  if (all) { if (!SHARED) del('q_ban'); A.code = ''; vClass(); } else vName();
 }
 
 /* ── 열기: 저장해 둔 화면을 먼저 그리고, 뒤에서 최신으로 바꿈 ── */
@@ -1276,6 +1278,16 @@ function guide() {
   var how = A.ok ? '<p class="s">설치했어요. 홈 화면의 달 아이콘으로 열어 주세요</p>' : KAKAO ? li(['오른쪽 ' + (IOS ? '아래' : '위') + ' <b>메뉴</b> 누르기', '<b>' + (IOS ? 'Safari로 열기' : '다른 브라우저로 열기') + '</b>', '열린 화면에서 설치하기']) : inst ? '<button class="b p" style="margin-top:20px" data-a="inst">앱 설치하기</button>' :
     IOS ? li(['<b>공유</b> 버튼 누르기<br><span class="s">안 보이면 주소창 옆 ··· 안에 있어요</span>', '<b>홈 화면에 추가</b>', '오른쪽 위 <b>추가</b>']) : li(['크롬 오른쪽 위 <b>⋮</b> 누르기', '<b>홈 화면에 추가</b>', '<b>설치</b>']);
   show('<div class="mid"><img src="icon-192.png" alt="" width="104" height="104" style="border-radius:24px"><div class="logo">Moon Math</div><div class="s" style="margin-top:8px">숙제 질문, 시험, 수업 영상을 한곳에서</div><div style="width:100%;max-width:360px">' + how + '<button class="b" style="margin-top:12px" data-a="open">설치하지 않고 열기</button></div></div>');
+}
+/* 공용 기기: 쓰고 나면 [나가기]. 그냥 두고 가면 3분 뒤(적던 내용이 있으면 10분 뒤) 저절로 나감 */
+function pubDirty() { return inAns() ? !!(E.vals && E.vals.some(function (a) { return !vEmpty(a); })) : !!(A.d && A.d.round && Object.keys(W.sel || {}).length && edited()); }
+ACT.pubNo = function () { A.po = false; pubBar(); };
+ACT.pubOut = function () { if (W.busy || E.busy) return; if (!A.po && pubDirty()) { A.po = true; pubBar(); return; } logout(); pub(); };
+function pubBar() { var e = $('.pubn'); if (e) e.outerHTML = note(); }
+if (SHARED) {
+  var pubAt = Date.now();
+  ['pointerdown', 'keydown', 'input'].forEach(function (n) { document.addEventListener(n, function () { pubAt = Date.now(); }, true); });
+  setInterval(function () { var t = Date.now() - pubAt; if (W.busy || E.busy || A.scr === 'class' || t < (A.scr === 'app' && pubDirty() ? 6e5 : 18e4)) return; pubAt = Date.now(); if (A.name || A.code) { logout(true); pub(); } }, 5000);
 }
 ACT.inst = function () { if (inst) { inst.prompt(); inst = null; } };
 ACT.open = function () { put('mm_open', '1'); begin(); };

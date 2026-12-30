@@ -1,14 +1,27 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Moon Math 공용</title>
 <link rel="manifest" href="manifest.webmanifest?v=5">
 <link rel="icon" href="../moon/icon-192.png"><link rel="apple-touch-icon" href="../moon/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Moon Math 공용"><meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#2B2150">
-<style>html,body{margin:0;height:100%;overflow:hidden;background:#2B2150}iframe{position:fixed;inset:0;width:100%;height:100%;border:0}</style></head><body>
+<meta name="theme-color" content="#ECE7F5">
+<style>
+@font-face{font-family:Wan;src:url(../moon/wan.woff2) format("woff2");font-weight:400 700}
+html,body{margin:0;height:100%;background:#ECE7F5;color:#241B45;font:15px/1.5 Wan,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#2B2150}
+main{min-height:100%;box-sizing:border-box;padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+h1{font-size:24px;margin:18px 0 4px}p{margin:0;color:#6F6889;font-size:14px}section{width:100%;max-width:360px;margin-top:22px}
+.c{background:#fff;border-radius:20px;padding:18px 20px;text-align:left}.c ol{margin:0;padding-left:20px;line-height:2}.c p{margin-bottom:6px}
+a,button{display:flex;align-items:center;justify-content:center;width:100%;height:52px;box-sizing:border-box;border:0;border-radius:14px;margin-top:10px;background:#fff;color:#241B45;font:700 15px Wan,sans-serif;text-decoration:none;cursor:pointer}
+.p{background:#47358F;color:#fff}
+</style></head><body>
 <script>
-/* 예전 아이콘으로 열면 이 화면 안에 새 앱을 꽉 차게 띄움(주소 표시줄이 나오지 않게). 브라우저로 열면 새 설치 안내로 보냄 */
-var icon = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+/* 아이콘으로 열면 앱을 꽉 차게 띄우고, 브라우저로 열면 공용 앱 설치 안내를 보여 줌 (moon/에서 설치하면 학생 개인용 앱이 깔리기 때문) */
+var icon = matchMedia('(display-mode: standalone)').matches || navigator.standalone, UA = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1), ev = null;
 if (icon) { var f = document.createElement('iframe'); f.allow = 'clipboard-write'; f.title = 'Moon Math 공용'; f.src = '../moon/?shared=1&app=1'; document.body.appendChild(f); }
-else location.replace('../moon/?shared=1');
+else {
+  document.body.innerHTML = '<main><img src="../moon/icon-192.png" width="92" height="92" alt="" style="border-radius:22px"><h1>Moon Math 공용</h1><p>학원 기기를 여러 학생이 같이 쓸 때 설치하세요<br>로그인이 기기에 남지 않아요</p><section id="how"></section></main>';
+  var paint = function () { document.getElementById('how').innerHTML = (ev ? '<button class="p" id="go">공용 앱 설치하기</button>' : '<div class="c"><ol>' + (ios ? '<li>공유 버튼 누르기</li><li>홈 화면에 추가</li><li>오른쪽 위 추가</li>' : '<li>크롬 오른쪽 위 ⋮ 누르기</li><li>홈 화면에 추가</li><li>설치</li>') + '</ol></div>') + '<a href="../moon/?shared=1">설치하지 않고 열기</a>'; var g = document.getElementById('go'); if (g) g.onclick = function () { ev.prompt(); ev = null; paint(); }; };
+  addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); ev = e; paint(); }); paint();
+}
 </script></body></html>
