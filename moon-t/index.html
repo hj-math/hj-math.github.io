@@ -996,14 +996,14 @@ function vWho(keep) {
 
 /* ── 메뉴: 안내 문구, 학생 화면 ── */
 /** 서버의 안내 문구가 예전 앱 이름이면 지금 앱에 맞게 바꿔 보냄 */
-function kPin() { var d = D(); return !/손바닥|H5/.test(d.kakaoPin) ? d.kakaoPin : ['📌 [' + d.cls.name + '] Moon Math 앱', '👉 ' + d.appLink, '처음 한 번 설치하고 반, 이름, 비밀번호를 넣어요', '· 숙제: 질문할 문제의 번호를 눌러 제출 (수업 당일까지 수정 가능)', '  수업 시작 30분 전까지 제출하면 좋아요', '· 시험: 답을 앱에서 입력하고 바로 채점 확인'].join('\n'); }
-function kHw() { return String(D().kakaoHw || '').split('\n').map(function (l) { return /손바닥/.test(l) ? '(앱이 있으면 달 아이콘으로 열어도 돼요)' : l; }).join('\n'); }
+function kPin() { var d = D(); return ['🌙 [' + d.cls.name + '] Moon Math 앱', '👉 ' + d.appLink, '', '설치하고 반, 이름, 비밀번호를 넣어 주세요.', '', '📝 숙제: 질문할 번호를 골라 제출', '✏️ 시험: 답을 내면 바로 채점, 반 순위 확인', '🎬 수업: 수업 영상과 자료 보기', '', '숙제는 질문이 없어도 제출해 주세요.', '수업 30분 전까지 내면 좋아요.', '수업 당일까지 수정할 수 있어요.'].join('\n'); }
+function kHw() { var d = D(), r = d.round; if (!r) return ''; return ['📝 [' + d.cls.name + '] ' + (r.due ? md(r.due) + '까지 낼 숙제' : '이번 숙제'), '👉 ' + d.appOpen, ''].concat(r.parts.map(function (p) { return '· ' + p.label + ' ' + (p.rt || p.from + '~' + p.to) + '번'; }), ['', '질문할 번호를 골라 제출해 주세요.', '질문이 없어도 제출해 주세요.', '', '🌙 앱을 설치했으면 달 아이콘으로 열어도 돼요.']).join('\n'); }
 function vMenu(keep) {
   var d = D();
   show({ t: '메뉴', s: esc(cname()), keep: keep, b: '<div class="narrow">' + P('<button class="row" data-a="peekPick"><span>학생 화면으로 체험<small>학생을 고르면 지금 화면이 그대로 열려요. 저장되지 않아요</small></span>' + IC.arr + '</button>', 'l') +
     P('<h2>처음 안내 문구</h2><div class="s" style="margin:3px 0 12px">단체방 공지나 새 학생에게 보내세요</div><div class="ta">' + esc(kPin()) + '</div><div class="bs"><button class="b p1" data-a="copyPin">복사</button></div>') +
     P('<div class="row"><span>설치 주소<small>' + esc(d.appLink) + '</small></span>' + mini('copyT', '복사', d.appLink) + '</div><div class="row"><span>앱 바로 열기 주소<small>' + esc(d.appOpen) + '</small></span>' + mini('copyT', '복사', d.appOpen) + '</div>', 'l') +
-    P('<div class="s">학생 추가와 퇴원, 새 반은 구글 시트에서 바꿔요. 바꾼 뒤 새로고침을 누르면 바로 반영돼요</div>') + '<p class="s" style="text-align:center;margin-top:18px">12월 31일 08:15 업데이트</p></div>' });
+    P('<div class="s">학생 추가와 퇴원, 새 반은 구글 시트에서 바꿔요. 바꾼 뒤 새로고침을 누르면 바로 반영돼요</div>') + '<p class="s" style="text-align:center;margin-top:18px">12월 31일 08:19 업데이트</p></div>' });
 }
 function fracKey(a) { var w = a.foc ? a.foc.p : ''; return '<span class="fi"><i' + (w === 'num' ? ' class="on"' : '') + '></i><u></u><i' + (w === 'den' ? ' class="on"' : '') + '></i></span>'; }
 function copy(t, say) {
