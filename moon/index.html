@@ -289,7 +289,8 @@ svg.a{width:8px;height:14px;fill:none;stroke:var(--sub);stroke-width:1.6;stroke-
 .pnl .g.pc button{background:var(--in);color:var(--ink);height:52px;border-radius:14px}.pnl .g.pc.five button,.pnl .g.pc.four button{height:80px;flex-direction:column;gap:3px}
 .pk{position:relative;display:block;width:44px;height:44px}.pk b{position:relative;z-index:1;display:block;line-height:44px;text-align:center;font-size:16px;font-weight:500}.pnl .g.pc .x b{font-weight:700}
 .pk svg{position:absolute;inset:0;width:44px;height:44px;-webkit-mask:var(--gr) 0 0/48px;mask:var(--gr) 0 0/48px}
-.pk path{fill:none;stroke:var(--po);stroke-width:2.5;stroke-linecap:round}.x .pk path,.allr .pk path{stroke:var(--pr)}.x .pk path{stroke-width:3.2}
+.pk path{fill:none;stroke:var(--po);stroke-width:2.5;stroke-linecap:round}.x .pk path{stroke:var(--pr)}.x .pk path{stroke-width:3.2}
+.vk .x .pk b{transform:translate(-3px,4px)}.vk .x .pk path{stroke-width:3.4}
 .pc em{font-style:normal;font-size:13px;line-height:1;color:var(--sub)}
 .pnl .g.pc .cur{background:var(--in);color:var(--ink);border:0;transform:none;box-shadow:inset 0 0 0 2px var(--on)}
 .pc.go path{stroke-dasharray:1 1.2;animation:pcl .24s ease-out backwards}@keyframes pcl{from{stroke-dashoffset:1.1}}
@@ -991,13 +992,13 @@ function vRes(o) {
   if (E.rid !== t.id) { E.rid = t.id; E.rall = false; E.pick = wr.length ? wr[0] : -1; }
   var first = E.shown !== t.id, rt = isMini(t) && rateOf(t, 0) !== null; E.shown = t.id;
   show(head(exName(t), '', true) + heroOf(t, first) +
-    Sec('<div class="sb"><h2>' + (wr.length ? '틀린 문항 ' + wr.length + '개' : '모두 맞혔어요') + '</h2>' + (rt ? '<span class="s">숫자는 반 정답률</span>' : '') + '</div><div class="g no rs pc ' + (PC === 2 ? 'allr ' : '') + (first ? 'go ' : '') + (isMini(t) ? n <= 5 ? 'five' : n <= 8 ? 'four' : 'five' : 'many') + '" id="res">' + t.marks.map(function (m, i) {
+    Sec('<div class="sb"><h2>' + (wr.length ? '틀린 문항 ' + wr.length + '개' : '모두 맞혔어요') + '</h2>' + (rt ? '<span class="s">숫자는 반 정답률</span>' : '') + '</div><div class="g no rs pc ' + (PC === 2 ? 'vk ' : '') + (first ? 'go ' : '') + (isMini(t) ? n <= 5 ? 'five' : n <= 8 ? 'four' : 'five' : 'many') + '" id="res">' + t.marks.map(function (m, i) {
       return '<button data-a="pick" data-v="' + i + '" data-x="' + (m ? '' : 'x') + '" aria-label="' + (i + 1) + '번 ' + (m ? '맞음' : '틀림') + (rt ? ', 반 정답률 ' + rateOf(t, i) + '%' : '') + '"><span class="pk"><b>' + (i + 1) + '</b>' + pencil(m, i, n) + '</span>' + (rt ? '<em>' + rateOf(t, i) + '%</em>' : '') + '</button>';
     }).join('') + '</div>' + (t.late ? '<p class="s" style="margin:12px 0 0">늦게 낸 답이라 순위에는 들어가지 않아요</p>' : '')) + (isMini(t) ? trend(t) : review(t)), '', o);
   resPaint(); resFoot(t, true);
   E.rk = null; if (first) count(t.score);
 }
-var PC = /[?&]pc=2/.test(location.search) ? 2 : 1;   // 비교용: 1 틀린 것만 빨강, 2 모두 빨강
+var PC = /[?&]pc=1/.test(location.search) ? 1 : 2;   // 비교용: 틀린 문항 1 빗금, 2 체크(기본)
 /** 색연필 채점: 맞으면 동그라미, 틀리면 빗금. 문항마다 조금씩 다르게(같은 문항은 늘 같은 모양) */
 function pencil(ok, i, n) {
   var k = (i * 7 + 3) % 5, d = '', a, j, w = function (q) { return Math.sin(q * 2 + k * 1.3) * .6 + Math.sin(q * 3 + i) * .3; };
@@ -1006,7 +1007,8 @@ function pencil(ok, i, n) {
     for (j = 0; j <= N; j++) { a = st + turn * j / N; var R = 17.4 + w(a) - (j / N) * 1.9 + (j < 2 ? 1.2 - j * .6 : 0); P.push([22 + R * 1.06 * Math.cos(a), 22 + R * .97 * Math.sin(a)]); }
     d = 'M' + P[0][0].toFixed(1) + ' ' + P[0][1].toFixed(1);
     for (j = 1; j < N; j++) d += 'Q' + P[j][0].toFixed(1) + ' ' + P[j][1].toFixed(1) + ' ' + ((P[j][0] + P[j + 1][0]) / 2).toFixed(1) + ' ' + ((P[j][1] + P[j + 1][1]) / 2).toFixed(1);
-  } else d = 'M' + (36 + k * .6) + ' ' + (4.5 + k * .4) + 'Q' + (25 + k * .7) + ' ' + (17 + k * .5) + ' ' + (7 + k * .5) + ' ' + (39.5 - k * .5);
+  } else if (PC === 2) d = 'M' + (25 + k * .3) + ' ' + (8 + k * .3) + 'Q' + (28.5 + k * .2) + ' ' + (10 + k * .3) + ' ' + (30 + k * .2) + ' ' + (15 + k * .15) + 'Q' + (34 + k * .2) + ' ' + (7 + k * .2) + ' ' + (40.8 + k * .2) + ' ' + (1.8 + k * .2);
+  else d = 'M' + (36 + k * .6) + ' ' + (4.5 + k * .4) + 'Q' + (25 + k * .7) + ' ' + (17 + k * .5) + ' ' + (7 + k * .5) + ' ' + (39.5 - k * .5);
   return '<svg viewBox="0 0 44 44" aria-hidden="true"><path pathLength="1" style="animation-delay:' + Math.round(150 + i * Math.min(130, 900 / n)) + 'ms" d="' + d + '"/></svg>';
 }
 /** 결과 맨 위: 점수, 그 아래 반 평균과 등수 */
