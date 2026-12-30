@@ -291,6 +291,8 @@ svg.a{width:8px;height:14px;fill:none;stroke:var(--sub);stroke-width:1.6;stroke-
 .bar2{flex:1;height:7px;border-radius:4px;background:var(--gl)}.bar2 i{display:block;height:100%;border-radius:4px;background:var(--on)}.rv em{font-style:normal;font-weight:500;width:44px;text-align:right;font-variant-numeric:tabular-nums}
 .rvm{width:100%;margin-top:14px;height:42px}
 .tabs.kd{margin:0 0 10px}.tabs.kd button{background:var(--pn);height:38px;padding:0 15px}.kd+.rows{margin-top:0}
+.g.rt em{font-style:normal;font-size:13px;font-weight:500;line-height:1;letter-spacing:-.03em}
+.pnl .g.rt button{height:76px;gap:5px}.pnl .g.rt.many button{height:54px;flex-flow:row wrap;align-content:center;gap:5px 3px}.g.rt.many em{width:100%;text-align:center}
 
 </style></head><body><div id="app"></div>
 <script>
@@ -986,9 +988,9 @@ function vRes(o) {
   var t = exBy(A.arg); if (!t || !t.submitted) { home(); return render(); }
   var n = exN(t), wr = []; t.marks.forEach(function (m, i) { if (!m) wr.push(i); });
   if (E.rid !== t.id) { E.rid = t.id; E.rall = false; E.pick = wr.length ? wr[0] : -1; }
-  var first = E.shown !== t.id; E.shown = t.id;
+  var first = E.shown !== t.id, rt = RT && rateOf(t, 0) !== null; E.shown = t.id;
   show(head(exName(t), '', true) + heroOf(t, first) +
-    Sec('<h2>' + (wr.length ? '틀린 문항 ' + wr.length + '개' : '모두 맞혔어요') + '</h2><div class="g no rs ox ' + (n <= 5 ? 'five' : n <= 8 ? 'four' : n <= 10 ? 'five' : 'many') + '" id="res">' + t.marks.map(function (m, i) { return '<button data-a="pick" data-v="' + i + '" data-x="' + (m ? '' : 'x') + '" aria-label="' + (i + 1) + '번 ' + (m ? '맞음' : '틀림') + '"><small>' + (i + 1) + '</small><svg viewBox="0 0 16 16"><path d="' + (m ? 'M3 8.5l3.4 3.4L13 5' : 'M4 4l8 8M12 4l-8 8') + '"/></svg></button>'; }).join('') + '</div>' + (t.late ? '<p class="s" style="margin:12px 0 0">늦게 낸 답이라 순위에는 들어가지 않아요</p>' : '')) + (isMini(t) ? trend(t) : review(t)), '', o);
+    Sec('<div class="sb"><h2>' + (wr.length ? '틀린 문항 ' + wr.length + '개' : '모두 맞혔어요') + '</h2>' + (rt ? '<span class="s">숫자는 반 정답률</span>' : '') + '</div><div class="g no rs ox ' + (rt ? 'rt ' : '') + (n <= 5 ? 'five' : n <= 8 ? 'four' : n <= 10 ? 'five' : 'many') + '" id="res">' + t.marks.map(function (m, i) { return '<button data-a="pick" data-v="' + i + '" data-x="' + (m ? '' : 'x') + '" aria-label="' + (i + 1) + '번 ' + (m ? '맞음' : '틀림') + '"><small>' + (i + 1) + '</small><svg viewBox="0 0 16 16"><path d="' + (m ? 'M3 8.5l3.4 3.4L13 5' : 'M4 4l8 8M12 4l-8 8') + '"/></svg>' + (rt ? '<em>' + rateOf(t, i) + '%</em>' : '') + '</button>'; }).join('') + '</div>' + (t.late ? '<p class="s" style="margin:12px 0 0">늦게 낸 답이라 순위에는 들어가지 않아요</p>' : '')) + (isMini(t) ? trend(t) : review(t)), '', o);
   resPaint(); resFoot(t, true);
   E.rk = null; if (first) count(t.score);
 }
@@ -1000,15 +1002,16 @@ function heroOf(t, first) {
 /** 문항별 반 정답률(%). 절반 넘게 내기 전에는 null */
 function rateOf(t, i) { var need = Math.min(t.total, Math.max(3, Math.ceil(t.total / 2))); return t.count >= need && t.right ? Math.round(t.right[i] / t.count * 100) : null; }
 /** 실전 테스트: 틀린 문항을 반 정답률이 높은 순서로. 친구들은 맞혔는데 나만 놓친 문항이 맨 위 */
+var RT = /[?&]rt=1/.test(location.search);   // 비교용: 칸마다 정답률
 function review(t) {
   var L = []; t.marks.forEach(function (m, i) { if (!m) L.push(i); }); if (!L.length) return '';
   var on = rateOf(t, 0) !== null; if (on) L.sort(function (a, b) { return t.right[b] - t.right[a] || a - b; });
-  var P = E.rall || L.length <= 6 ? L : L.slice(0, 5);
+  var M = RT ? 3 : 5, P = E.rall || L.length <= M + 1 ? L : L.slice(0, M);
   var x = '<section class="pnl" id="rev"><div class="sb"><h2>먼저 다시 볼 문항</h2>' + (on ? '<span class="s">반 정답률</span>' : '') + '</div>' + (on ? '' : '<div class="s" style="margin-top:3px">친구들이 더 내면 정답률 순서로 보여요</div></section>');
   if (!on) return x;
   return x + '<div class="rv">' + P.map(function (i) {
     var p = rateOf(t, i); return '<button data-a="pick" data-v="' + i + '"><b>' + (i + 1) + '번</b>' + (p === null ? '<span></span>' : '<span class="bar2"><i style="width:' + p + '%"></i></span><em>' + p + '%</em>') + '</button>';
-  }).join('') + '</div>' + (L.length > 6 ? '<button class="mini rvm" data-a="revAll">' + (E.rall ? '접기' : (L.length - 5) + '개 더 보기') + '</button>' : '') + '</section>';
+  }).join('') + '</div>' + (L.length > M + 1 ? '<button class="mini rvm" data-a="revAll">' + (E.rall ? '접기' : (L.length - M) + '개 더 보기') + '</button>' : '') + '</section>';
 }
 /** 미니테스트만, 이 시험까지 최근 네 번: 내 점수(실선)와 반 평균(점선). 문항 수가 섞이면 정답률로 그림 */
 function trend(t) {
