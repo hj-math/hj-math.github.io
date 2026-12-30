@@ -274,6 +274,17 @@ svg.a{width:8px;height:14px;fill:none;stroke:var(--sub);stroke-width:1.6;stroke-
 .rows .row .r .mini+.mini{margin-left:0}
 .lit .b.more{margin-top:8px;background:none;border:0;color:var(--sub);min-height:48px}
 .lit .b.more{color:var(--ink);border:1.5px solid var(--gl);border-radius:16px}.pnl>.vb:first-child{margin-top:0}
+.row small.dt{margin:0 0 1px}
+/* 시험 결과: 점수는 짙은 카드, 문항은 전부 보여 주고 틀린 것만 진하게 */
+.pnl.hero{--hr:#47358F;background:var(--hr);color:#fff;padding:14px 14px 20px 20px}.late .pnl.hero{--hr:#5B4B97}
+.hero .s,.hero .sc s{color:#D9D0F2}.hero .mini{background:rgba(255,255,255,.16);color:#fff}.hero .mini svg.a{stroke:#fff}.hero .rkb{margin-left:5px}
+.hs{align-items:flex-end;margin-top:16px;padding-right:6px}.hs .s{text-align:right}.hs .s b{display:block;color:#fff;font-size:22px;line-height:1.25}
+.g.four{grid-template-columns:repeat(4,1fr)}
+.pnl .g.ox button{background:var(--in);color:var(--sub);height:58px}.pnl .g.ox .x{background:var(--on);color:var(--onk);box-shadow:none}
+.pnl .g.ox .cur{box-shadow:0 0 0 2px var(--pn),0 0 0 4px var(--on)}
+.pnl .g.many button{flex-direction:row;gap:4px;height:44px}.g.many svg{width:12px;height:12px;stroke-width:2.4}
+
+.pnl .tr .tv{paint-order:stroke;stroke:var(--pn);stroke-width:4px;stroke-linejoin:round}
 
 </style></head><body><div id="app"></div>
 <script>
@@ -775,6 +786,8 @@ function when(due) {   // '12/29(화)' → 오늘·내일·12월 29일
   return a[0] + '월 ' + a[1] + '일';
 }
 function dayName(due) { var a = mdOf(due); return a ? a[0] + '월 ' + a[1] + '일' : ''; }
+/** '12/29(화)' → 12월 29일 (화) */
+function dayW(d) { var m = String(d || '').match(/\(([일월화수목금토])\)/); return dayName(d) + (m ? ' (' + m[1] + ')' : ''); }
 function hwCount() {
   var c = mine() && mine().me && mine().me.cal; if (!c || !c.days.length) return null;
   var over = A.d.round && A.d.round.overdue, done = c.days.filter(function (x) { return x.p; }).length;
@@ -795,7 +808,6 @@ function vHw(o) {
   paint(); hwFoot(true);
 }
 function paint() {
-  $('#hint').style.visibility = picks().length ? 'hidden' : '';
   [].forEach.call(document.querySelectorAll('#grid button'), function (b) {
     var k = key(W.part, b.dataset.v), s = W.sel[k];
     b.className = (s ? 'on' : '') + (W.cur === k ? ' cur' : ''); b.setAttribute('aria-pressed', s ? 'true' : 'false');
@@ -861,7 +873,7 @@ function partsOf(x) { return x.parts.split(/,\s(?=\D)|,\s(?=\d+\.\s)/).map(funct
 function vPast() {
   show(head('지난 숙제', '', true) + Rows('', (A.d.past || []).map(function (x) {
     var p = partsOf(x), on = x.qs.length || p.length > 1;   // 더 볼 것이 있을 때만 누를 수 있게
-    return (on ? '<button class="row" data-a="sub" data-v="day" data-w="' + esc(x.id) + '">' : '<div class="row">') + '<span>' + esc(p[0][0]) + '<small>' + esc(p[0][1] + (p.length > 1 ? ' 외 ' + (p.length - 1) + '개' : '')) + '</small></span><span class="r">' + (x.prog ? (x.qs.length ? '질문 ' + x.qs.length + '개' : '질문 없음') : '<span class="w" style="font-weight:700">안 냈어요</span>') + (on ? IC.arr : '') + '</span>' + (on ? '</button>' : '</div>');
+    return (on ? '<button class="row" data-a="sub" data-v="day" data-w="' + esc(x.id) + '">' : '<div class="row">') + '<span><small class="dt">' + dayW(x.due) + '</small>' + esc(p[0][0]) + '<small>' + esc(p[0][1] + (p.length > 1 ? ' 외 ' + (p.length - 1) + '개' : '')) + '</small></span><span class="r">' + (x.prog ? (x.qs.length ? '질문 ' + x.qs.length + '개' : '질문 없음') : '<span class="w" style="font-weight:700">안 냈어요</span>') + (on ? IC.arr : '') + '</span>' + (on ? '</button>' : '</div>');
   })));
 }
 function vDay() {
@@ -889,11 +901,11 @@ function vEx(o) {
   var L = exAll(), c = L[0], x = '';
   if (!c) return show(head('시험') + Sec('<p class="s" style="margin:0">아직 본 시험이 없어요</p>'));
   var dr = c.submitted ? null : getJ(kEx(c.id)), k = dr ? dr.filter(Boolean).length : 0;
-  x += '<h2>' + esc(exName(c)) + '</h2><div class="s" style="margin-top:3px">' + dayName(c.date) + (/문항/.test(exName(c)) ? '' : ' · ' + exN(c) + '문항') + '</div>' +
+  x += '<h2>' + esc(exName(c)) + '</h2><div class="s" style="margin-top:3px">' + dayW(c.date) + (/문항/.test(exName(c)) ? '' : ' · ' + exN(c) + '문항') + '</div>' +
     (c.submitted ? '<div class="q sc" style="margin-top:18px">' + c.score + '<s>/' + exN(c) + '</s></div><button class="b" style="margin-top:20px" data-a="exRes" data-v="' + esc(c.id) + '">결과 보기</button>' : '<button class="b p" style="margin-top:16px" data-a="exOpen" data-v="' + esc(c.id) + '">' + (k ? '이어서 적기 · ' + k + '문항 적음' : '답 적기') + '</button>');
   var R = L.slice(1); x = head('시험') + Sec(x);
   if (R.length) x += Rows('지난 시험', R.map(function (t) {
-    return '<button class="row" data-a="' + (t.submitted ? 'exRes' : 'exOpen') + '" data-v="' + esc(t.id) + '"><span>' + esc(exName(t)) + '</span><span class="r">' + (t.submitted ? '<span class="q">' + t.score + '<s>/' + exN(t) + '</s></span><span class="mini">결과</span>' : '<span class="mini">답 적기</span>') + '</span></button>';
+    return '<button class="row" data-a="' + (t.submitted ? 'exRes' : 'exOpen') + '" data-v="' + esc(t.id) + '"><span><small class="dt">' + dayW(t.date) + '</small>' + esc(exName(t)) + '</span><span class="r">' + (t.submitted ? '<span class="q">' + t.score + '<s>/' + exN(t) + '</s></span><span class="mini">결과</span>' : '<span class="mini">답 적기</span>') + '</span></button>';
   }));
   show(x, '', o);
 }
@@ -960,9 +972,8 @@ function vRes(o) {
   var n = exN(t), wr = []; t.marks.forEach(function (m, i) { if (!m) wr.push(i); });
   if (E.rid !== t.id) { E.rid = t.id; E.pick = wr.length ? wr[0] : -1; }
   var first = E.shown !== t.id; E.shown = t.id;
-  show(head(exName(t), '<span class="s">' + esc(t.date) + '</span>', true) + Sec('<div class="sb" style="align-items:flex-end"><div><div class="q sc"><span id="score">' + (first ? 0 : t.score) + '</span><s>/' + n + '</s></div><div class="s" style="margin-top:6px">반 평균 <b>' + esc(t.avg) + '</b></div></div><button class="mini" data-a="sub" data-v="rank" data-w="' + esc(t.id) + '">' + (t.rank ? t.count + '명 중 <b class="rkb">' + t.rank + '등</b>' + IC.arr : '반 순위') + '</button></div>') + trend(t) +
-    Sec('<h2>' + (wr.length ? '틀린 문항 ' + wr.length + '개' : '모두 맞혔어요') + '</h2><div class="g no rs' + (n <= 5 ? ' five ox' : '') + '" id="res">' + (n <= 5 ? t.marks.map(function (m, i) { return '<button data-a="pick" data-v="' + i + '" data-x="' + (m ? '' : 'x') + '" aria-label="' + (i + 1) + '번 ' + (m ? '맞음' : '틀림') + '"><small>' + (i + 1) + '</small><svg viewBox="0 0 16 16"><path d="' + (m ? 'M3 8.5l3.4 3.4L13 5' : 'M4 4l8 8M12 4l-8 8') + '"/></svg></button>'; }).join('') :
-    wr.map(function (i) { return '<button data-a="pick" data-v="' + i + '" aria-label="' + (i + 1) + '번 틀림">' + (i + 1) + '</button>'; }).join('')) + '</div>' + (t.late ? '<p class="s" style="margin:12px 0 0">늦게 낸 답이라 순위에는 들어가지 않아요</p>' : '')), '', o);
+  show(head(exName(t), '', true) + '<section class="pnl hero"><div class="sb"><span class="s">' + dayW(t.date) + '</span><button class="mini" data-a="sub" data-v="rank" data-w="' + esc(t.id) + '">' + (t.rank ? t.count + '명 중 <b class="rkb">' + t.rank + '등</b>' + IC.arr : '반 순위' + IC.arr) + '</button></div><div class="sb hs"><div class="q sc"><span id="score">' + (first ? 0 : t.score) + '</span><s>/' + n + '</s></div><div class="s">반 평균<b>' + esc(t.avg) + '</b></div></div></section>' +
+    Sec('<h2>' + (wr.length ? '틀린 문항 ' + wr.length + '개' : '모두 맞혔어요') + '</h2><div class="g no rs ox ' + (n <= 5 ? 'five' : n <= 8 ? 'four' : n <= 10 ? 'five' : 'many') + '" id="res">' + t.marks.map(function (m, i) { return '<button data-a="pick" data-v="' + i + '" data-x="' + (m ? '' : 'x') + '" aria-label="' + (i + 1) + '번 ' + (m ? '맞음' : '틀림') + '"><small>' + (i + 1) + '</small><svg viewBox="0 0 16 16"><path d="' + (m ? 'M3 8.5l3.4 3.4L13 5' : 'M4 4l8 8M12 4l-8 8') + '"/></svg></button>'; }).join('') + '</div>' + (t.late ? '<p class="s" style="margin:12px 0 0">늦게 낸 답이라 순위에는 들어가지 않아요</p>' : '')) + trend(t), '', o);
   resPaint(); resFoot(t, true);
   E.rk = null; if (first) count(t.score);
 }
@@ -970,7 +981,7 @@ function vRes(o) {
 function trend(t) {
   var A5 = exAll(), k = A5.indexOf(t), L = A5.slice(Math.max(k, 0)).filter(function (x) { return x.submitted || +x.avg >= 0; }).slice(0, 4).reverse();
   if (L.filter(function (x) { return x.submitted; }).length < 2) return '';
-  var N = exN(t), mix = L.some(function (x) { return exN(x) !== N; }), m = L.length, W = 346, H = innerHeight < 760 ? 158 : 206, x0 = 26, x1 = W - 26, y0 = 30, y1 = H - 32;
+  var N = exN(t), mix = L.some(function (x) { return exN(x) !== N; }), m = L.length, W = 346, H = 120, x0 = 26, x1 = W - 26, y0 = 28, y1 = H - 30;
   function X(i) { return x0 + (x1 - x0) * i / (m - 1); }
   function Y(x, v) { return y1 - (y1 - y0) * v / exN(x); }
   function lab(x) { return mix ? Math.round(x.score / exN(x) * 100) + '%' : x.score; }
@@ -981,7 +992,7 @@ function trend(t) {
   L.forEach(function (x, i) {
     var last = i === m - 1, c = X(i).toFixed(1), a = av(x);
     if (!isNaN(a)) o += '<circle class="tp" cx="' + c + '" cy="' + Y(x, a).toFixed(1) + '" r="3.5"/>';
-    if (x.submitted) { var y = Y(x, x.score), dn = !isNaN(a) && a / exN(x) > x.score / exN(x) && y < y1 - 26; o += '<circle class="td" cx="' + c + '" cy="' + y.toFixed(1) + '" r="' + (last ? 6 : 4.5) + '"/><text class="tv" x="' + c + '" y="' + (y + (dn ? 21 : -12)).toFixed(1) + '">' + lab(x) + '</text>'; }
+    if (x.submitted) { var y = Y(x, x.score), dn = !isNaN(a) && a / exN(x) > x.score / exN(x) && y < y1 - 22; o += '<circle class="td" cx="' + c + '" cy="' + y.toFixed(1) + '" r="' + (last ? 6 : 4.5) + '"/><text class="tv" x="' + c + '" y="' + (y + (dn ? 20 : -11)).toFixed(1) + '">' + lab(x) + '</text>'; }
     o += '<text class="tx' + (last ? ' on' : '') + '" x="' + c + '" y="' + (H - 8) + '">' + esc(String(x.date).replace(/\(.*/, '')) + '</text>';
   });
   var say = L.map(function (x) { return x.date + ' ' + (x.submitted ? '내 점수 ' + lab(x) : '안 봄') + ', 반 평균 ' + (mix && !isNaN(av(x)) ? Math.round(av(x) / exN(x) * 100) + '%' : x.avg); }).join('. ');
@@ -1064,26 +1075,26 @@ function lesBox(x, big) {
 }
 function vCl(o) {
   var L = (A.d.cls && A.d.cls.list) || [];
-  if (A.sub === 'les') { var x = L.filter(function (y) { return y.iso === A.arg; })[0]; if (x) return show(head(lesName(x), '', true) + '<div class="s" style="margin-top:6px">' + dayName(x.date) + ' 수업</div>' + Sec(lesBox(x, true))); }
+  if (A.sub === 'les') { var x = L.filter(function (y) { return y.iso === A.arg; })[0]; if (x) return show(head(lesName(x), '', true) + '<div class="s" style="margin-top:6px">' + dayW(x.date) + ' 수업</div>' + Sec(lesBox(x, true))); }
   A.find = L.length > 11 ? A.find || '' : '';
   show(head('수업') + (!L.length ? Sec('<p class="s" style="margin:0">아직 올라온 수업이 없어요</p>') : L.length > 11 ? '<input class="find" data-i="find" type="search" placeholder="단원 이름으로 찾기" aria-label="단원 이름으로 찾기" enterkeyhint="search" value="' + esc(A.find) + '">' : '') + '<div id="les"></div>', '', o);
   lesList();
 }
 function lesRow(y) {
-  // 하나면 바로 열고, 여러 개면 개수를 적어 고르는 화면으로
+  // 하나면 바로 열고, 여러 개면 고르는 화면으로. 글자는 늘 같게(숫자를 붙이면 번호처럼 읽힘)
   var B = function (L, n) {
-    return !L.length ? '' : L.length > 1 ? '<button class="mini" data-a="les" data-v="' + y.iso + '" aria-label="' + esc(lesName(y)) + ' ' + n + ' ' + L.length + '개">' + n + ' ' + L.length + '</button>' :
+    return !L.length ? '' : L.length > 1 ? '<button class="mini" data-a="les" data-v="' + y.iso + '" aria-label="' + esc(lesName(y)) + ' ' + n + ' ' + L.length + '개">' + n + '</button>' :
       '<a class="mini" href="' + url(L[0]) + '" target="_blank" rel="noopener" aria-label="' + esc(lesName(y)) + ' ' + n + '">' + n + '</a>';
   };
-  return '<div class="row"><span>' + esc(lesName(y)) + '<small>' + dayName(y.date) + '</small></span><span class="r" style="gap:7px">' + B(y.yts || [], '영상') + B(y.files.map(function (f) { return f.url; }), '자료') + '</span></div>';
+  return '<div class="row"><span><small class="dt">' + dayW(y.date) + '</small>' + esc(lesName(y)) + '</span><span class="r" style="gap:7px">' + B(y.yts || [], '영상') + B(y.files.map(function (f) { return f.url; }), '자료') + '</span></div>';
 }
 function lesList() {
   var L = (A.d.cls && A.d.cls.list) || [], f = bare(A.find) || String(A.find || '').replace(/\s/g, ''), e = $('#les'); if (!e) return;
   var R = f ? L.filter(function (x) { return (lesT(x).join(' ') + x.date).toLowerCase().replace(/\s/g, '').indexOf(f) >= 0; }) : L, x = '';
-  if (!f && L[0]) { x = Sec('<div class="s">최근 수업 · ' + dayName(L[0].date) + '</div><h2 style="margin-top:3px">' + esc(lesName(L[0])) + '</h2>' + lesBox(L[0], true)); R = L.slice(1); }
+  if (!f && L[0]) { x = Sec('<div class="s">최근 수업 · ' + dayW(L[0].date) + '</div><h2 style="margin-top:3px">' + esc(lesName(L[0])) + '</h2>' + lesBox(L[0], true)); R = L.slice(1); }
   else if (f && !R.length) x = '<p class="s" style="margin-top:18px">찾는 수업이 없어요</p>';
   var n = f || A.all || R.length < 8 ? R.length : 6;
-  e.innerHTML = x + (R.length ? Rows(f ? '찾은 수업' : '지난 수업', R.slice(0, n).map(lesRow)) + (R.length > n ? '<button class="b more" data-a="lesAll">지난 수업 더 보기</button>' : '') : '');
+  e.innerHTML = x + (R.length ? Rows(f ? '찾은 수업' : '지난 수업', R.slice(0, n).map(lesRow)) + (!f && R.length >= 8 ? '<button class="b more" data-a="lesAll" aria-expanded="' + !!A.all + '">' + (A.all ? '접기' : '지난 수업 더 보기') + '</button>' : '') : '');
 }
 
 /* ── 내 정보 ── */
@@ -1123,7 +1134,7 @@ var ACT = {
   resend: function () { if (!W.busy) { hwSend(); render(); } },
   edit: function () { W.edit = true; W.cur = ''; W.part = 0; render(); },
   les: function (v) { go('les', v); },
-  lesAll: function () { A.all = true; lesList(); },
+  lesAll: function () { A.all = !A.all; lesList(); if (!A.all) { var h = $('#les .lh'); if (h) h.scrollIntoView({ block: 'start' }); } },
   exOpen: exOpen, exRes: function (v) { E.rid = ''; go('res', v); },
   aq: function (v) { E.cur = +v; E.ask = false; ansPaint(); ansFoot(true); },
   mc: function (v) { var a = E.vals[E.cur]; a.v = a.v === +v ? 0 : +v; exKeep(); if (a.v) nextQ(); ansPaint(); ansFoot(true); },
