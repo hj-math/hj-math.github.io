@@ -1,133 +1,14 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>질문·H5</title>
-<link rel="manifest" href="manifest.webmanifest?v=4">
-<link rel="icon" href="../icon-192.png"><link rel="apple-touch-icon" href="../icon-180.png">
-<meta name="apple-mobile-web-app-title" content="질문·H5"><meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#1a4fd0">
+<title>Moon Math</title>
+<link rel="manifest" href="manifest.webmanifest?v=5">
+<link rel="icon" href="../moon/icon-192.png"><link rel="apple-touch-icon" href="../moon/icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Moon Math"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#2B2150">
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#2B2150}iframe{position:fixed;inset:0;width:100%;height:100%;border:0}</style></head><body>
 <script>
-var SPLASH_ICON = "../icon-512.png", SPLASH_COLOR = "#1a4fd0";
-var EXEC = "https://script.google.com/macros/s/AKfycbxjb1lhGBwB_EK6MaEa2hzrxqkjD56IYyRwzgLrKzq2Qv6nVJBbD0pZ1dUdG6jf0qjj/exec";
-var SPLASH = '<div style="position:fixed;inset:0;z-index:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Malgun Gothic,sans-serif;color:#1f2328">'
-  + '<img src="' + SPLASH_ICON + '" style="width:96px;height:96px;border-radius:22px;box-shadow:0 6px 18px rgba(0,0,0,.15)">'
-  + '<div style="font-size:20px;font-weight:800;margin-top:14px">' + document.title + '</div>'
-  + '<div class="spn" style="width:28px;height:28px;border:3px solid #d0d4da;border-top-color:' + SPLASH_COLOR + ';border-radius:50%;margin-top:22px;animation:spn .9s linear infinite"></div>'
-  + '<div style="font-size:14px;color:#667;margin-top:14px">불러오는 중이에요…</div>'
-  + '<div style="font-size:12px;color:#9aa0a6;margin-top:6px">처음 열 때는 몇 초 걸릴 수 있어요</div>'
-  + '<style>@keyframes spn{to{transform:rotate(360deg)}}</style></div>';
-var fromIcon = location.search.indexOf('app=1') >= 0 || (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone;
-function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k) || ''; if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch (e) { return ''; } }
-var frame = null;
-/** 앱 화면을 이 페이지 안에 꽉 차게 띄움 (구글 안내 문구·주소 표시줄 없이) */
-function runApp(src) {
-  src = src || target();
-  if (!src) return;
-  if (!frame) {
-    document.body.innerHTML = SPLASH;   // 앱 화면이 뜨기 전까지 보이는 안내 (앱 화면 뒤에 깔림 → 앱이 뜨면 자연스럽게 가려짐)
-    document.body.style.cssText = 'margin:0;overflow:hidden;background:#f3f4f6';
-    frame = document.createElement('iframe');
-    frame.setAttribute('allow', 'clipboard-write');
-    frame.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0;background:transparent;z-index:1';
-    document.body.appendChild(frame);
-  }
-  frame.src = src;
-}
-function fromApp(e) { return (e.origin === location.origin || /(googleusercontent\.com|script\.google\.com)$/.test(e.origin)) && e.data && typeof e.data === 'object'; }
-var DEFAULT_BAN = "MD3", SHARED = false, READY = true, HW_GATE = !SHARED;
-function target() {
-  if (SHARED) return '../app/s.html?ban=&shared=1&app=1';
-  var ban = ls('h5_ban') || DEFAULT_BAN, n = ban ? ls('h5_name_' + ban.toLowerCase()) : '';
-  return '../app/s.html?ban=' + encodeURIComponent(ban) + '&app=1' + (n ? '&n=' + encodeURIComponent(n) : '');
-}
-// v7 처음 한 번: 예전 앱(구글 주소)에 저장된 로그인을 새 앱으로 옮김 → 학생이 비밀번호를 다시 넣지 않아도 됨
-var runApp0 = runApp;
-runApp = function (src) {
-  if (SHARED || ls('h5_mig')) return runApp0(src);
-  runApp0('about:blank');   // 안내 화면을 먼저 띄움
-  var done = false, hid = document.createElement('iframe');
-  function go(o) {
-    if (done) return; done = true; ls('h5_mig', '1');
-    try { Object.keys(o || {}).forEach(function (k) { if (/^(qtok_|qname_|q_ban$)/.test(k) && !localStorage.getItem(k)) localStorage.setItem(k, String(o[k])); }); } catch (e) {}
-    if (hid.parentNode) hid.parentNode.removeChild(hid);
-    runApp0(src);
-  }
-  window.addEventListener('message', function (e) { if (fromApp(e) && e.data.h5mig && typeof e.data.h5mig === 'object') go(e.data.h5mig); });
-  hid.style.display = 'none'; hid.src = EXEC + '?mig=1'; document.body.appendChild(hid);
-  setTimeout(function () { go(null); }, 8000);
-};
-window.addEventListener('message', function (e) {   // 앱에서 반·이름을 고르거나 바꾸면 이 기기에 기억 (공용 앱은 기억 안 함)
-  if (SHARED || !fromApp(e) || typeof e.data.h5name !== 'string' || !e.data.ban) return;
-  ls('h5_ban', e.data.ban); ls('h5_name_' + String(e.data.ban).toLowerCase(), e.data.h5name);
-});
-</script>
-<style>*{box-sizing:border-box}body{margin:0;background:#f3f4f6;color:#1f2328;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}
-.w{max-width:440px;margin:0 auto;padding:28px 18px 40px;text-align:center}
-.ic{width:112px;height:112px;border-radius:26px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
-h1{font-size:24px;margin:14px 0 2px}.c{color:#667;font-size:15px}
-.card{background:#fff;border-radius:16px;padding:18px;margin-top:18px;text-align:left}
-.card h2{font-size:16px;margin:0 0 10px}.card ol{margin:0;padding-left:20px;line-height:1.9;font-size:15px}
-.b{display:block;width:100%;padding:15px;border:none;border-radius:12px;font-size:17px;font-weight:700;margin-top:12px;cursor:pointer;text-decoration:none;text-align:center;font-family:inherit}
-.pri{background:#1a73e8;color:#fff}.sec{background:#fff;color:#1557b0;border:1px solid #1a73e8}
-.hide{display:none}.note{font-size:13px;color:#8a8f98;margin-top:14px;line-height:1.6}
-.k{display:inline-block;min-width:26px;padding:0 6px;border:1px solid #d0d4da;border-radius:8px;background:#f1f3f5;font-weight:700;text-align:center;line-height:1.5}
-.tip{font-size:13px;color:#667;margin-top:10px;line-height:1.6;border-top:1px solid #eef0f2;padding-top:10px}
-.gq{font-size:17px;font-weight:700;margin-top:8px}.gb{font-size:18px;font-weight:800;padding:17px;border-radius:14px}
-.ghome{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:14px}.ghome div{display:flex;flex-direction:column;align-items:center;font-size:11px;color:#444;gap:5px}
-.ghome i{width:52px;height:52px;border-radius:14px;background:#dfe3e8;display:block}.ghome img{width:52px;height:52px;border-radius:14px;box-shadow:0 0 0 3px #ffb300}
-.glink{display:block;margin-top:18px;color:#1557b0;font-size:15px;font-weight:700;text-decoration:none}</style></head><body><div class="w">
-<img class="ic" src="../icon-512.png" alt="">
-<h1>질문·H5</h1><div class="c">예비고1 MD3 · 숙제 질문 · H5</div>
-
-<button id="inst" class="b pri hide">📲 앱 설치하기</button>
-<div class="card hide" id="kakao"><h2>카톡에서 열었어요</h2><ol><li>오른쪽 위(아이폰은 오른쪽 아래) <b>⋮</b> 또는 <b>공유</b> 누르기</li><li><b>다른 브라우저로 열기</b>(아이폰은 <b>Safari로 열기</b>)</li><li>열린 화면에서 설치하기</li></ol></div>
-<div class="card" id="and"><h2>갤럭시 · 크롬</h2><ol><li>오른쪽 위 <b>⋮</b> 누르기</li><li><b>설치 및 바로가기 만들기</b> → <b>설치</b> (또는 <b>홈 화면에 추가</b>)</li><li>홈 화면의 <b>손바닥 아이콘</b>으로 열기</li></ol></div>
-<div class="card" id="ios"><h2>아이폰 · 사파리</h2><ol><li>오른쪽 아래 <span class="k">···</span> 누르기 → <b>공유</b></li><li>오른쪽 아래 <span class="k">⌄</span> <b>더 보기</b> 누르기</li><li><b>홈 화면에 추가</b> → 오른쪽 위 <b>추가</b></li><li>홈 화면의 <b>손바닥 아이콘</b>으로 열기</li></ol><div class="tip">아래 가운데에 <b>공유</b> 버튼(네모에 ↑)이 보이는 아이폰은 그걸 바로 누르고, 목록을 내려서 <b>홈 화면에 추가</b>를 찾으세요.</div></div>
-<div class="card hide" id="ipad"><h2>아이패드 · 사파리</h2><ol><li>주소창 옆 <b>공유</b> 버튼(네모에 ↑) 누르기<br><span style="font-size:13px;color:#667">안 보이면 주소창의 <span class="k">···</span> → <b>공유</b></span></li><li><b>홈 화면에 추가</b> → <b>추가</b></li><li>홈 화면의 <b>손바닥 아이콘</b>으로 열기</li></ol></div>
-<a class="b sec" id="open" href="#">설치 없이 바로 열기</a>
-</div>
-<script>
-document.getElementById('open').onclick = function (e) { e.preventDefault(); runApp(); };
-var ua = navigator.userAgent, isIPad = /iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), isIOS = isIPad || /iPhone|iPod/.test(ua), inKakao = /KAKAOTALK/i.test(ua);   // 아이패드 사파리는 맥이라고 알려 옴 → 터치 화면이면 아이패드
-function show(id, on) { var e = document.getElementById(id); if (!e) return; e.classList.remove('hide'); e.style.display = on ? '' : 'none'; }
-show('ios', isIOS && !isIPad); show('ipad', isIPad); show('and', !isIOS);   // 아이폰은 아이폰 안내만, 그 밖에는 갤럭시 안내 (설치 버튼이 나오면 안내는 숨김)
-if (inKakao && typeof HW_GATE !== 'undefined' && HW_GATE) document.getElementById('open').style.display = 'none';   // 카톡 안에서는 설치 없이 열기 숨김 (질문은 앱에서만)
-if (inKakao && !fromIcon) {   // 카톡 안 브라우저에서는 설치가 안 됨 → 기본 브라우저로 다시 열기
-  show('kakao', true); show('ios', false); show('ipad', false); show('and', false);
-  location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(location.href);
-}
-var ev = null;
-window.addEventListener('beforeinstallprompt', function (e) { var b = document.getElementById('inst'); if (!b) return; e.preventDefault(); ev = e; b.classList.remove('hide'); show('and', false); show('ios', false); show('ipad', false); });
-window.addEventListener('appinstalled', function () { var b = document.getElementById('inst'); if (b) b.textContent = '✅ 설치됐어요! 홈 화면의 손바닥 아이콘으로 여세요'; });
-document.getElementById('inst').onclick = function () { if (ev) { ev.prompt(); ev = null; } };
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('../sw.js', { scope: '../' }).catch(function () {});
-// 카톡에서 숙제 알림 링크(?app=1)를 처음 누르면 안내 (학생 앱만): [여기서 바로 하기] 또는 앱으로. 카톡에서 한 번 로그인하면 다음부터 바로 숙제 화면
-var gate = inKakao && fromIcon && typeof HW_GATE !== 'undefined' && HW_GATE && !(ls('h5_ban') && ls('h5_name_' + ls('h5_ban').toLowerCase()));
-function gateExternal(e) {   // 설치 안내 화면을 기본 브라우저(크롬·사파리)로 다시 열기
-  if (e) e.preventDefault();
-  var g = document.getElementById('gate'); if (g) g.parentNode.removeChild(g);
-  [].forEach.call(document.querySelectorAll('.w > *'), function (x) { x.style.visibility = ''; x.style.position = ''; });
-  show('kakao', true); show('ios', false); show('ipad', false); show('and', false);
-  location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(location.origin + location.pathname);
-}
-function gateView(step) {
-  var w = document.querySelector('.w'), g = document.getElementById('gate');
-  if (!g) {
-    [].forEach.call(w.children, function (x) { x.style.visibility = 'hidden'; x.style.position = 'absolute'; });
-    g = document.createElement('div'); g.id = 'gate'; w.appendChild(g);
-  }
-  var ic = SPLASH_ICON;
-  g.innerHTML = step === 2
-    ? '<h1 style="margin-top:6px">앱 아이콘으로 열어 주세요</h1><div class="card"><ol><li>카톡을 닫고 <b>홈 화면</b>으로 가기</li><li><b>손바닥 아이콘</b> 누르기</li></ol>'
-      + '<div class="ghome"><div><i></i>&nbsp;</div><div><img src="' + ic + '" alt="">' + document.title + '</div><div><i></i>&nbsp;</div><div><i></i>&nbsp;</div></div></div>'
-      + '<a class="glink" id="gnone" href="#">앱이 없어요 → 설치하기</a><a class="glink" id="ghere2" href="#" style="color:#667;font-weight:600">그냥 여기서 할게요</a>'
-    : '<img class="ic" src="' + ic + '" alt=""><h1>숙제 질문</h1><div class="c" style="margin-top:6px">처음 한 번만 반·이름·비밀번호를 넣어요</div>'
-      + '<button class="b pri gb" id="ghere">여기서 바로 하기</button><button class="b sec gb" id="gapp">앱으로 할래요</button>'
-      + '<div class="note">손바닥 앱이 있으면 앱으로 열어도 같은 숙제예요</div>';
-  [['ghere', function () { runApp(); }], ['ghere2', function () { runApp(); }], ['gapp', function () { gateView(2); }], ['gnone', gateExternal]].forEach(function (x) {
-    var el = document.getElementById(x[0]); if (el) el.onclick = function (e) { e.preventDefault(); x[1](e); };
-  });
-  window.scrollTo(0, 0);
-}
-if (gate) gateView(1);
-else if (fromIcon && READY) runApp();   // 아이콘으로 열면 바로 앱 화면
+/* 예전 아이콘으로 열면 이 화면 안에 새 앱을 꽉 차게 띄움(주소 표시줄이 나오지 않게). 브라우저로 열면 새 설치 안내로 보냄 */
+var icon = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+if (icon) { var f = document.createElement('iframe'); f.allow = 'clipboard-write'; f.title = 'Moon Math'; f.src = '../moon/?app=1'; document.body.appendChild(f); }
+else location.replace('../moon/' + location.search + location.hash);
 </script></body></html>
