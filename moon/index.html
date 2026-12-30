@@ -529,15 +529,23 @@ function getJ(k) { try { return JSON.parse(get(k) || 'null'); } catch (e) { retu
 function keep() { return !SHARED && !A.temp; }   // 이 기기에 남겨도 되는지
 function putJ(k, v) { if (keep()) put(k, JSON.stringify(v)); }
 function url(u) { return /^(https?:|tel:)/.test(String(u || '')) ? esc(u) : '#'; }
-function api(fn, args, ok, bad, again) {
-  var ab = window.AbortController ? new AbortController() : null, t = setTimeout(function () { if (ab) ab.abort(); }, 45000);
-  fetch(EXEC, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: fn, args: args }), signal: ab ? ab.signal : undefined })
-    .then(function (r) { return r.json(); })
-    .then(function (j) { clearTimeout(t); if (!j || j.err) { if (bad) bad(j && j.err); } else ok(j.out); }, function (e) {
-      clearTimeout(t);
-      if (!again && navigator.onLine !== false && !(e && e.name === 'AbortError')) { setTimeout(function () { api(fn, args, ok, bad, true); }, 700); return; }   // 잠깐 끊긴 경우 한 번만 다시
-      if (bad) bad('');
-    });
+/** 서버에 묻기. 불러오기는 구글이 가끔 오래 멈추므로 8초 안에 답이 없으면 하나 더 보내고 먼저 온 답을 씀(제출은 두 번 보내지 않음) */
+function api(fn, args, ok, bad) {
+  var done = false, left = 0, tried = false, L = [], read = fn === 'apiStudentBoot' || fn === 'apiStudentPublic';
+  function end(f, v) { if (done) return; done = true; clearTimeout(t); clearTimeout(h); L.forEach(function (c) { c.abort(); }); if (f) f(v); }
+  var t = setTimeout(function () { end(bad, ''); }, 45000), h = read ? setTimeout(send, 8000) : 0;
+  function send() {
+    if (done) return;
+    var c = window.AbortController ? new AbortController() : null, over = false; if (c) L.push(c); left++;
+    fetch(EXEC, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: fn, args: args }), signal: c ? c.signal : undefined })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { over = true; if (!j || j.err) end(bad, j && j.err); else end(ok, j.out); }, function () {
+        if (over || done) return; left--;
+        if (!tried && navigator.onLine !== false) { tried = true; setTimeout(send, 700); return; }   // 잠깐 끊긴 경우 한 번만 다시
+        if (!left) end(bad, '');
+      });
+  }
+  send();
 }
 var IC = { arr: '<svg class="a" viewBox="0 0 8 14"><path d="M1 1l6 6-6 6"/></svg>',
   back: '<svg viewBox="0 0 10 18"><path d="M9 1L1 9l8 8"/></svg>',
@@ -1031,7 +1039,7 @@ function review(t) {
 function trend(t) {
   var A5 = exAll(), k = A5.indexOf(t), L = A5.slice(Math.max(k, 0)).filter(function (x) { return isMini(x) && (x.submitted || +x.avg >= 0); }).slice(0, 4).reverse();
   if (L.filter(function (x) { return x.submitted; }).length < 2) return '';
-  var N = exN(t), mix = L.some(function (x) { return exN(x) !== N; }), m = L.length, W = 346, H = 120, x0 = 26, x1 = W - 26, y0 = 28, y1 = H - 30;
+  var N = exN(t), mix = L.some(function (x) { return exN(x) !== N; }), m = L.length, W = 346, H = 120, x0 = 30, x1 = W - 30, y0 = 28, y1 = H - 30;
   function X(i) { return x0 + (x1 - x0) * i / (m - 1); }
   function Y(x, v) { return y1 - (y1 - y0) * v / exN(x); }
   function lab(x) { return mix ? Math.round(x.score / exN(x) * 100) + '%' : x.score; }
@@ -1043,9 +1051,9 @@ function trend(t) {
     var last = i === m - 1, c = X(i).toFixed(1), a = av(x);
     if (!isNaN(a)) o += '<circle class="tp" cx="' + c + '" cy="' + Y(x, a).toFixed(1) + '" r="3.5"/>';
     if (x.submitted) { var y = Y(x, x.score), dn = !isNaN(a) && a / exN(x) > x.score / exN(x) && y < y1 - 22; o += '<circle class="td" cx="' + c + '" cy="' + y.toFixed(1) + '" r="' + (last ? 6 : 4.5) + '"/><text class="tv" x="' + c + '" y="' + (y + (dn ? 20 : -11)).toFixed(1) + '">' + lab(x) + '</text>'; }
-    o += '<text class="tx' + (last ? ' on' : '') + '" x="' + c + '" y="' + (H - 8) + '">' + esc(String(x.date).replace(/\(.*/, '')) + '</text>';
+    o += '<text class="tx' + (last ? ' on' : '') + '" x="' + c + '" y="' + (H - 8) + '">' + dayName(x.date) + '</text>';
   });
-  var say = L.map(function (x) { return x.date + ' ' + (x.submitted ? '내 점수 ' + lab(x) : '안 봄') + ', 반 평균 ' + (mix && !isNaN(av(x)) ? Math.round(av(x) / exN(x) * 100) + '%' : x.avg); }).join('. ');
+  var say = L.map(function (x) { return dayName(x.date) + ' ' + (x.submitted ? '내 점수 ' + lab(x) : '안 봄') + ', 반 평균 ' + (mix && !isNaN(av(x)) ? Math.round(av(x) / exN(x) * 100) + '%' : x.avg); }).join('. ');
   return Sec('<div class="sb"><h2>' + '최근 미니테스트' + '</h2><div class="lg"><span><i></i>내 점수</span><span><i class="v"></i>반 평균</span></div></div><svg class="tr" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(say) + '">' + o + '</svg>');
 }
 function resPaint() { [].forEach.call(document.querySelectorAll('#res button'), function (b) { b.className = (b.dataset.x ? 'x ' : '') + (+b.dataset.v === E.pick ? 'cur' : ''); }); [].forEach.call(document.querySelectorAll('.rv button'), function (b) { b.className = +b.dataset.v === E.pick ? 'cur' : ''; }); }
@@ -1118,7 +1126,7 @@ function nickOk() {
 /* ── 수업 ── */
 function bare(s) { return String(s || '').toLowerCase().replace(/프린트|심화|기본|유형|연습|문제|복습|자료|교재|워크북|\d+\s*단원/g, '').replace(/[\d\s.,·()\[\]~\-_]/g, ''); }
 function lesT(x) { return (x.ytn || []).concat(x.files.map(function (f) { return f.name; })).filter(Boolean); }
-function lesName(x) { var a = (x.ytn || []).filter(Boolean); return a[0] || (x.files[0] && x.files[0].name) || x.date + ' 수업'; }
+function lesName(x) { var a = (x.ytn || []).filter(Boolean); return a[0] || (x.files[0] && x.files[0].name) || dayName(x.date) + ' 수업'; }
 function lesBox(x, big) {
   var y = x.yts || [], B = y.map(function (u, i) { return '<a class="b' + (big ? ' p' : '') + '" href="' + url(u) + '" target="_blank" rel="noopener">영상 보기' + (y.length > 1 ? ' ' + (i + 1) : '') + '</a>'; }).concat(x.files.map(function (f) { return '<a class="b" href="' + url(f.url) + '" target="_blank" rel="noopener">' + esc(x.files.length > 1 ? f.short || f.name : '자료 보기') + '</a>'; }));
   return '<div class="vb">' + (B.join('') || '<span class="s">올라온 영상과 자료가 없어요</span>') + '</div>';
