@@ -530,9 +530,37 @@ var held = false;
 function hold() { if (!held && up(true)) try { history.pushState({ mt: 1 }, ''); held = true; } catch (e) {} }
 window.addEventListener('popstate', function () { held = false; if (up()) hold(); else history.back(); });
 
+/* ── 숙제 질문의 '설명함' 표시 ──
+   누르면 화면이 먼저 바뀌고, 잠시 뒤 한 번에 서버로 보냄. 못 보낸 것은 기기에 남겨 두었다가 다시 보냄(mt_mk) */
+var MK = {
+  q: {}, was: {}, on: '', t: 0,   // q 보낼 것 {'반|회차ID': {문항: 1/0}}, was 방금 저장한 것(그 사이에 받은 옛 정보를 덮음)
+  keep: function () { put('mt_mk', JSON.stringify(MK.q)); },
+  put: function (k, v) { MK.q[k] = Object.assign({}, MK.q[k], v); MK.keep(); clearTimeout(MK.t); MK.t = setTimeout(MK.send, 900); },
+  /** 서버에서 받은 숙제에 아직 못 보낸 표시를 덧씌움 */
+  fold: function (r, code) {
+    if (!r) return; var k = code + '|' + r.id, w = MK.was[k], f = 'mt_done_' + r.id, v = getJ(f);
+    if (v) { del(f); if (Object.keys(v).length) MK.put(k, Object.assign({}, v, MK.q[k])); }   // 예전에 이 기기에만 남겨 둔 표시를 서버로 옮김
+    if (w && Date.now() - w.t < 20000) MK.lay(r, w.v); if (MK.q[k]) MK.lay(r, MK.q[k]);
+  },
+  lay: function (r, v) { var on = {}; (r.done || []).forEach(function (n) { on[n] = 1; }); Object.keys(v).forEach(function (n) { if (v[n]) on[n] = 1; else delete on[n]; }); r.done = Object.keys(on); },
+  send: function () {
+    clearTimeout(MK.t); var k = Object.keys(MK.q)[0]; if (MK.on || !k || !KEY) return;
+    var i = k.indexOf('|'), v = Object.assign({}, MK.q[k]); MK.on = k;
+    function later() { MK.on = ''; if (!MK.said) { MK.said = 1; toast('표시를 아직 저장하지 못했어요. 연결되면 다시 저장할게요'); } }
+    api('apiTeacherMark', [k.slice(0, i), k.slice(i + 1), v], function (r) {
+      if (!r || !r.ok && r.retry) return later();
+      MK.on = ''; MK.said = 0; var n = MK.q[k] || {}, m = {};
+      if (r.ok) MK.was[k] = { t: Date.now(), v: v };
+      Object.keys(n).forEach(function (x) { if (n[x] !== v[x]) m[x] = n[x]; });   // 보내는 사이에 또 누른 것만 남김
+      if (Object.keys(m).length) MK.q[k] = m; else delete MK.q[k];
+      MK.keep(); save(); MK.send();
+    }, later);
+  }
+};
+
 /* ── 데이터 ── */
 function save() { try { put('mt_boot', JSON.stringify(A.C, function (k, v) { return k === 'pin' ? undefined : v; })); } catch (e) {} }   // 비밀번호 숫자는 기기에 저장하지 않음
-function setD(d) { A.C[d.cls.code] = d; A.at[d.cls.code] = Date.now(); if (d.extra && d.extra.h5 && d.extra.h5.ok) setX(d.cls.code, d.extra.h5); }
+function setD(d) { MK.fold(d.round, d.cls.code); A.C[d.cls.code] = d; A.at[d.cls.code] = Date.now(); if (d.extra && d.extra.h5 && d.extra.h5.ok) setX(d.cls.code, d.extra.h5); }
 function setX(code, r) {
   var id = r.test ? r.test.id : '', L = r.tests || [], cur = L.filter(function (t) { return !isReady(t); })[0] || L[0];
   if (id) A.T[id] = r;
@@ -548,7 +576,7 @@ function load(flush, quiet) {
       A.err = (d && d.message) || '불러오지 못했어요'; if (!D()) render(); else if (!quiet) toast(A.err); return;
     }
     if (gen !== A.gen) { if (A.code === code) load(); return; }   // 받는 사이에 저장한 것이 있으면 옛 정보라 다시 받음
-    var was = JSON.stringify(A.C[d.cls.code] || ''); A.err = ''; var off = A.off; A.off = false; setD(d); save();
+    var was = JSON.stringify(A.C[d.cls.code] || ''); A.err = ''; var off = A.off; A.off = false; setD(d); save(); if (off) MK.send();
     var ok = d.classes.map(function (c) { return c.code; }); Object.keys(A.C).forEach(function (k) { if (ok.indexOf(k) < 0) { delete A.C[k]; delete A.X[k]; delete A.L[k]; } });   // 없어진 반은 기기에서도 지움
     if (!A.code || !A.C[A.code] && A.code !== d.cls.code && ok.indexOf(A.code) < 0) A.code = d.cls.code;
     if (!A.touch && auto()) { render(); if (!quiet) load(); return; }   // 시간표를 처음 받았으면 지금 수업인 반으로
@@ -581,7 +609,7 @@ function pre() {
   function les(x) { if (!A.Lat[x]) want('l' + x, 'apiTeacherLessons', [x, 0], function (r) { setL(r); if (A.code === x && A.tab === 'cl') soft(); }); }
   les(c);
   if (A.tab === 'ex' && X()) (X().tests || []).filter(function (t) { return !isReady(t) && !A.T[t.id]; }).slice(0, A.sub === 'tests' ? 4 : 2).forEach(function (t) { want(t.id, 'apiTeacherH5', [c, t.id, 0], function (r) { if (r.test && r.test.id === t.id && !A.T[t.id]) { A.T[t.id] = r; if (A.sub === 'test' && A.arg === t.id) soft(); } }); });
-  if (A.tab === 'hw') D().rounds.filter(function (r) { return !r.current && !A.R[r.id]; }).slice(0, A.sub === 'rounds' ? 4 : 1).forEach(function (r) { want(r.id, 'apiTeacher', [c, r.id, 0], function (d) { if (d.round && d.round.id === r.id && !A.R[r.id]) { A.R[r.id] = d; if (A.sub === 'round' && A.arg === r.id) render(); } }); });
+  if (A.tab === 'hw') D().rounds.filter(function (r) { return !r.current && !A.R[r.id]; }).slice(0, A.sub === 'rounds' ? 4 : 1).forEach(function (r) { want(r.id, 'apiTeacher', [c, r.id, 0], function (d) { if (d.round && d.round.id === r.id && !A.R[r.id]) { MK.fold(d.round, c); A.R[r.id] = d; if (A.sub === 'round' && A.arg === r.id) render(); } }); });
   if (A.tab === 'cl' && !A.F[c]) want('f' + c, 'apiTeacherPdfs', [c], function (r) { if (!A.F[c]) A.F[c] = r; });
   classes().forEach(function (x) { les(x.code); });
   if (!j) return;
@@ -602,10 +630,10 @@ function write(fn, args, done, fail) {
 }
 function writeEx(fn, args, say, then) { var code = A.code; write(fn, [code].concat(args), function (r) { if (r.d && r.d.ok) setX(code, r.d); save(); if (then) then(r); render(true); if (say) toast(say); if (!r.d) loadTest(''); }); }
 var hid = 0;
-document.addEventListener('visibilitychange', function () { if (document.visibilityState !== 'visible') hid = Date.now(); else { skin();
+document.addEventListener('visibilitychange', function () { if (document.visibilityState !== 'visible') { hid = Date.now(); MK.send(); } else { skin(); MK.send();
   if (KEY && hid && Date.now() - hid > 6e5 && !A.sub && !A.ask && !A.demo && !A.busy && auto()) { home(); A.pinv = ''; render(); }   // 10분 넘게 닫아 두었다 열면 시간에 맞는 반으로
   if (KEY && !A.busy && !A.load && Date.now() - (A.at[A.code] || 0) > 20000) load(0, true); } });
-window.addEventListener('online', function () { if (A.off) load(); });
+window.addEventListener('online', function () { if (A.off) load(); MK.send(); });
 /* 오늘 보는 시험을 띄워 두면 25초마다 새로 낸 학생을 받아 옴 */
 setInterval(function () { var t = A.tab === 'ex' && (A.sub === 'test' ? A.T[A.arg] : !A.sub ? X() : null); if (t && t.test && t.test.live && t.test.today && t.stat.missing.length && document.visibilityState === 'visible' && !A.busy && !A.load && !A.ask) loadTest(t.test.id); }, 25000);
 
@@ -643,9 +671,10 @@ function hwView(d, keep, old) {
 /** ['4. 복소수 18', '4. 복소수 31'] → '4. 복소수 18, 31' */
 function numsT(L) { var o = [], k = {}; L.forEach(function (x) { var m = String(x).match(/^(.*?)\s*(\d+)$/) || [0, '', x]; if (!k[m[1]]) o.push(k[m[1]] = [m[1], []]); k[m[1]][1].push(m[2]); }); return o.map(function (x) { return (x[0] ? x[0] + ' ' : '') + x[1].join(', '); }).join(' / '); }
 function prog(s) { return !s.submitted ? '<span class="w">안 냄</span>' : s.progress === '못 했어요' ? '<span class="w">못 함</span>' : s.progress === '일부만 했어요' ? '일부만' : s.progress ? '다 함' : '냄'; }
-/** 문항별 질문: 이유마다 누가 물었는지. 설명한 문항은 '설명함'을 눌러 접어 둠(이 기기에만 기억) */
+/** 문항별 질문: 이유마다 누가 물었는지. 설명한 문항은 '설명함'을 눌러 접어 둠(서버에 저장해 어느 기기에서나 같음) */
 function qList(d) {
-  var g = d.agg, L = g.problems.slice(), id = d.round.id, off = getJ('mt_done_' + id) || {}, ord = d.round.parts.map(function (p) { return p.label; });
+  var g = d.agg, L = g.problems.slice(), id = d.round.id, off = {}, ord = d.round.parts.map(function (p) { return p.label; });
+  (d.round.done || []).forEach(function (n) { off[n] = 1; });
   if (!L.length) return empty('아직 질문이 없어요');
   function sp(p) { var m = p.name.match(/^(.*?)\s*(\d+)번$/); return m ? [m[1], +m[2]] : ['', 0]; }
   if (A.ord === 'q') L.sort(function (a, b) { var x = sp(a), y = sp(b); return ord.indexOf(x[0]) - ord.indexOf(y[0]) || x[1] - y[1]; });
@@ -948,13 +977,16 @@ var ACT = {
   askNo: function () { var q = A.ask; A.ask = null; ask(); if (q && q.nof) q.nof(); }, askYes: function () { if (A.ask && !A.busy) A.ask.f(); },
   /* 숙제 */
   seg: function (v) { A.seg = v; render(true); }, ord: function () { A.ord = A.ord === 'n' ? 'q' : 'n'; render(true); },
-  done: function (v, b) { var k = 'mt_done_' + b.dataset.w, o = getJ(k) || {}; if (o[v]) delete o[v]; else o[v] = 1; put(k, JSON.stringify(o)); render(true); },
+  done: function (v, b) {
+    var id = b.dataset.w, d = [D(), A.R[id]].filter(function (x) { return x && x.round && x.round.id === id; })[0]; if (!d) return;
+    var o = {}; o[v] = (d.round.done || []).indexOf(v) < 0 ? 1 : 0; MK.lay(d.round, o); MK.put(d.cls.code + '|' + id, o); render(true);
+  },
   hwNew: function () { hwOpen('new'); }, hwEdit: function () { hwOpen('edit'); }, hwSave: hwSave,
   hwAdd: function () { F.parts.push({ label: '', from: '1', to: '' }); F.dirty = true; vHwForm(true); var L = document.querySelectorAll('[data-i=label]'); L[L.length - 1].focus(); },
   hwDel: function (v) { F.parts.splice(+v, 1); F.dirty = true; vHwForm(true); }, hwClear: function () { F.parts = [{ label: '', from: '1', to: '' }]; F.same = false; F.dirty = true; vHwForm(true); },
   round: function (v) {
     go('round', v); if (A.R[v]) return; var code = A.code;
-    api('apiTeacher', [code, v, 0], function (d) { if (d && d.ok) { A.R[v] = d; if (A.sub === 'round' && A.arg === v) render(); } else { toast((d && d.message) || '불러오지 못했어요'); if (A.sub === 'round') pop(); } }, function () { toast('인터넷 연결을 확인해 주세요'); if (A.sub === 'round') pop(); });
+    api('apiTeacher', [code, v, 0], function (d) { if (d && d.ok) { MK.fold(d.round, code); A.R[v] = d; if (A.sub === 'round' && A.arg === v) render(); } else { toast((d && d.message) || '불러오지 못했어요'); if (A.sub === 'round') pop(); } }, function () { toast('인터넷 연결을 확인해 주세요'); if (A.sub === 'round') pop(); });
   },
   kakaoHw: function () { copy(kHw(), '숙제 알림을 복사했어요'); },
   /* 시험 */
@@ -1041,11 +1073,12 @@ document.addEventListener('keydown', function (e) {
   try { if (IOS && KEY && !ICON) history.replaceState(null, '', location.pathname + '?k=' + encodeURIComponent(KEY)); else if (hk && !LOCAL) history.replaceState(null, '', location.pathname + (ICON ? '?app=1' : '')); } catch (e) {}
   if (!IOS) document.head.appendChild(h('link', { rel: 'manifest', href: 'app.webmanifest' }));
   if ('serviceWorker' in navigator && !LOCAL) navigator.serviceWorker.register('sw.js').catch(function () {});
+  MK.q = getJ('mt_mk') || {};
   var c = KEY && getJ('mt_boot'); if (c) Object.keys(c).forEach(function (k) { if (c[k] && c[k].ok) { setD(c[k]); A.at[k] = 0; } });
   var l = KEY && getJ('mt_les'), td = new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10); if (l) Object.keys(l).forEach(function (k) { if (l[k] && l[k].list) { l[k].today = td; A.L[k] = l[k]; } });   // 수업 목록도 저장해 둔 것부터
   A.code = get('t_code') || Object.keys(A.C)[0] || '';
   if (!KEY) return vKey();
-  auto(); render(); load();
+  auto(); render(); load(); MK.send();
 })();
 
 </script></body></html>
