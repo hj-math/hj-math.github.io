@@ -265,6 +265,7 @@ svg.a{width:8px;height:14px;fill:none;stroke:var(--sub);stroke-width:1.6;stroke-
 /* 직접 입력은 누르는 칩이 아니라 쓰는 칸으로 보이게 */
 .lit .chips.two .in{background:var(--pan);border:1.5px solid var(--gl);text-align:left;padding:0 14px}.lit .chips.two .in::placeholder{color:var(--sub);font-weight:400}
 .lit .chips.two .in:focus,.lit .chips.two .in:not(:placeholder-shown){border-color:var(--on)}
+.lit .chips.two .in:placeholder-shown:not(:focus){text-align:center}
 /* 지난 목록: 하나마다 작은 카드, 사이는 좁은 틈 */
 .lh{font-size:17px;letter-spacing:-.02em;margin:24px 8px 10px}.rows{margin-top:14px;display:grid;gap:8px}.lh+.rows{margin-top:0}
 .rows .row{background:var(--pn);border-radius:16px;padding:12px 14px 12px 18px;min-height:64px}
