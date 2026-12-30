@@ -20,7 +20,25 @@
 @keyframes dawn{from{opacity:0}}#app.dawn{animation:dawn .3s ease-out}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--bg);overscroll-behavior:none}
-body{font-family:var(--f),-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;color:var(--ink);font-size:15px;line-height:1.4;-webkit-text-size-adjust:100%;word-break:keep-all}
+body{font-family:var(--f),-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;color:var(--ink);font-size:15px;line-height:1.4;-webkit-text-size-adjust:100%;word-break:keep-all;user-select:none;-webkit-user-select:none}
+input,textarea{user-select:text;-webkit-user-select:text}
+.qm{flex:none;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:11px;font-style:normal}.qm svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.card .b.qb,.b.qb{background:var(--in);border:0;gap:10px;min-height:58px;padding:0 14px}.qm{width:34px;height:34px;border-radius:10px;background:var(--on);color:var(--onk)}.qm svg{width:26px;height:26px}
+.dn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:58px;font-weight:700}.dn+.hn{margin-top:0}.dn+.hn .lk{margin-left:4px;color:var(--ink);font-weight:700}
+.dt2{display:flex;flex-direction:column;align-items:center;gap:9px;padding:8px 0 20px;font-size:17px}.dt2 .qm{width:46px;height:46px;border-radius:14px}.dt2 .qm svg{width:34px;height:34px}
+.qg>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:15px}.qg>div>.s{flex:none}.qg p{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:9px 0 0}.qg i{font-style:normal;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;height:32px;border-radius:10px;background:var(--in)}.qg{padding:8px 0}.lit .card .qg i,.lit .pnl .qg i{background:var(--btn)}.su{max-height:38vh;overflow-y:auto}.su .qg{padding:6px 0}.su .qg i{height:28px;font-size:13px;border-radius:9px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:16px;background:#DAD3EA;margin-bottom:8px}.late .seg{background:#2A2740}.seg button{min-height:42px;border-radius:12px;font-size:15px;font-weight:500;color:var(--sub);text-align:center}.seg .on{background:var(--pan);color:var(--ink);font-weight:700}.seg+.rows{margin-top:0}
+.card .b.fw,.b.fw{background:var(--in);border:0;min-height:50px;margin-top:14px;gap:9px}.lit .card .b.fw,.lit .pnl .b.fw{background:var(--btn)}.b.fw svg.a{margin:0}.h3a{margin-top:-4px}.h3a+.fw{font-weight:500}.h3a+.fw .rkb{margin:0 0 0 5px}
+.rows .row.lsn{display:block;padding-top:13px;padding-bottom:14px}.vb.hf{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));margin-top:11px}.vb.hf .b{min-width:0;min-height:44px;font-weight:500;border:0;background:var(--in)}.lit .vb.hf .b{background:var(--btn)}.vb.hf.ico{margin-top:14px}.card .vb.ico .b,.vb.ico .b{min-height:58px;gap:10px;font-weight:700;padding:0 8px}.vb.stk{flex-direction:column}.vb.stk .b{flex:none;background:var(--btn);border:0}
+.nst{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;text-align:center;margin-top:12px}.nst span{font-size:13px;color:var(--sub)}.nst b{display:block;font-size:18px;color:var(--ink);font-variant-numeric:tabular-nums;margin-top:2px}
+.rkb2 .ro{min-height:50px}.rkb2 .av2{width:38px;height:38px}.rkb2 .av2 img{height:47px}.rkb2 .ro.me,.late .rkb2 .ro.me{background:var(--in);color:var(--ink);min-height:50px;margin:2px -10px;padding:0 10px}.lit .rkb2 .ro.me{background:var(--btn)}.rkb2 .ro.me .n,.late .rkb2 .ro.me .n{color:var(--sub)}.rkb2 .ro.me .av2{background:var(--pan)}.rkb2 .sb{margin-bottom:4px}.rkb2 .b.qb{margin-top:10px}
+div.dt4{justify-content:center}div.dt4 span{flex:none}
+div.rm{align-items:center;font-size:15px}.rm b{font-weight:700}.rl .ro.me,.late .rl .ro.me{background:var(--pan);color:var(--ink)}.rl .ro.me .n,.late .rl .ro.me .n{color:var(--sub)}.rl .ro.me .av2{background:var(--in)}
+.pks .row{width:100%;text-align:left}.pks{max-height:50vh;overflow-y:auto;margin-top:6px}
+.li2{flex:none;display:grid;grid-template-columns:44px 44px;gap:8px}.li2 .lx{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:var(--in);color:var(--on)}.lit .li2 .lx{background:var(--btn)}.late .li2 .lx{color:var(--ink)}.li2 svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.li2 .lx:active{opacity:.7}.rows .row.lsn{display:flex;align-items:center;gap:12px;padding-top:9px;padding-bottom:9px}.row.lsn>span{flex:1;min-width:0}
+.xh{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.xs{font-size:17px;flex:none}
+.nq{padding:7px 0;display:flex;justify-content:space-between;gap:12px}.pnl.qc .qg{padding:9px 0 11px}
+.pnl.qc{padding-top:8px;padding-bottom:8px}.dt4{display:flex;align-items:center;gap:12px;margin-top:14px}.dt4 .qm{width:38px;height:38px;border-radius:12px}.dt4 .qm svg{width:29px;height:29px}.dt4 span{flex:1;font-size:15px}.dt4 small{display:block;font-size:13px;font-weight:400;color:var(--sub);margin-top:1px}
+.b.off{opacity:.45}.pr.need .chip{box-shadow:inset 0 0 0 1.5px var(--on)}.bar .s.nd{color:var(--ink);font-weight:700}
 button,input{font:inherit;color:inherit}
 button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 a{color:inherit;text-decoration:none;touch-action:manipulation}
@@ -299,6 +317,12 @@ svg.a{width:8px;height:14px;fill:none;stroke:var(--sub);stroke-width:1.6;stroke-
 
 .pubn .mini{flex:none}.pubn span{flex:1}.pnl .tabs{flex-wrap:wrap;overflow:visible}
 .fi{display:inline-flex;flex-direction:column;align-items:center;gap:2px}.fi i{width:11px;height:11px;border:1.6px solid var(--ink);border-radius:3px}.fi u{width:18px;height:1.6px;background:var(--ink)}.fi .on{background:var(--on);border-color:var(--on)}
+.fo svg.a{transform:rotate(90deg);transition:transform .15s}.fo.up svg.a{transform:rotate(-90deg)}.rows .row.fo .r{font-size:13px}.pc{background:var(--pn);border-radius:16px}.pq{padding:0 18px 12px}.pq .qs{font-size:15px;padding:6px 0}.pq .qs>.s{text-align:right;flex:0 1 auto}.pq .qs>span:first-child{flex:none;max-width:60%}
+.ds{display:inline-flex;align-items:center;gap:6px}.ds i{width:11px;height:11px;border-radius:50%;box-shadow:inset 0 0 0 1.6px var(--sub)}.ds .y{background:var(--on);box-shadow:none}.ds .n{box-shadow:inset 0 0 0 1.6px var(--warn)}
+.ht{align-items:baseline}.ht .s{flex:none}.rows .row.pl{justify-content:center;min-height:54px}.fo>span:only-child{display:inline-flex;align-items:center;gap:10px}
+.hp{margin:12px 0 18px}.hp .qs{font-size:15px}.hp b{flex:none;font-weight:700}
+.hn{text-align:center;margin:10px 0 -2px}.b.lt{background:var(--btn);color:var(--ink);gap:10px}.b.nw{width:auto;min-width:190px;padding:0 28px;margin:0 auto;display:flex}
+.pt1{display:grid;gap:6px}.pt1 button{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:0 14px;border-radius:13px;background:var(--in);font-size:15px;text-align:left;color:var(--sub)}.pt1 .on{color:var(--ink);font-weight:700;box-shadow:inset 0 0 0 1.6px var(--on)}.pt1 .s{flex:none}.pt1 .on .s{color:var(--ink)}.row .hc{display:block;font-size:22px;font-weight:700;line-height:1.3}.hc s{text-decoration:none;margin-left:3px;font-size:15px;font-weight:500;color:var(--sub)}
 .su{margin-top:6px}.su .qs{padding:5px 0}
 .lit .bar .b:not(.p){background:var(--in)}
 </style></head><body><div id="app"></div>
@@ -664,7 +688,7 @@ function render(o) {
 }
 /* 뒤로 가기: 화면의 화살표와 휴대폰 뒤로 버튼이 똑같이 한 단계씩 돌아감 */
 function go(sub, arg) { A.back = A.back || []; A.back.push([A.sub, A.arg]); A.sub = sub; A.arg = arg === undefined ? null : arg; render(); }
-function home() { A.sub = ''; A.arg = null; A.back = []; }
+function home() { A.lo = null; A.sub = ''; A.arg = null; A.back = []; }
 function edited() { var m = mine(), o = {}; ((m && m.items) || []).forEach(function (x) { o[key(x.p, x.q)] = x; }); return JSON.stringify(norm(o)) !== JSON.stringify(norm(W.sel)); }
 /** 한 단계 위로. 더 돌아갈 곳이 없으면 false */
 function up(test) {
@@ -674,6 +698,8 @@ function up(test) {
   else if (A.scr !== 'app') return false;
   else if (inAns() && E.busy) f = function () {};
   else if (inAns() && E.ask) f = ACT.exNo;
+  else if (A.lo) f = ACT.lesNo;
+  else if (A.sub === 'q' && (W.cur || W.ask)) f = ACT.shut;
   else if (A.back && A.back.length) f = function () { var b = A.back.pop(); A.sub = b[0]; A.arg = b[1]; render(); };
   else if (A.tab !== 'hw') f = function () { ACT.tab('hw'); };
   else if (W.cur || W.ask || W.drop) f = ACT.shut;
@@ -851,19 +877,24 @@ function hwCount() {
 }
 function vHw(o) {
   var r = A.d.round;
-  if (A.sub === 'day') return vDay();
-  if (A.sub === 'past') return vPast();
   if (!r) return show(head('숙제') + Sec('<p class="s" style="margin:0">아직 올라온 숙제가 없어요</p>') + pastBtn());
   if (r.overdue || (saved() && !W.edit)) return vDone(o);
-  var c = hwCount();
-  var t = r.due ? when(r.due) + '까지 낼 숙제' : '이번 숙제';
-  show(head(W.edit && saved() ? '숙제 수정하기' : '숙제', undefined, W.edit && saved()) + Sec('<h2>' + esc(t) + '</h2>' + (c ? '<div class="s" style="margin-top:3px">' + c.m + '월 숙제 ' + c.all + '번 중 <b>' + c.done + '번</b> 제출</div>' : '') +
-    (A.d.notice && !/(고칠|수정할) 수 있어요/.test(A.d.notice) ? '<div class="s" style="margin-top:8px">' + esc(A.d.notice) + '</div>' : '')) + Sec(
-    (r.parts.length > 1 ? '<div class="tabs">' + r.parts.map(function (p, i) { return '<button data-a="part" data-v="' + i + '" class="' + (i === W.part ? 'on' : '') + '">' + esc(p.label) + '</button>'; }).join('') + '</div>' : '<h2>' + esc(r.parts[0].label) + '</h2>') +
-    '<div class="s hint" id="hint">질문할 번호를 눌러 주세요</div><div class="g no" id="grid">' + nums(r.parts[W.part]).map(function (q) { return '<button data-a="q" data-v="' + q + '">' + q + '</button>'; }).join('') + '</div>') + ((A.d.past || []).length && !W.edit ? '<div class="rows"><button class="row" data-a="sub" data-v="past"><span>지난 숙제</span><span class="r">' + IC.arr + '</span></button></div>' : ''), '', o);
+  if (A.sub !== 'q' && !(W.edit && saved())) return vHwTop(o);
+  show(head(saved() ? '숙제 수정하기' : '숙제 질문하기', undefined, true) + Sec(
+    (r.parts.length > 1 ? '<div class="pt1">' + r.parts.map(function (p, i) { return '<button data-a="part" data-v="' + i + '" class="' + (i === W.part ? 'on' : '') + '" aria-pressed="' + (i === W.part) + '"><span>' + esc(p.label) + '</span><span class="s" data-n="' + i + '"></span></button>'; }).join('') + '</div>' : '<h2>' + esc(r.parts[0].label) + '</h2>') +
+    '<div class="s hint" id="hint">질문할 번호를 눌러 주세요</div><div class="g no" id="grid">' + nums(r.parts[W.part]).map(function (q) { return '<button data-a="q" data-v="' + q + '">' + q + '</button>'; }).join('') + '</div>'), '', o);
   paint(); hwFoot(true);
 }
+/** 숙제 첫 화면: 이번 숙제가 무엇인지 보고, 눌러서 번호를 고르러 들어감 */
+function vHwTop(o) {
+  var r = A.d.round, n = picks().length;
+  show(head('숙제') + Sec('<div class="sb ht"><h2>' + esc(r.due ? when(r.due) + '까지 낼 숙제' : '이번 숙제') + '</h2>' + cntOf() + '</div>' + 
+    (A.d.notice && !/(고칠|수정할) 수 있어요/.test(A.d.notice) ? '<div class="s" style="margin-top:3px">' + esc(A.d.notice) + '</div>' : '') +
+    '<div class="hp">' + r.parts.map(function (p) { return '<div class="qs"><span>' + esc(p.label) + '</span><b>' + esc(p.rt || p.from + '~' + p.to) + '번</b></div>'; }).join('') + '</div>' + 
+    '<button class="b qb qe" data-a="sub" data-v="q"><i class="qm"><svg viewBox="0 0 24 24"><path d="M8.300 9a3.700 3.700 0 1 1 5.700 3.100c-1.300.85-2 1.500-2 2.700" stroke-width="2.700"/><circle cx="12" cy="18.700" r="1.850" fill="currentColor" stroke="none"/></svg></i><span>' + (n || W.prog ? '이어서 질문하기' + (n ? ' · ' + n + '개' : '') : '숙제 질문하기') + '</span></button>' + (n ? '' : '<div class="s hn">질문이 없어도 들어가서 제출해 주세요</div>')) + pastBtn(), '', o);
+}
 function paint() {
+  [].forEach.call(document.querySelectorAll('[data-n]'), function (e) { var n = picks(+e.dataset.n).length; e.textContent = n ? n + '개' : ''; });
   [].forEach.call(document.querySelectorAll('#grid button'), function (b) {
     var k = key(W.part, b.dataset.v), s = W.sel[k];
     b.className = (s ? 'on' : '') + (W.cur === k ? ' cur' : ''); b.setAttribute('aria-pressed', s ? 'true' : 'false');
@@ -875,31 +906,34 @@ var SHORT = { '풀었는데 더 좋은 풀이가 궁금해요': '다른 풀이�
 function tagSort(T) { var last = function (t) { return /더 좋은 풀이|다른 풀이/.test(t) ? 1 : 0; }; return T.slice().sort(function (a, b) { return last(a) - last(b); }); }
 function focus(on) { $('#app').classList.toggle('foc', !!on); }   // 고르는 동안 아래 메뉴 숨김
 /** 제출하기 전에 자료마다 고른 번호 목록을 보여 줌 */
-function sumUp() {
-  return '<div class="su">' + A.d.round.parts.map(function (p, i) { var L = picks(i); return '<div class="qs"><span class="s">' + esc(p.label) + '</span><div>' + (L.length ? chipsOf(L.map(function (k) { return k.split('|')[1]; })) : '<span class="s">질문 없음</span>') + '</div></div>'; }).join('') + '</div>';
+function qg(p, i) { var L = picks(i); return '<div class="qg"><div><span>' + esc(p.label) + '</span><span class="s">' + (L.length ? '질문 ' + L.length + '개' : '질문 없음') + '</span></div>' + (L.length ? '<p>' + L.map(function (k) { return '<i>' + k.split('|')[1] + '</i>'; }).join('') + '</p>' : '') + '</div>'; }
+function qAll(r) {   // 질문이 있는 숙제 먼저, 없는 숙제는 옅은 글씨로. 질문이 하나도 없으면 카드를 만들지 않음
+  var y = '', no = ''; r.parts.forEach(function (p, i) { if (picks(i).length) y += qg(p, i); else no += '<div class="s nq"><span>' + esc(p.label) + '</span><span>질문 없음</span></div>'; });
+  return y ? Sec(y + no, 'qc') : '';
 }
+function sumUp() { return '<div class="su">' + A.d.round.parts.map(qg).join('') + '</div>'; }
 function hwFoot(same) {
   var n = picks().length, T = tagSort(A.d.tags || []), G = A.d.progress || ['다 했어요', '일부만 했어요', '못 했어요'], x = '';
   focus(W.cur || W.ask || W.drop);
   if (W.drop) return foot('<div class="sheet"><h2>수정한 내용을 버릴까요?</h2><div class="s" style="margin:3px 0 14px">전에 낸 질문은 그대로 있어요</div><div class="fx"><button class="b" data-a="drop">버리기</button><button class="b p" data-a="shut">계속 수정하기</button></div></div>', same);
-  if (W.ask) x = '<div class="sheet"><div class="sb"><h2>제출할 질문</h2><button class="lk" data-a="shut">닫기</button></div>' + sumUp() + '<h2 style="margin-top:16px">숙제를 얼마나 했나요?</h2><div class="pr">' + G.map(function (g) { return '<button class="chip' + (W.prog === g ? ' on' : '') + '" data-a="prog" data-v="' + esc(g) + '">' + esc(g === '일부만 했어요' ? '일부만' : g) + '</button>'; }).join('') + '</div></div>';
+  if (W.ask) x = '<div class="sheet"><div class="sb"><h2>제출할 질문</h2><button class="lk" data-a="shut">닫기</button></div>' + sumUp() + '<h2 style="margin-top:16px">숙제를 얼마나 했나요?</h2><div class="pr' + (W.need ? ' need' : '') + '">' + G.map(function (g) { return '<button class="chip' + (W.prog === g ? ' on' : '') + '" data-a="prog" data-v="' + esc(g) + '">' + esc(g === '일부만 했어요' ? '일부만' : g) + '</button>'; }).join('') + '</div></div>';
   else if (W.cur) {
     var s = W.sel[W.cur], q = W.cur.split('|')[1];
-    x = '<div class="sheet"><div class="sb"><h2><span>' + q + '</span>번</h2><span class="s" style="margin-right:auto">번호를 다시 누르면 빠져요</span><button class="lk" data-a="shut">닫기</button></div><div class="chips two' + (T.length % 2 ? '' : ' ev') + '">' +
+    x = '<div class="sheet"><div class="sb"><h2><span>' + q + '</span>번, 어디서 막혔나요?</h2><button class="lk" data-a="shut">닫기</button></div><div class="chips two' + (T.length % 2 ? '' : ' ev') + '">' +
       T.map(function (t) { return '<button class="chip' + (s.tag === t ? ' on' : '') + '" data-a="tag" data-v="' + esc(t) + '">' + esc(SHORT[t] || t) + '</button>'; }).join('') +
       '<input class="in" data-i="memo" maxlength="300" placeholder="직접 입력" aria-label="직접 입력" enterkeyhint="done" value="' + esc(s.memo) + '"></div>' +
       '</div>';
   }
-  foot(x + '<div class="bar"><span' + (W.err ? ' class="w"' : W.ask ? ' class="s"' : '') + '>' + esc(W.err || (W.ask ? '수업 날까지 수정할 수 있어요' : n ? '질문 ' + n + '개' : '질문이 없으면 그대로 제출')) + '</span><button class="b p" data-a="' + (W.ask ? 'send' : 'ask') + '"' + (W.ask && !W.prog ? ' disabled' : '') + '>' + (W.ask ? '제출하기' : '제출') + '</button></div>', same);
+  foot(x + '<div class="bar"><span' + (W.err ? ' class="w"' : W.ask ? ' class="s' + (W.need ? ' nd' : '') + '"' : '') + '>' + esc(W.err || (W.ask ? (W.need ? '숙제를 얼마나 했는지 골라 주세요' : '수업 날까지 수정할 수 있어요') : n ? '질문 ' + n + '개' : '질문이 없으면 그대로 제출')) + '</span><button class="b p' + (W.ask && !W.prog ? ' off' : '') + '" data-a="' + (W.ask ? 'send' : 'ask') + '">' + (W.ask ? '제출하기' : '제출') + '</button></div>', same);
 }
 function hwSend() {
   A.gen++;
   var r = A.d.round, me = W, rid = r.id, items = picks().map(function (k) { var a = k.split('|'); return { p: +a[0], q: +a[1], tag: W.sel[k].tag || '', memo: W.sel[k].memo || '' }; });
-  W.busy = true; W.err = ''; W.edit = false; W.ask = false; W.cur = ''; hwKeep(true);
+  W.busy = true; W.err = ''; W.edit = false; W.ask = false; W.cur = ''; hwKeep(true); if (A.sub === 'q') home();
   // 서버 답을 기다리지 않고 바로 '낸 화면'으로
   var m = A.d.mine = A.d.mine || { ok: true }, prev = JSON.stringify(m), prog = W.prog; m.ok = true; m.submitted = true; m.items = items; m.progress = prog;
   if (m.me && m.me.cal) m.me.cal.days.forEach(function (x) { if (x.cur) x.p = prog; });
-  function bad(msg, back) { W = me; W.busy = false; W.err = msg; if (back) { try { A.d.mine = JSON.parse(prev); } catch (e) {} } if (A.tab === 'hw') render(); }
+  function bad(msg, back) { W = me; W.busy = false; W.err = msg; if (back) { try { A.d.mine = JSON.parse(prev); } catch (e) {} } if (A.tab === 'hw') { if (back && !saved() && !A.sub) { A.back = [['', null]]; A.sub = 'q'; } render(); } }
   api('apiSubmit', [A.code, rid, A.name, prog, items, A.tok], function (x) {
     A.gen++;
     if (W !== me) return;
@@ -913,38 +947,39 @@ function hwSend() {
 function chipsOf(L) { return '<div class="nums">' + L.map(function (q) { return '<span class="c">' + q + '</span>'; }).join('') + '</div>'; }
 function vDone(o) {
   var r = A.d.round, over = r.overdue, m = mine(), sub = saved();
-  var x = '<h2>' + (r.due ? dayName(r.due) + ' 숙제' : '이번 숙제') + '</h2>';
-  if (over && !sub) x += '<div class="w" style="font-weight:700;margin-top:4px;font-size:13px">안 냈어요</div>';
-  else x += '<div class="s' + (W.err ? ' w' : '') + '" style="margin-top:4px">' + (W.err ? esc(W.err) : W.busy ? '저장하고 있어요' : over ? esc(W.prog) : '제출했어요. 수업 날까지 수정할 수 있어요') + '</div>';
-  x += '<div class="sb lb"><h2>' + (over && !sub ? '숙제 범위' : '내가 낸 질문') + '</h2>' + (over ? '' : W.err ? '<button class="mini" data-a="resend">다시 보내기</button>' : '<button class="mini" data-a="edit">수정하기</button>') + '</div>' + r.parts.map(function (p, i) {
+  var x = '<div class="sb ht"><h2>' + (r.due ? dayName(r.due) + ' 숙제' : '이번 숙제') + '</h2>' + cntOf() + '</div>';
+  if (sub && !W.err) return show(head('숙제') + Sec(x + '<div class="dt4"><i class="qm"><svg viewBox="0 0 24 24"><path d="M6 12.600l4.200 4.200L18.200 8" stroke-width="2.700"/></svg></i><span><b>' + (W.busy ? '저장하고 있어요' : picks().length ? '제출했어요' : '질문 없이 제출했어요') + '</b><small>' + (over ? esc(W.prog) : '수업 날까지 수정할 수 있어요') + '</small></span>' + '</div>' + (over ? '' : '<button class="b fw" data-a="edit">수정하기</button>')) + qAll(r) + pastBtn(), '', o);
+  x += '<div class="hp">' + r.parts.map(function (p, i) {
     var L = picks(i);
-    return '<div class="qs"><span class="s">' + esc(p.label) + '</span><div>' + (over && !sub ? esc(p.rt || p.from + '~' + p.to) + '번' : L.length ? chipsOf(L.map(function (k) { return k.split('|')[1]; })) : '질문 없음') + '</div></div>';
-  }).join('');
+    return '<div class="qs"><span>' + esc(p.label) + '</span>' + (over && !sub ? '<b>' + esc(p.rt || p.from + '~' + p.to) + '번</b>' : L.length ? '<div>' + chipsOf(L.map(function (k) { return k.split('|')[1]; })) + '</div>' : '<span class="s">질문 없음</span>') + '</div>';
+  }).join('') + '</div>';
+  if (over && !sub) x += '<div class="w dn">안 냈어요</div>';
+  else if (W.err) x += '<div class="s w hn">' + esc(W.err) + '</div><button class="b" style="margin-top:12px" data-a="resend">다시 보내기</button>';
+  else x += over ? '<div class="s hn">' + esc(W.prog) + '</div>' : '<button class="b qb qe" data-a="edit">수정하기</button><div class="s hn">수업 날까지 수정할 수 있어요</div>';
+  if (sub && !W.err) x = '<div class="dt2"><i class="qm"><svg viewBox="0 0 24 24"><path d="M6 12.600l4.200 4.200L18.200 8" stroke-width="2.700"/></svg></i><b>' + (W.busy ? '저장하고 있어요' : '제출했어요') + '</b></div>' + x;
   show(head('숙제') + Sec(x) + pastBtn(), '', o);
 }
+/** 숙제 제목 오른쪽 끝: 이달 제출 횟수 */
+function cntOf() {   // 오늘이 아니라 이번 숙제 날짜의 달로 셈(월말에 다음 달 숙제를 내면 그 달 1회)
+  var c = hwCount(), a = A.d.round && mdOf(A.d.round.due), g = mine() && mine().me && mine().me.cal; if (!g) return '';
+  if (a && a[0] !== +g.ym.slice(5)) { var P0 = (A.d.past || []).filter(function (x) { var b = mdOf(x.due); return b && b[0] === a[0]; }).slice(0, 15); c = { m: a[0], all: P0.length + 1, done: P0.filter(function (x) { return x.prog; }).length + (saved() ? 1 : 0) }; }
+  return c ? '<span class="s">' + c.m + '월 제출 ' + c.done + '/' + c.all + '회</span>' : '';
+}
+/** 지난 숙제: 그 자리에서 접고 폄. 처음에는 접혀 있고, 펴면 최근 5개 */
 function pastBtn() {
-  var c = hwCount(), P0 = A.d.past || [];
-  if (!c && !P0.length) return '';
-  var t = '<span>' + (c ? c.m + '월 숙제 ' + c.all + '번 중 ' + c.done + '번 제출' + (c.miss ? '<small class="w">안 낸 숙제 ' + c.miss + '번</small>' : '') : '지난 숙제') + '</span>';
-  return Sec(P0.length ? '<button class="row" data-a="sub" data-v="past">' + t + '<span class="r"><span class="mini">지난 숙제</span></span></button>' : '<div class="row">' + t + '</div>', 'l');
+  var P0 = A.d.past || [], on = A.pst;
+  if (!P0.length) return '';
+
+  return '<div class="rows"><button class="row fo pl' + (on ? ' up' : '') + '" data-a="past" aria-expanded="' + !!on + '"><span>지난 숙제' + IC.arr + '</span></button>' + (on ? (A.pall ? P0 : P0.slice(0, 5)).map(pastRow).join('') + (P0.length > 5 && !A.pall ? '<button class="b more" data-a="pastAll">더 보기</button>' : '') : '') + '</div>';
+}
+function pastRow(x) {
+  var p = partsOf(x), can = x.qs.length, on = can && A.pid === x.id;
+  var t = '<span><small class="dt">' + dayW(x.due) + '</small>' + esc(p[0][0]) + '<small>' + esc([p[0][1]].concat(p.slice(1).map(function (q) { return q.join(' ').trim(); })).join(', ')) + '</small></span><span class="r">' + (x.prog ? (can ? '질문 ' + x.qs.length + '개' : '질문 없음') : '<span class="w">안 냈어요</span>') + (can ? IC.arr : '') + '</span>';
+  if (!can) return '<div class="row">' + t + '</div>';
+  return '<div class="pc"><button class="row fo' + (on ? ' up' : '') + '" data-a="pastOne" data-v="' + esc(x.id) + '" aria-expanded="' + !!on + '">' + t + '</button>' + (on ? '<div class="pq">' + (x.mq || x.qs.map(function (q) { return { name: q }; })).map(function (q) { return '<div class="qs"><span>' + esc(q.name) + '</span><span class="s">' + esc([SHORT[q.tag] || q.tag, q.memo].filter(Boolean).join(' · ')) + '</span></div>'; }).join('') + '</div>' : '') + '</div>';
 }
 /** '1. 평면좌표 1~40번, 심화 프린트 1~10번' → 단원 이름과 범위 */
 function partsOf(x) { return x.parts.split(/,\s(?=\D)|,\s(?=\d+\.\s)/).map(function (p) { var m = p.match(/^(.*?)\s+(\d[\d~,\s\-]*번?)$/); return m ? [m[1], m[2]] : [p, '']; }); }
-function vPast() {
-  show(head('지난 숙제', '', true) + Rows('', (A.d.past || []).map(function (x) {
-    var p = partsOf(x), on = x.qs.length || p.length > 1;   // 더 볼 것이 있을 때만 누를 수 있게
-    return (on ? '<button class="row" data-a="sub" data-v="day" data-w="' + esc(x.id) + '">' : '<div class="row">') + '<span><small class="dt">' + dayW(x.due) + '</small>' + esc(p[0][0]) + '<small>' + esc([p[0][1]].concat(p.slice(1).map(function (q) { return q.join(' ').trim(); })).join(', ')) + '</small></span><span class="r">' + (x.prog ? (x.qs.length ? '질문 ' + x.qs.length + '개' : '질문 없음') : '<span class="w" style="font-weight:700">안 냈어요</span>') + (on ? IC.arr : '') + '</span>' + (on ? '</button>' : '</div>');
-  })));
-}
-function vDay() {
-  var x = (A.d.past || []).filter(function (p) { return p.id === A.arg; })[0], t;
-  if (!x) { home(); return render(); }
-  t = head(partsOf(x)[0][0], '', true);
-  t += '<div class="s' + (x.prog ? '' : ' w') + '" style="margin-top:6px;' + (x.prog ? '' : 'font-weight:700') + '">' + (partsOf(x).length < 2 && partsOf(x)[0][1] ? esc(partsOf(x)[0][1]) + ' · ' : '') + (x.prog ? esc(x.prog) + ' · ' + (x.qs.length ? '질문 ' + x.qs.length + '개' : '질문 없음') : '안 냈어요') + '</div>';
-  if (partsOf(x).length > 1) t += Sec('<h2>숙제 범위</h2>' + partsOf(x).map(function (p) { return '<div class="row"><span>' + esc(p[0]) + '</span><span class="s">' + esc(p[1]) + '</span></div>'; }).join(''));
-  if (x.qs.length) t += Sec('<h2>내가 물어본 문제</h2>' + (x.mq || x.qs.map(function (q) { return { name: q }; })).map(function (q) { return '<div class="row"><span style="flex:none">' + esc(q.name) + '</span><span class="s" style="font-weight:400;text-align:right">' + esc([q.tag, q.memo].filter(Boolean).join(' · ')) + '</span></div>'; }).join(''));
-  show(t);
-}
 
 /* ── 시험 ── */
 function h5() { return A.d && A.d.h5 && A.d.h5.ok ? A.d.h5 : null; }
@@ -956,7 +991,7 @@ var REAL = 10;   // 이 문항 수부터 실전 테스트, 그 아래는 미니�
 function isMini(t) { return exN(t) < REAL; }
 function kindOf(t) { return isMini(t) ? '미니테스트' : '실전 테스트'; }
 function inAns() { return A.tab === 'ex' && A.sub === 'ans'; }
-function exName(t) { return t.title || '시험'; }
+function exName(t) { return String(t.title || '').replace(/^\d{1,2}\/\d{1,2}(\s*\([일월화수목금토]\)\s*|\s+)(?=\S)/, '') || '시험'; }   // 날짜는 위에 따로 나오므로 이름 앞의 날짜는 뺌
 function exRow(t) {
   return '<button class="row" data-a="' + (t.submitted ? 'exRes' : 'exOpen') + '" data-v="' + esc(t.id) + '"><span><small class="dt">' + dayW(t.date) + '</small>' + esc(exName(t)) + '</span><span class="r">' + (t.submitted ? '<span class="q">' + t.score + '<s>/' + exN(t) + '</s></span>' + IC.arr : '<span class="mini">답 적기</span>') + '</span></button>';
 }
@@ -967,13 +1002,13 @@ function vEx(o) {
   var L = exAll(), c = L[0], x = '';
   if (!c) return show(head('시험') + Sec('<p class="s" style="margin:0">아직 본 시험이 없어요</p>'));
   var dr = c.submitted ? null : getJ(kEx(c.id)), k = dr ? dr.filter(Boolean).length : 0;
-  x += '<div class="s">' + kindOf(c) + ' · ' + dayW(c.date) + '</div><h2 style="margin-top:3px">' + esc(exName(c)) + (/문항/.test(exName(c)) ? '' : ' <span class="s" style="font-weight:500">' + exN(c) + '문항</span>') + '</h2>' +
-    (c.submitted ? '<div class="q sc" style="margin-top:18px">' + c.score + '<s>/' + exN(c) + '</s></div><button class="b" style="margin-top:20px" data-a="exRes" data-v="' + esc(c.id) + '">결과 보기</button>' : '<button class="b p" style="margin-top:16px" data-a="exOpen" data-v="' + esc(c.id) + '">' + (k ? '이어서 적기 · ' + k + '문항 적음' : '답 적기') + '</button>');
+  x += '<div class="s">' + kindOf(c) + ' · ' + dayW(c.date) + '</div>' + (c.submitted ? '<div class="xh">' : '') + '<h2 style="margin-top:3px">' + esc(exName(c)) + (c.submitted || /문항/.test(exName(c)) ? '' : ' <span class="s" style="font-weight:500">' + exN(c) + '문항</span>') + '</h2>' + (c.submitted ? '<b class="xs">' + c.score + '/' + exN(c) + '</b></div>' : '') +
+    (c.submitted ? '<button class="b qb" style="margin-top:16px" data-a="exRes" data-v="' + esc(c.id) + '"><i class="qm"><svg viewBox="0 0 24 24"><path d="M6 18.500v-5M12 18.500V6M18 18.500V10" stroke-width="2.600"/></svg></i><span>결과 보기</span></button>' : '<button class="b qb" style="margin-top:16px" data-a="exOpen" data-v="' + esc(c.id) + '"><i class="qm"><svg viewBox="0 0 24 24"><path d="M5.500 18.500l.8-3.600L15.600 5.600a1.900 1.900 0 0 1 2.800 2.800L9.100 17.700zM13.800 7.400l2.800 2.800" stroke-width="2"/></svg></i><span>' + (k ? '이어서 적기 · ' + k + '문항 적음' : '답 적기') + '</span></button>');
   var R = L.slice(1); x = head('시험') + Sec(x);
   if (R.length) {
     var mi = R.filter(isMini), re = R.filter(function (t) { return !isMini(t); }), two = mi.length && re.length, real = two && A.exk === 'real';   // 둘 다 있을 때만 나눠 보기
     var P = two ? (real ? re : mi) : R, all = A.exAll || P.length < 8;
-    x += '<h2 class="lh">지난 시험</h2>' + (two ? '<div class="tabs kd"><button data-a="exKind" data-v="mini" class="' + (real ? '' : 'on') + '">미니테스트</button><button data-a="exKind" data-v="real" class="' + (real ? 'on' : '') + '">실전 테스트</button></div>' : '') +
+    x += '<h2 class="lh">지난 시험</h2>' + (two ? '<div class="seg"><button data-a="exKind" data-v="mini" class="' + (real ? '' : 'on') + '">미니테스트</button><button data-a="exKind" data-v="real" class="' + (real ? 'on' : '') + '">실전 테스트</button></div>' : '') +
       Rows('', (all ? P : P.slice(0, 6)).map(exRow)) + (P.length >= 8 ? '<button class="b more" data-a="exMore">' + (A.exAll ? '접기' : '지난 시험 더 보기') + '</button>' : '');
   }
   show(x, '', o);
@@ -1040,12 +1075,12 @@ function exSend() {
 function vRes(o) {
   var t = exBy(A.arg); if (!t || !t.submitted) { home(); return render(); }
   var n = exN(t), wr = []; t.marks.forEach(function (m, i) { if (!m) wr.push(i); });
-  if (E.rid !== t.id) { E.rid = t.id; E.rall = false; E.pick = wr.length ? wr[0] : -1; }
+  if (E.rid !== t.id) { E.rid = t.id; E.rall = false; E.pick = -1; }
   var first = E.shown !== t.id, rt = isMini(t) && rateOf(t, 0) !== null; E.shown = t.id;
   show(head(exName(t), '', true) + heroOf(t, first) +
     Sec('<div class="sb"><h2>' + (wr.length ? '틀린 문항 ' + wr.length + '개' : '모두 맞혔어요') + '</h2>' + (rt ? '<span class="s">숫자는 반 정답률</span>' : '') + '</div><div class="g no rs pc vk ' + (first ? 'go ' : '') + (isMini(t) ? n <= 5 ? 'five' : n <= 8 ? 'four' : 'five' : 'many') + '" id="res">' + t.marks.map(function (m, i) {
       return '<button data-a="pick" data-v="' + i + '" data-x="' + (m ? '' : 'x') + '" aria-label="' + (i + 1) + '번 ' + (m ? '맞음' : '틀림') + (rt ? ', 반 정답률 ' + rateOf(t, i) + '%' : '') + '"><span class="pk"><b>' + (i + 1) + '</b>' + pencil(m, i, n) + '</span>' + (rt ? '<em>' + rateOf(t, i) + '%</em>' : '') + '</button>';
-    }).join('') + '</div>' + (t.late ? '<p class="s" style="margin:12px 0 0">늦게 낸 답이라 순위에는 들어가지 않아요</p>' : '')) + (isMini(t) ? trend(t) : review(t)), '', o);
+    }).join('') + '</div><p class="s hn">번호를 누르면 내 답을 볼 수 있어요</p>' + (t.late ? '<p class="s" style="margin:12px 0 0">늦게 낸 답이라 순위에는 들어가지 않아요</p>' : '')) + rankBox(t) + (isMini(t) ? '' : review(t)), '', o);
   resPaint(); resFoot(t, true);
   E.rk = null; if (first) count(t.score);
 }
@@ -1060,10 +1095,19 @@ function pencil(ok, i, n) {
   } else d = 'M' + (25 + k * .3) + ' ' + (8 + k * .3) + 'Q' + (28.5 + k * .2) + ' ' + (10 + k * .3) + ' ' + (30 + k * .2) + ' ' + (15 + k * .15) + 'Q' + (34 + k * .2) + ' ' + (7 + k * .2) + ' ' + (40.8 + k * .2) + ' ' + (1.8 + k * .2);
   return '<svg viewBox="0 0 44 44" aria-hidden="true"><path pathLength="1" style="animation-delay:' + Math.round(150 + i * Math.min(130, 900 / n)) + 'ms" d="' + d + '"/></svg>';
 }
-/** 결과 맨 위: 점수, 그 아래 반 평균과 등수 */
+/** 결과 맨 위: 내 점수, 반 평균, 내 등수를 같은 크기로 */
 function heroOf(t, first) {
-  return Sec('<div class="h3c"><div class="s">' + kindOf(t) + ' · ' + dayW(t.date) + '</div><div class="q sc"><span id="score">' + (first ? 0 : t.score) + '</span><s>/' + exN(t) + '</s></div><div class="h3r"><span class="s">반 평균 <b>' + esc(t.avg) + '</b></span><button class="mini" data-a="sub" data-v="rank" data-w="' + esc(t.id) + '">' +
-    (t.rank ? t.count + '명 중 <b class="rkb">' + t.rank + '등</b>' : '반 순위') + IC.arr + '</button></div></div>');
+  return Sec('<div class="s">' + kindOf(t) + ' · ' + dayW(t.date) + '</div><div class="nst"><span>내 점수<b><i id="score" style="font-style:normal">' + (first ? 0 : t.score) + '</i>/' + exN(t) + '</b></span><span>반 평균<b>' + esc(t.avg) + '</b></span>' + (t.rank ? '<span>내 등수<b>' + t.rank + '등</b></span>' : '') + '</div>');
+}
+/** 결과 화면 안의 반 순위: 3등까지와 나. 전체는 달 위의 시상대에서 */
+function rankBox(t) {
+  var L = t.board || []; if (!L.length) return '';
+  var an = anis(L), me = L.filter(function (x) { return x.mine; })[0], P = L.filter(function (x) { return x.rank <= 3; }), one = L.filter(function (x) { return x.rank === 1; });
+  if (P.length > 5) P = one.length > 5 ? [] : one;   // 같은 점수에서 일부만 잘리지 않게. 시상대와 같은 규칙
+  var top = P.length ? '' : '<div class="s" style="margin:8px 0">1등이 ' + one.length + '명이에요</div>'; if (me && P.indexOf(me) < 0) P = P.concat(me);
+  return Sec('<div class="sb"><h2>반 순위</h2><span class="s">' + t.count + '명이 봤어요</span></div>' + top + P.map(function (x) {
+    return '<div class="ro' + (x.mine ? ' me' : '') + '"><span class="n">' + x.rank + '</span><span class="av2"><img alt="" src="' + aniImg(an[L.indexOf(x)], x.rank === 1) + '"></span><span class="k">' + esc(x.nick) + '</span><b>' + x.score + '</b></div>';
+  }).join('') + '<button class="b qb" data-a="sub" data-v="rank" data-w="' + esc(t.id) + '"><i class="qm"><svg viewBox="0 0 24 24"><path d="M9 19V6h6v13M3.500 19v-8H9M15 13h5.500v6M2.500 19h19"/></svg></i>전체 순위 보기</button>', 'rkb2');
 }
 /** 문항별 반 정답률(%). 절반 넘게 내기 전에는 null */
 function rateOf(t, i) { var need = Math.min(t.total, Math.max(3, Math.ceil(t.total / 2))); return t.count >= need && t.right ? Math.round(t.right[i] / t.count * 100) : null; }
@@ -1145,7 +1189,7 @@ function podium(t, L, an, go) {
   if (many) o += '<div class="pn" style="left:50%;top:' + (T + 22) + 'px;width:220px"><span style="font-size:15px">1등이 ' + L.filter(function (x) { return x.rank === 1; }).length + '명이에요</span></div>';
   var rest = many ? L : L.slice(n), g = gapText(L);
   return '<div class="pod' + (n > 3 && !many ? ' five' : '') + '">' + starsBg(16, 170) + head('반 순위', '<span class="s">' + esc(exName(t)) + '</span>', true) + '<div class="pm" style="top:' + T + 'px"></div>' + o + '</div><div class="rl">' +
-    (t.rank ? '<div class="rm"><span class="q sc">' + t.rank + '<s>등 · ' + t.count + '명 중</s></span><span class="s">' + g + '</span></div>' : '') +
+    (t.rank ? '<div class="rm"><span>' + t.count + '명 중 <b>' + t.rank + '등</b></span><span class="s">' + g + '</span></div>' : '') +
     rest.map(function (x, i) { return '<div class="ro' + (x.mine ? ' me' : '') + (go ? (x.mine ? ' pop2' : ' in2') : '') + '" style="animation-delay:' + (x.mine ? .95 : .3 + Math.min(i, 10) * .05) + 's"><span class="n">' + x.rank + '</span><span class="av2"><img alt="" src="' + aniImg(an[L.indexOf(x)]) + '"></span><span class="k">' + esc(x.nick) + '</span><b>' + x.score + '</b></div>'; }).join('') + '</div>';
 }
 var NA = '빠른 졸린 용감한 배고픈 반짝이는 느긋한 씩씩한 수줍은 엉뚱한 신난 조용한 튼튼한 꼼꼼한 집중하는 행복한 든든한'.split(' '), NB = '수달 펭귄 고양이 여우 판다 다람쥐 고래 부엉이 햄스터 코알라 거북이 토끼 돌고래 알파카 고슴도치 해달'.split(' ');
@@ -1170,24 +1214,28 @@ function nickOk() {
 function bare(s) { return String(s || '').toLowerCase().replace(/프린트|심화|기본|유형|연습|문제|복습|자료|교재|워크북|\d+\s*단원/g, '').replace(/[\d\s.,·()\[\]~\-_]/g, ''); }
 function lesT(x) { return (x.ytn || []).concat(x.files.map(function (f) { return f.name; })).filter(Boolean); }
 function lesName(x) { var a = (x.ytn || []).filter(Boolean); return a[0] || (x.files[0] && x.files[0].name) || dayName(x.date) + ' 수업'; }
-function lesBox(x, big) {
-  var y = x.yts || [], B = y.map(function (u, i) { return '<a class="b' + (big ? ' p' : '') + '" href="' + url(u) + '" target="_blank" rel="noopener">영상 보기' + (y.length > 1 ? ' ' + (i + 1) : '') + '</a>'; }).concat(x.files.map(function (f) { return '<a class="b" href="' + url(f.url) + '" target="_blank" rel="noopener">' + esc(x.files.length > 1 ? f.short || f.name : '자료 보기') + '</a>'; }));
-  return '<div class="vb">' + (B.join('') || '<span class="s">올라온 영상과 자료가 없어요</span>') + '</div>';
+/** 영상은 하나면 바로 열고, 자료는 늘 이름을 보고 고름. ic: 최근 수업 카드(글자 버튼), 아니면 지난 수업 줄(그림 상자) */
+var LV = '<svg viewBox="0 0 24 24"><path d="M9 6.500v11l8.500-5.500z"/></svg>', LF = '<svg viewBox="0 0 24 24"><path d="M7 4.500h7l4 4v11H7zM10 12h5M10 15.500h5"/></svg>';
+function lesBox(x, ic) {
+  var y = x.yts || [], nm = esc(lesName(x)), c = ic ? 'b' : 'lx', T = function (g, t) { return ic ? '<i class="qm">' + g + '</i>' + t : g; };
+  var B = function (k, t, g) { return '<button class="' + c + '" data-a="les" data-v="' + x.iso + '" data-w="' + k + '" aria-label="' + nm + ' ' + t + ' 고르기">' + T(g, t) + '</button>'; };
+  var F = x.files.length ? B('f', '수업 자료', LF) : '', V = y.length > 1 ? B('y', '수업 영상', LV) : y.length ? '<a class="' + c + '" href="' + url(y[0]) + '" target="_blank" rel="noopener" aria-label="' + nm + ' 수업 영상">' + T(LV, '수업 영상') + '</a>' : '';
+  if (!ic) return '<div class="li2">' + (F || '<span></span>') + (V || '<span></span>') + '</div>';
+  return F || V ? '<div class="vb hf ico">' + F + V + '</div>' : '<div class="s" style="margin-top:8px">올라온 영상과 자료가 없어요</div>';
+}
+function lesPick() {
+  var x = A.lo && ((A.d.cls && A.d.cls.list) || []).filter(function (y) { return y.iso === A.lo[0]; })[0]; if (!x) return '';
+  var f = A.lo[1] === 'f', L = f ? x.files.map(function (y) { return [y.name, y.url]; }) : x.yts.map(function (u, i) { return ['수업 영상 ' + (i + 1), u]; });
+  return '<div class="sheet"><div class="sb"><div><div class="s">' + dayW(x.date) + '</div><h2>' + (f ? '수업 자료' : '수업 영상') + '</h2></div><button class="lk" data-a="lesNo">닫기</button></div><div class="pks">' + L.map(function (y) { return '<a class="row" href="' + url(y[1]) + '" target="_blank" rel="noopener"><span>' + esc(y[0]) + '</span>' + IC.arr + '</a>'; }).join('') + '</div></div>';
 }
 function vCl(o) {
   var L = (A.d.cls && A.d.cls.list) || [];
-  if (A.sub === 'les') { var x = L.filter(function (y) { return y.iso === A.arg; })[0]; if (x) return show(head(lesName(x), '', true) + '<div class="s" style="margin-top:6px">' + dayW(x.date) + ' 수업</div>' + Sec(lesBox(x, true))); }
   A.find = L.length > 11 ? A.find || '' : '';
-  show(head('수업') + (!L.length ? Sec('<p class="s" style="margin:0">아직 올라온 수업이 없어요</p>') : L.length > 11 ? '<input class="find" data-i="find" type="search" placeholder="단원 이름으로 찾기" aria-label="단원 이름으로 찾기" enterkeyhint="search" value="' + esc(A.find) + '">' : '') + '<div id="les"></div>', '', o);
+  show(head('수업') + (!L.length ? Sec('<p class="s" style="margin:0">아직 올라온 수업이 없어요</p>') : L.length > 11 ? '<input class="find" data-i="find" type="search" placeholder="단원 이름으로 찾기" aria-label="단원 이름으로 찾기" enterkeyhint="search" value="' + esc(A.find) + '">' : '') + '<div id="les"></div>', lesPick(), o);
   lesList();
 }
 function lesRow(y) {
-  // 하나면 바로 열고, 여러 개면 고르는 화면으로. 글자는 늘 같게(숫자를 붙이면 번호처럼 읽힘)
-  var B = function (L, n) {
-    return !L.length ? '' : L.length > 1 ? '<button class="mini" data-a="les" data-v="' + y.iso + '" aria-label="' + esc(lesName(y)) + ' ' + n + ' ' + L.length + '개">' + n + '</button>' :
-      '<a class="mini" href="' + url(L[0]) + '" target="_blank" rel="noopener" aria-label="' + esc(lesName(y)) + ' ' + n + '">' + n + '</a>';
-  };
-  return '<div class="row"><span><small class="dt">' + dayW(y.date) + '</small>' + esc(lesName(y)) + '</span><span class="r" style="gap:7px">' + B(y.yts || [], '영상') + B(y.files.map(function (f) { return f.url; }), '자료') + '</span></div>';
+  return '<div class="row lsn"><span><small class="dt">' + dayW(y.date) + '</small>' + esc(lesName(y)) + '</span>' + lesBox(y) + '</div>';
 }
 function lesList() {
   var L = (A.d.cls && A.d.cls.list) || [], f = bare(A.find) || String(A.find || '').replace(/\s/g, ''), e = $('#les'); if (!e) return;
@@ -1206,9 +1254,10 @@ function vMe() {
 
 /* ── 누르기 ── */
 var ACT = {
-  tab: function (v) { var same = A.tab === v; A.tab = v; home(); W.ask = false; if (!same) W.cur = ''; render(); if (v === 'ex' && !A.sync && Date.now() - (A.at || 0) > 15000) load(); },
+  past: function () { A.pst = !A.pst; A.pid = ''; A.pall = false; render({ keep: true }); }, pastAll: function () { A.pall = true; render({ keep: true }); }, pastOne: function (v) { A.pid = A.pid === v ? '' : v; render({ keep: true }); },
+  tab: function (v) { A.pst = false; A.pid = ''; var same = A.tab === v; A.tab = v; home(); W.ask = false; if (!same) W.cur = ''; render(); if (v === 'ex' && !A.sync && Date.now() - (A.at || 0) > 15000) load(); },
   back: function () { up(); },
-  shut: function () { W.cur = ''; W.ask = false; W.drop = false; paint(); hwFoot(); },
+  shut: function () { W.need = false; W.cur = ''; W.ask = false; W.drop = false; paint(); hwFoot(); },
   drop: function () { del(kHw()); W.edit = false; W.drop = false; W.err = ''; hwLoad(); render(); },
   me: function () { go('me'); }, sub: function (v, b) { go(v, b.dataset.w); },
   again: function () { A.err = false; A.off = false; if (A.d) { load(); render(); } else { if (A.scr === 'class') vClass(); pub(); if (A.name && A.tok && !DEMO) load(true); } },
@@ -1232,12 +1281,12 @@ var ACT = {
   },
   tag: function (v) { var s = W.sel[W.cur]; s.tag = s.tag === v ? '' : v; hwKeep(); paint(); hwFoot(true); },
   ask: function () { W.cur = ''; W.ask = true; W.err = ''; paint(); hwFoot(); },
-  prog: function (v) { W.prog = v; hwKeep(); hwFoot(true); },
-  send: function () { if (!W.prog || W.busy) return; hwSend(); cheer(); render(); },
+  prog: function (v) { W.need = false; W.prog = v; hwKeep(); hwFoot(true); },
+  send: function () { if (W.busy) return; if (!W.prog) { W.need = true; hwFoot(true); return; } hwSend(); cheer(); render(); },
   resend: function () { if (!W.busy) { hwSend(); render(); } },
   edit: function () { W.edit = true; W.cur = ''; W.part = 0; render(); },
-  les: function (v) { go('les', v); },
-  exKind: function (v) { A.exk = v; A.exAll = false; render(); }, exMore: function () { A.exAll = !A.exAll; render(); }, revAll: function () { E.rall = !E.rall; $('#rev').outerHTML = review(exBy(A.arg)); resPaint(); },
+  les: function (v, b) { A.lo = [v, b.dataset.w]; render({ keep: true }); }, lesNo: function () { A.lo = null; render({ keep: true }); },
+  exKind: function (v) { A.exk = v; A.exAll = false; render({ keep: true }); }, exMore: function () { A.exAll = !A.exAll; render(); }, revAll: function () { E.rall = !E.rall; $('#rev').outerHTML = review(exBy(A.arg)); resPaint(); },
   lesAll: function () { A.all = !A.all; lesList(); if (!A.all) { var h = $('#les .lh'); if (h) h.scrollIntoView({ block: 'start' }); } },
   exOpen: exOpen, exRes: function (v) { E.rid = ''; go('res', v); },
   aq: function (v) { E.cur = +v; E.ask = false; ansPaint(); ansFoot(true); },
@@ -1246,7 +1295,7 @@ var ACT = {
   pad: function (k) { if (k === '다음') return ACT.skip(); uiPadPress(E.vals[E.cur], k); exKeep(); ansPaint(); ansFoot(true); },
   skip: function () { if (E.cur === E.vals.length - 1 && !E.vals.some(vEmpty)) return ACT.exAsk(); if (E.cur < E.vals.length - 1) E.cur++; else nextQ(); ansPaint(); ansFoot(true); },
   exAsk: function () { E.ask = true; E.err = ''; ansPaint(); ansFoot(); }, exNo: function () { E.ask = false; ansPaint(); ansFoot(); }, exSend: exSend,
-  pick: function (v) { var t = exBy(A.arg); E.pick = +v; resPaint(); resFoot(t, true); },
+  pick: function (v) { var t = exBy(A.arg); E.pick = +v; resPaint(); resFoot(t, true); var b = $('#res [data-v="' + E.pick + '"]'), y = $('.body').getBoundingClientRect(), r = b && b.getBoundingClientRect(); if (r && (r.bottom > y.bottom - 10 || r.top < y.top)) $('.body').scrollTop += r.bottom - y.bottom + 18; },
   nick: function () { E.nick = null; E.nerr = ''; go('nick'); },
   nickRnd: function () { var T = (h5().taken || []), n, i = 0; do { n = NA[Math.floor(Math.random() * NA.length)] + NB[Math.floor(Math.random() * NB.length)]; } while ((Array.from(n).length > 8 || T.indexOf(n) >= 0) && ++i < 60); E.nick = n; E.nerr = ''; vNick(); },
   nickOk: nickOk

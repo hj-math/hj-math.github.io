@@ -62,6 +62,7 @@ svg.a{width:8px;height:14px;fill:none;stroke:var(--sub);stroke-width:1.7;stroke-
 .p .seg{margin:12px 0 0}.p .seg button{background:var(--in)}
 .seg .mini{margin-left:auto;height:40px;border-radius:13px;background:var(--pn);color:var(--ink);font-weight:500;box-shadow:none}
 .body>.seg:first-child{margin-top:0}
+.duo.top{margin:0 0 12px}
 .bar1{height:9px;border-radius:5px;background:var(--in);overflow:hidden;margin:14px 0 9px}.bar1 i{display:block;height:100%;border-radius:5px;background:var(--on)}
 .who{margin-top:10px;font-size:14px;line-height:1.55}.who b{font-weight:700;margin-right:7px}
 .pt{margin-top:3px;font-size:17px;font-weight:700;letter-spacing:-.02em}.pt span{font-weight:500;font-size:15px;color:var(--sub);letter-spacing:0;margin-left:4px}
@@ -490,7 +491,7 @@ function wait() { return '<div class="wait"><i></i><i></i><i></i></div>'; }
 function P(x, c) { return '<section class="p' + (c ? ' ' + c : '') + '">' + x + '</section>'; }
 function empty(t) { return P('<p class="s" style="margin:0">' + t + '</p>'); }
 function mini(a, t, v, c, w) { return '<button class="mini' + (c ? ' ' + c : '') + '" data-a="' + a + '"' + (v === undefined ? '' : ' data-v="' + esc(v) + '"') + (w === undefined ? '' : ' data-w="' + esc(w) + '"') + '>' + t + '</button>'; }
-function segs(a, L, cur, more) { return '<div class="seg">' + L.map(function (x) { return '<button data-a="' + a + '" data-v="' + x[0] + '" class="' + (x[0] === cur ? 'on' : '') + '" aria-pressed="' + (x[0] === cur) + '">' + x[1] + '</button>'; }).join('') + (more || '') + '</div>'; }
+function segs(a, L, cur) { return '<div class="duo top">' + L.map(function (x) { return '<button data-a="' + a + '" data-v="' + x[0] + '" class="' + (x[0] === cur ? 'on' : '') + '" aria-pressed="' + (x[0] === cur) + '">' + x[1] + '</button>'; }).join('') + '</div>'; }
 function who(t, L, w) { return L.length ? '<div class="who"><b' + (w ? ' class="w"' : '') + '>' + t + ' ' + L.length + '명</b>' + esc(L.join(', ')) + '</div>' : ''; }
 function cols(a, b) { return '<div class="cols"><div class="col">' + a + '</div><div class="col">' + b + '</div></div>'; }
 
@@ -954,7 +955,7 @@ function vAdd(keep) {
 function pins() { var d = D(); return (d.extra && d.extra.pins) || []; }
 function cumRows() { var x = X(); return x && x.cum && x.cum.tests ? x.cum : null; }
 function vSt(keep) {
-  var d = D(), c = cumRows(), x = segs('st', [['all', '학생'], ['hw', '숙제 누적'], ['ex', '시험 누적'], ['pin', '비밀번호']], A.st);
+  var d = D(), c = cumRows(), x = segs('st', [['all', '학생'], ['hw', '숙제'], ['ex', '시험'], ['pin', '비밀번호']], A.st);
   if (A.st === 'hw') {
     var S = d.stats;
     x += !S.completedRounds ? empty('숙제가 한 번 끝나면 여기에 나와요') : P('<div class="s">끝난 숙제 ' + S.completedRounds + '번 기준. 이름을 누르면 기록이 나와요</div><table class="tb"><tr><th>학생</th><th>제출</th><th>다 함</th><th>연속</th><th>질문</th></tr>' + S.students.map(function (s) { return '<tr><td>' + nm(s.name) + '</td><td' + (s.submitted < s.rounds ? ' class="w"' : '') + '>' + s.submitted + '/' + s.rounds + '</td><td>' + s.done + '</td><td>' + s.streakDone + '</td><td>' + s.questions + '</td></tr>'; }).join('') + '</table><div class="s" style="margin-top:8px">다 함은 ‘다 했어요’로 낸 횟수, 연속은 최근부터 이어진 횟수예요</div>');
