@@ -806,6 +806,8 @@ function when(due) {   // '12/29(화)' → 오늘·내일·12월 29일
 function dayName(due) { var a = mdOf(due); return a ? a[0] + '월 ' + a[1] + '일' : ''; }
 /** '12/29(화)' → 12월 29일 (화) */
 function dayW(d) { var m = String(d || '').match(/\(([일월화수목금토])\)/); return dayName(d) + (m ? ' (' + m[1] + ')' : ''); }
+/** 그래프처럼 좁은 곳: '1/5(화)' */
+function dayS(d) { var a = mdOf(d), m = String(d || '').match(/\(([일월화수목금토])\)/); return a ? a[0] + '/' + a[1] + (m ? '(' + m[1] + ')' : '') : ''; }
 function hwCount() {
   var c = mine() && mine().me && mine().me.cal; if (!c || !c.days.length) return null;
   var over = A.d.round && A.d.round.overdue, done = c.days.filter(function (x) { return x.p; }).length;
@@ -1051,7 +1053,7 @@ function trend(t) {
     var last = i === m - 1, c = X(i).toFixed(1), a = av(x);
     if (!isNaN(a)) o += '<circle class="tp" cx="' + c + '" cy="' + Y(x, a).toFixed(1) + '" r="3.5"/>';
     if (x.submitted) { var y = Y(x, x.score), dn = !isNaN(a) && a / exN(x) > x.score / exN(x) && y < y1 - 22; o += '<circle class="td" cx="' + c + '" cy="' + y.toFixed(1) + '" r="' + (last ? 6 : 4.5) + '"/><text class="tv" x="' + c + '" y="' + (y + (dn ? 20 : -11)).toFixed(1) + '">' + lab(x) + '</text>'; }
-    o += '<text class="tx' + (last ? ' on' : '') + '" x="' + c + '" y="' + (H - 8) + '">' + dayName(x.date) + '</text>';
+    o += '<text class="tx' + (last ? ' on' : '') + '" x="' + c + '" y="' + (H - 8) + '">' + dayS(x.date) + '</text>';
   });
   var say = L.map(function (x) { return dayName(x.date) + ' ' + (x.submitted ? '내 점수 ' + lab(x) : '안 봄') + ', 반 평균 ' + (mix && !isNaN(av(x)) ? Math.round(av(x) / exN(x) * 100) + '%' : x.avg); }).join('. ');
   return Sec('<div class="sb"><h2>' + '최근 미니테스트' + '</h2><div class="lg"><span><i></i>내 점수</span><span><i class="v"></i>반 평균</span></div></div><svg class="tr" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(say) + '">' + o + '</svg>');
