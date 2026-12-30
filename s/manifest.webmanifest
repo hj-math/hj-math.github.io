@@ -1,7 +1,7 @@
 {
  "id": "h5-shared",
  "name": "Moon Math 공용",
- "short_name": "Moon Math 공용",
+ "short_name": "Moon 공용",
  "start_url": "./?app=1",
  "scope": "./",
  "display": "standalone",
