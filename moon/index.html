@@ -268,6 +268,12 @@ svg.a{width:8px;height:14px;fill:none;stroke:var(--sub);stroke-width:1.6;stroke-
 /* 직접 입력은 누르는 칩이 아니라 쓰는 칸으로 보이게 */
 .lit .chips.two .in{background:var(--pan);border:1.5px solid var(--gl);text-align:left;padding:0 14px}.lit .chips.two .in::placeholder{color:var(--sub);font-weight:400}
 .lit .chips.two .in:focus,.lit .chips.two .in:not(:placeholder-shown){border-color:var(--on)}
+/* 지난 목록: 하나마다 작은 카드, 사이는 좁은 틈 */
+.lh{font-size:17px;letter-spacing:-.02em;margin:24px 8px 10px}.rows{margin-top:14px;display:grid;gap:8px}.lh+.rows{margin-top:0}
+.rows .row{background:var(--pn);border-radius:16px;padding:12px 14px 12px 18px;min-height:64px}
+.rows .row .r .mini+.mini{margin-left:0}
+.lit .b.more{margin-top:8px;background:none;border:0;color:var(--sub);min-height:48px}
+.lit .b.more{color:var(--ink);border:1.5px solid var(--gl);border-radius:16px}.pnl>.vb:first-child{margin-top:0}
 
 </style></head><body><div id="app"></div>
 <script>
@@ -581,6 +587,8 @@ function needs(t) {
 function head(t, right, back) { return '<div class="sb"><div class="fx" style="min-width:0">' + (back ? '<button class="bk" data-a="back" aria-label="뒤로">' + IC.back + '</button>' : '') + '<h1>' + esc(t) + '</h1></div>' + (right === undefined ? '<button class="ic" data-a="me" aria-label="내 정보">' + IC.me + '</button>' : right) + '</div>'; }
 /** 한 구역 = 흰 바탕 하나. 구역 사이는 옅은 바탕이 보임 */
 function Sec(x, c) { return '<section class="pnl' + (c ? ' ' + c : '') + '">' + x + '</section>'; }
+/** 지난 목록: 하나마다 작은 카드 */
+function Rows(t, L) { return (t ? '<h2 class="lh">' + t + '</h2>' : '') + '<div class="rows">' + L.join('') + '</div>'; }
 function render(o) {
   if (A.scr === 'class') return vClass();
   if (A.scr === 'name') return vName();
@@ -851,10 +859,10 @@ function pastBtn() {
 /** '1. 평면좌표 1~40번, 심화 프린트 1~10번' → 단원 이름과 범위 */
 function partsOf(x) { return x.parts.split(/,\s(?=\D)|,\s(?=\d+\.\s)/).map(function (p) { var m = p.match(/^(.*?)\s+(\d[\d~,\s\-]*번?)$/); return m ? [m[1], m[2]] : [p, '']; }); }
 function vPast() {
-  show(head('지난 숙제', '', true) + Sec((A.d.past || []).map(function (x) {
+  show(head('지난 숙제', '', true) + Rows('', (A.d.past || []).map(function (x) {
     var p = partsOf(x), on = x.qs.length || p.length > 1;   // 더 볼 것이 있을 때만 누를 수 있게
     return (on ? '<button class="row" data-a="sub" data-v="day" data-w="' + esc(x.id) + '">' : '<div class="row">') + '<span>' + esc(p[0][0]) + '<small>' + esc(p[0][1] + (p.length > 1 ? ' 외 ' + (p.length - 1) + '개' : '')) + '</small></span><span class="r">' + (x.prog ? (x.qs.length ? '질문 ' + x.qs.length + '개' : '질문 없음') : '<span class="w" style="font-weight:700">안 냈어요</span>') + (on ? IC.arr : '') + '</span>' + (on ? '</button>' : '</div>');
-  }).join(''), 'l'));
+  })));
 }
 function vDay() {
   var x = (A.d.past || []).filter(function (p) { return p.id === A.arg; })[0], t;
@@ -884,9 +892,9 @@ function vEx(o) {
   x += '<h2>' + esc(exName(c)) + '</h2><div class="s" style="margin-top:3px">' + dayName(c.date) + (/문항/.test(exName(c)) ? '' : ' · ' + exN(c) + '문항') + '</div>' +
     (c.submitted ? '<div class="q sc" style="margin-top:18px">' + c.score + '<s>/' + exN(c) + '</s></div><button class="b" style="margin-top:20px" data-a="exRes" data-v="' + esc(c.id) + '">결과 보기</button>' : '<button class="b p" style="margin-top:16px" data-a="exOpen" data-v="' + esc(c.id) + '">' + (k ? '이어서 적기 · ' + k + '문항 적음' : '답 적기') + '</button>');
   var R = L.slice(1); x = head('시험') + Sec(x);
-  if (R.length) x += Sec('<h2>지난 시험</h2>' + R.map(function (t) {
+  if (R.length) x += Rows('지난 시험', R.map(function (t) {
     return '<button class="row" data-a="' + (t.submitted ? 'exRes' : 'exOpen') + '" data-v="' + esc(t.id) + '"><span>' + esc(exName(t)) + '</span><span class="r">' + (t.submitted ? '<span class="q">' + t.score + '<s>/' + exN(t) + '</s></span><span class="mini">결과</span>' : '<span class="mini">답 적기</span>') + '</span></button>';
-  }).join(''));
+  }));
   show(x, '', o);
 }
 function vBlank(k) { return k === -1 ? { mc: 1, v: 0 } : uiBlank(k); }
@@ -1062,18 +1070,20 @@ function vCl(o) {
   lesList();
 }
 function lesRow(y) {
-  var v = y.yts || [], p = y.files, one = v.length < 2 && p.length < 2, t = '<span>' + esc(lesName(y)) + '<small>' + dayName(y.date) + '</small></span>';
-  if (!one) return '<button class="row" data-a="les" data-v="' + y.iso + '">' + t + '<span class="r">' + [v.length ? '영상 ' + v.length : '', p.length ? '자료 ' + p.length : ''].filter(Boolean).join(' · ') + IC.arr + '</span></button>';
-  var L = function (u, n) { return '<a class="mini" href="' + url(u) + '" target="_blank" rel="noopener" aria-label="' + esc(lesName(y)) + ' ' + n + '">' + n + '</a>'; };
-  return '<div class="row">' + t + '<span class="r" style="gap:7px">' + (v[0] ? L(v[0], '영상') : '') + (p[0] ? L(p[0].url, '자료') : '') + '</span></div>';
+  // 하나면 바로 열고, 여러 개면 개수를 적어 고르는 화면으로
+  var B = function (L, n) {
+    return !L.length ? '' : L.length > 1 ? '<button class="mini" data-a="les" data-v="' + y.iso + '" aria-label="' + esc(lesName(y)) + ' ' + n + ' ' + L.length + '개">' + n + ' ' + L.length + '</button>' :
+      '<a class="mini" href="' + url(L[0]) + '" target="_blank" rel="noopener" aria-label="' + esc(lesName(y)) + ' ' + n + '">' + n + '</a>';
+  };
+  return '<div class="row"><span>' + esc(lesName(y)) + '<small>' + dayName(y.date) + '</small></span><span class="r" style="gap:7px">' + B(y.yts || [], '영상') + B(y.files.map(function (f) { return f.url; }), '자료') + '</span></div>';
 }
 function lesList() {
   var L = (A.d.cls && A.d.cls.list) || [], f = bare(A.find) || String(A.find || '').replace(/\s/g, ''), e = $('#les'); if (!e) return;
   var R = f ? L.filter(function (x) { return (lesT(x).join(' ') + x.date).toLowerCase().replace(/\s/g, '').indexOf(f) >= 0; }) : L, x = '';
   if (!f && L[0]) { x = Sec('<div class="s">최근 수업 · ' + dayName(L[0].date) + '</div><h2 style="margin-top:3px">' + esc(lesName(L[0])) + '</h2>' + lesBox(L[0], true)); R = L.slice(1); }
   else if (f && !R.length) x = '<p class="s" style="margin-top:18px">찾는 수업이 없어요</p>';
-  var n = f || A.all ? R.length : 8;
-  e.innerHTML = x + (R.length ? Sec('<h2>' + (f ? '찾은 수업' : '지난 수업') + '</h2>' + R.slice(0, n).map(lesRow).join('') + (R.length > n ? '<button class="b" style="margin-top:10px" data-a="lesAll">지난 수업 더 보기</button>' : '')) : '');
+  var n = f || A.all || R.length < 8 ? R.length : 6;
+  e.innerHTML = x + (R.length ? Rows(f ? '찾은 수업' : '지난 수업', R.slice(0, n).map(lesRow)) + (R.length > n ? '<button class="b more" data-a="lesAll">지난 수업 더 보기</button>' : '') : '');
 }
 
 /* ── 내 정보 ── */
