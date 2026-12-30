@@ -1,6 +1,6 @@
 // 화면·그림·글꼴을 휴대폰에 저장해 두고 바로 띄움. 새 버전은 뒤에서 받아 다음에 열 때 반영
 // 이 폴더만 맡음. 학생 앱의 저장본(moon-*)과 구글(데이터) 요청은 건드리지 않음
-var CACHE = 'moont-99182dec', CORE = ['./', 'wan.woff2', 't-192.png'];
+var CACHE = 'moont-cc2e6209', CORE = ['./', 'wan.woff2', 'g-192.png'];
 self.addEventListener('install', function (e) {
   self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(CORE.map(function (u) { return new Request(u, { cache: 'reload' }); })); }));
