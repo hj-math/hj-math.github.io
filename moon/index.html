@@ -241,9 +241,6 @@ svg.a{width:8px;height:14px;fill:none;stroke:var(--sub);stroke-width:1.6;stroke-
 .tr text{font-size:13px;text-anchor:middle;fill:var(--sub)}.tr .tv{font-size:15px;font-weight:700;fill:var(--ink)}.tr .on{fill:var(--ink);font-weight:700}
 .lg .v{border-top:3px dotted var(--sub)}
 /* 다섯 문항 시험은 문항마다 맞고 틀림을 보여 줌 */
-.g.ox button{flex-direction:column;gap:3px;height:62px}.ox small{font-size:13px;font-weight:500;line-height:1}
-.ox svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.g.ox .x{color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--on)}
 .rkb{font-size:15px;font-weight:700;margin:0 8px 0 4px}
 
 /* 구역: 옅은 보라 바탕 위의 흰 면. 선 없이 바탕 차이로만 나눔 */
@@ -277,22 +274,26 @@ svg.a{width:8px;height:14px;fill:none;stroke:var(--sub);stroke-width:1.6;stroke-
 .row small.dt{margin:0 0 1px}
 /* 시험 결과: 문항은 전부 보여 주고 틀린 것만 진하게 */
 .g.four{grid-template-columns:repeat(4,1fr)}
-.pnl .g.ox button{background:var(--in);color:var(--sub);height:58px}.pnl .g.ox .x{background:var(--on);color:var(--onk);box-shadow:none}
-.pnl .g.ox .cur{box-shadow:0 0 0 2px var(--pn),0 0 0 4px var(--on)}
-.pnl .g.many button{flex-direction:row;gap:4px;height:44px}.g.many svg{width:12px;height:12px;stroke-width:2.4}
 
 .pnl .tr .tv{paint-order:stroke;stroke:var(--pn);stroke-width:4px;stroke-linejoin:round}
 .pnl .rkb{margin:0 0 0 5px}.pnl .mini svg.a{margin-left:8px}
 .h3c{text-align:center;padding-top:2px}.h3c .sc{margin:12px 0 16px}.h3r{display:flex;align-items:center;justify-content:center;gap:16px}.h3r .s b{font-size:15px}
-.pnl .g.many .x{background:var(--in);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--on);font-weight:700}.pnl .g.many .x.cur{background:var(--on);color:var(--onk)}
 /* 지난 시험 나눠 보기 */
 /* 실전 테스트: 먼저 다시 볼 문항 */
 .rv{margin:8px -8px -6px}.rv button{display:flex;align-items:center;gap:12px;width:100%;height:44px;padding:0 10px;border-radius:12px;text-align:left;font-size:15px}.rv b{width:44px;flex:none}.rv .cur{background:var(--in)}
 .bar2{flex:1;height:7px;border-radius:4px;background:var(--gl)}.bar2 i{display:block;height:100%;border-radius:4px;background:var(--on)}.rv em{font-style:normal;font-weight:500;width:44px;text-align:right;font-variant-numeric:tabular-nums}
 .rvm{width:100%;margin-top:14px;height:42px}
 .tabs.kd{margin:0 0 10px}.tabs.kd button{background:var(--pn);height:38px;padding:0 15px}.kd+.rows{margin-top:0}
-.g.rt em{font-style:normal;font-size:13px;font-weight:500;line-height:1;letter-spacing:-.03em}
-.pnl .g.rt button{height:76px;gap:5px}.pnl .g.rt.many button{height:54px;flex-flow:row wrap;align-content:center;gap:5px 3px}.g.rt.many em{width:100%;text-align:center}
+/* 색연필 채점 */
+:root{--gr:url(data:image/png;base64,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);--pr:#D9382C;--po:#8F7FCB}:root.late{--pr:#FF8B78;--po:#B7A9E6}
+.pnl .g.pc button{background:var(--in);color:var(--ink);height:52px;border-radius:14px}.pnl .g.pc.five button,.pnl .g.pc.four button{height:80px;flex-direction:column;gap:3px}
+.pk{position:relative;display:block;width:44px;height:44px}.pk b{position:relative;z-index:1;display:block;line-height:44px;text-align:center;font-size:16px;font-weight:500}.pnl .g.pc .x b{font-weight:700}
+.pk svg{position:absolute;inset:0;width:44px;height:44px;-webkit-mask:var(--gr) 0 0/48px;mask:var(--gr) 0 0/48px}
+.pk path{fill:none;stroke:var(--po);stroke-width:2.5;stroke-linecap:round}.x .pk path,.allr .pk path{stroke:var(--pr)}.x .pk path{stroke-width:3.2}
+.pc em{font-style:normal;font-size:13px;line-height:1;color:var(--sub)}
+.pnl .g.pc .cur{background:var(--in);color:var(--ink);border:0;transform:none;box-shadow:inset 0 0 0 2px var(--on)}
+.pc.go path{stroke-dasharray:1 1.2;animation:pcl .24s ease-out backwards}@keyframes pcl{from{stroke-dashoffset:1.1}}
+@media(prefers-reduced-motion:reduce){.pc.go path{animation:none}}
 
 </style></head><body><div id="app"></div>
 <script>
@@ -988,11 +989,25 @@ function vRes(o) {
   var t = exBy(A.arg); if (!t || !t.submitted) { home(); return render(); }
   var n = exN(t), wr = []; t.marks.forEach(function (m, i) { if (!m) wr.push(i); });
   if (E.rid !== t.id) { E.rid = t.id; E.rall = false; E.pick = wr.length ? wr[0] : -1; }
-  var first = E.shown !== t.id, rt = RT && rateOf(t, 0) !== null; E.shown = t.id;
+  var first = E.shown !== t.id, rt = isMini(t) && rateOf(t, 0) !== null; E.shown = t.id;
   show(head(exName(t), '', true) + heroOf(t, first) +
-    Sec('<div class="sb"><h2>' + (wr.length ? '틀린 문항 ' + wr.length + '개' : '모두 맞혔어요') + '</h2>' + (rt ? '<span class="s">숫자는 반 정답률</span>' : '') + '</div><div class="g no rs ox ' + (rt ? 'rt ' : '') + (n <= 5 ? 'five' : n <= 8 ? 'four' : n <= 10 ? 'five' : 'many') + '" id="res">' + t.marks.map(function (m, i) { return '<button data-a="pick" data-v="' + i + '" data-x="' + (m ? '' : 'x') + '" aria-label="' + (i + 1) + '번 ' + (m ? '맞음' : '틀림') + '"><small>' + (i + 1) + '</small><svg viewBox="0 0 16 16"><path d="' + (m ? 'M3 8.5l3.4 3.4L13 5' : 'M4 4l8 8M12 4l-8 8') + '"/></svg>' + (rt ? '<em>' + rateOf(t, i) + '%</em>' : '') + '</button>'; }).join('') + '</div>' + (t.late ? '<p class="s" style="margin:12px 0 0">늦게 낸 답이라 순위에는 들어가지 않아요</p>' : '')) + (isMini(t) ? trend(t) : review(t)), '', o);
+    Sec('<div class="sb"><h2>' + (wr.length ? '틀린 문항 ' + wr.length + '개' : '모두 맞혔어요') + '</h2>' + (rt ? '<span class="s">숫자는 반 정답률</span>' : '') + '</div><div class="g no rs pc ' + (PC === 2 ? 'allr ' : '') + (first ? 'go ' : '') + (isMini(t) ? n <= 5 ? 'five' : n <= 8 ? 'four' : 'five' : 'many') + '" id="res">' + t.marks.map(function (m, i) {
+      return '<button data-a="pick" data-v="' + i + '" data-x="' + (m ? '' : 'x') + '" aria-label="' + (i + 1) + '번 ' + (m ? '맞음' : '틀림') + (rt ? ', 반 정답률 ' + rateOf(t, i) + '%' : '') + '"><span class="pk"><b>' + (i + 1) + '</b>' + pencil(m, i, n) + '</span>' + (rt ? '<em>' + rateOf(t, i) + '%</em>' : '') + '</button>';
+    }).join('') + '</div>' + (t.late ? '<p class="s" style="margin:12px 0 0">늦게 낸 답이라 순위에는 들어가지 않아요</p>' : '')) + (isMini(t) ? trend(t) : review(t)), '', o);
   resPaint(); resFoot(t, true);
   E.rk = null; if (first) count(t.score);
+}
+var PC = /[?&]pc=2/.test(location.search) ? 2 : 1;   // 비교용: 1 틀린 것만 빨강, 2 모두 빨강
+/** 색연필 채점: 맞으면 동그라미, 틀리면 빗금. 문항마다 조금씩 다르게(같은 문항은 늘 같은 모양) */
+function pencil(ok, i, n) {
+  var k = (i * 7 + 3) % 5, d = '', a, j, w = function (q) { return Math.sin(q * 2 + k * 1.3) * .6 + Math.sin(q * 3 + i) * .3; };
+  if (ok) {   // 위에서 시작해 한 바퀴를 조금 넘겨 돎. 끝은 안쪽으로 살짝 어긋남
+    var st = -1.9 + k * .13, N = 26, turn = 6.283 + .42 + k * .06, P = [];
+    for (j = 0; j <= N; j++) { a = st + turn * j / N; var R = 17.4 + w(a) - (j / N) * 1.9 + (j < 2 ? 1.2 - j * .6 : 0); P.push([22 + R * 1.06 * Math.cos(a), 22 + R * .97 * Math.sin(a)]); }
+    d = 'M' + P[0][0].toFixed(1) + ' ' + P[0][1].toFixed(1);
+    for (j = 1; j < N; j++) d += 'Q' + P[j][0].toFixed(1) + ' ' + P[j][1].toFixed(1) + ' ' + ((P[j][0] + P[j + 1][0]) / 2).toFixed(1) + ' ' + ((P[j][1] + P[j + 1][1]) / 2).toFixed(1);
+  } else d = 'M' + (36 + k * .6) + ' ' + (4.5 + k * .4) + 'Q' + (25 + k * .7) + ' ' + (17 + k * .5) + ' ' + (7 + k * .5) + ' ' + (39.5 - k * .5);
+  return '<svg viewBox="0 0 44 44" aria-hidden="true"><path pathLength="1" style="animation-delay:' + Math.round(150 + i * Math.min(130, 900 / n)) + 'ms" d="' + d + '"/></svg>';
 }
 /** 결과 맨 위: 점수, 그 아래 반 평균과 등수 */
 function heroOf(t, first) {
@@ -1002,12 +1017,11 @@ function heroOf(t, first) {
 /** 문항별 반 정답률(%). 절반 넘게 내기 전에는 null */
 function rateOf(t, i) { var need = Math.min(t.total, Math.max(3, Math.ceil(t.total / 2))); return t.count >= need && t.right ? Math.round(t.right[i] / t.count * 100) : null; }
 /** 실전 테스트: 틀린 문항을 반 정답률이 높은 순서로. 친구들은 맞혔는데 나만 놓친 문항이 맨 위 */
-var RT = /[?&]rt=1/.test(location.search);   // 비교용: 칸마다 정답률
 function review(t) {
   var L = []; t.marks.forEach(function (m, i) { if (!m) L.push(i); }); if (!L.length) return '';
   var on = rateOf(t, 0) !== null; if (on) L.sort(function (a, b) { return t.right[b] - t.right[a] || a - b; });
-  var M = RT ? 3 : 5, P = E.rall || L.length <= M + 1 ? L : L.slice(0, M);
-  var x = '<section class="pnl" id="rev"><div class="sb"><h2>먼저 다시 볼 문항</h2>' + (on ? '<span class="s">반 정답률</span>' : '') + '</div>' + (on ? '' : '<div class="s" style="margin-top:3px">친구들이 더 내면 정답률 순서로 보여요</div></section>');
+  var M = 5, P = E.rall || L.length <= M + 1 ? L : L.slice(0, M);
+  var x = '<section class="pnl" id="rev"><div class="sb"><h2>먼저 다시 볼 문항</h2>' + (on ? '<span class="s">많이 맞힌 문항부터</span>' : '') + '</div>' + (on ? '' : '<div class="s" style="margin-top:3px">친구들이 더 내면 정답률 순서로 보여요</div></section>');
   if (!on) return x;
   return x + '<div class="rv">' + P.map(function (i) {
     var p = rateOf(t, i); return '<button data-a="pick" data-v="' + i + '"><b>' + (i + 1) + '번</b>' + (p === null ? '<span></span>' : '<span class="bar2"><i style="width:' + p + '%"></i></span><em>' + p + '%</em>') + '</button>';
