@@ -371,6 +371,7 @@ svg.a{width:8px;height:14px;fill:none;stroke:var(--sub);stroke-width:1.6;stroke-
 .swv{text-align:center;font-size:22px;font-weight:700;margin:10px 0 14px}.swv.no{opacity:.35}.sheet .key button{height:min(50px,7.4vh)}.sheet .pks .row .r{white-space:nowrap}.sheet .pks .row>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sky .foot:has(.sheet){display:block}.stp>.sb{gap:12px}.stp>.sb .fx{flex:1 1 auto;min-width:0}.stp>.sb h1{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.stp>.sb>.s{flex:none;font-variant-numeric:tabular-nums}.lit .pnl .b.p.fw,.lit .foot .sheet .b.p.fw{background:var(--on);color:var(--onk)}.asg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}.asg .b{width:100%}.frn{position:absolute;left:0;right:0;top:calc(12vh + 128px);text-align:center;z-index:3}
 .late .foot .sheet{box-shadow:0 -14px 44px rgba(3,6,20,.75)}.stp2{display:flex;align-items:center;gap:15px}.stp2>div{flex:1;min-width:0}.stp2 b,.stp2 .s{display:block}.stp2 b{font-size:17px;margin-bottom:2px}.stp2 span{flex:none}
+.tls{display:grid;gap:8px;margin-top:14px}.sheet .tls .b{display:flex;align-items:center;justify-content:flex-start;min-height:56px;padding:0 12px 0 16px;border:0;font-weight:700;background:var(--in);color:var(--ink);width:100%;text-align:left}.tls .qm{margin-left:auto}.tls small{margin-left:auto;font-size:13px;font-weight:400}.tls small:not(:empty)+.qm{margin-left:10px}.tls .tln{user-select:text;-webkit-user-select:text}
 </style></head><body><div id="bgd"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><s></s><s></s><u></u><b></b></div><div id="app"></div>
 <script>
 function mathParse(text) {
@@ -740,7 +741,7 @@ function render(o) {
 }
 /* 뒤로 가기: 화면의 화살표와 휴대폰 뒤로 버튼이 똑같이 한 단계씩 돌아감 */
 function go(sub, arg) { A.back = A.back || []; A.back.push([A.sub, A.arg]); A.sub = sub; A.arg = arg === undefined ? null : arg; render(); }
-function home() { A.lo = null; A.sub = ''; A.arg = null; A.back = []; }
+function home() { A.lo = null; A.all = false; A.sub = ''; A.arg = null; A.back = []; }
 function edited() { var m = mine(), o = {}; ((m && m.items) || []).forEach(function (x) { o[key(x.p, x.q)] = x; }); return JSON.stringify(norm(o)) !== JSON.stringify(norm(W.sel)); }
 /** 한 단계 위로. 더 돌아갈 곳이 없으면 false */
 function up(test) {
@@ -1442,14 +1443,33 @@ function lesBox(x, ic) {
   return F || V ? '<div class="vb hf ico">' + F + V + '</div>' : '<div class="s" style="margin-top:8px">올라온 영상과 자료가 없어요</div>';
 }
 function lesPick() {
+  if (A.lo && A.lo[0] === '#tel') return telPick();
   var x = A.lo && ((A.d.cls && A.d.cls.list) || []).filter(function (y) { return y.iso === A.lo[0]; })[0]; if (!x) return '';
   var f = A.lo[1] === 'f', L = f ? x.files.map(function (y) { return [y.name, y.url]; }) : x.yts.map(function (u, i) { return ['수업 영상 ' + (i + 1), u]; });
   return '<div class="sheet"><div class="sb"><div><div class="s">' + dayW(x.date) + '</div><h2>' + (f ? '수업 자료' : '수업 영상') + '</h2></div><button class="lk" data-a="lesNo">닫기</button></div><div class="pks">' + L.map(function (y) { return '<a class="row" href="' + url(y[1]) + '" target="_blank" rel="noopener"><span>' + esc(y[0]) + '</span>' + IC.arr + '</a>'; }).join('') + '</div></div>';
 }
+/** 수업 탭 맨 아래: 유튜브 채널과 선생님 번호 저장. 파일은 받지 않음. 안드로이드는 번호가 찍힌 전화 화면(연락처에 추가), 아이폰·PC는 번호 복사만(아이폰 번호 링크는 바로 전화가 걸림) */
+var ADD = '<svg viewBox="0 0 24 24"><circle cx="10" cy="8.500" r="3.500"/><path d="M3.500 19c.4-3.600 3-5.500 6.500-5.500s6.100 1.900 6.500 5.500M18.500 7v6M15.500 10h6"/></svg>';
+function clLink() {
+  var c = A.d.cls || {}, x = (c.yt ? '<a class="b" href="' + url(c.yt) + '" target="_blank" rel="noopener"><i class="qm">' + LV + '</i><span>YouTube</span></a>' : '') +
+    (c.tel ? '<button class="b" data-a="telAsk"><i class="qm">' + ADD + '</i><span>문희준T 저장</span></button>' : '');
+  return x ? Sec('<div class="vb hf ico" style="margin-top:0">' + x + '</div>') : '';
+}
+function telPick() {
+  var n = String((A.d.cls || {}).tel || ''), an = /Android/i.test(navigator.userAgent);
+  return '<div class="sheet"><div class="sb"><h2>문희준T</h2><button class="lk" data-a="lesNo">닫기</button></div><div class="s" style="margin-top:4px">저장하고 카톡으로 질문해요</div><div class="tls">' +
+    '<button class="b" data-a="telCopy" aria-label="번호 복사"><span class="tln">' + esc(n) + '</span><small aria-live="polite"></small><i class="qm"><svg viewBox="0 0 24 24"><path d="M9 9h10.500v10.500H9zM15 5.500V4.500H4.500V15h1"/></svg></i></button>' +
+    (an ? '<a class="b" href="' + url('tel:' + n.replace(/[^0-9+]/g, '')) + '"><span>연락처에 저장</span><i class="qm">' + ADD + '</i></a>' : '') + '</div></div>';
+}
+function telCopy(b) {
+  var n = String((A.d.cls || {}).tel || ''), ok = function (y) { b.querySelector('small').textContent = y ? '복사했어요' : '길게 눌러 복사해 주세요'; if (y) b.querySelector('path').setAttribute('d', 'M5 12.500l4.500 4.500L19 7.500'); };
+  function old() { var t = document.createElement('textarea'), y = false; t.value = n; t.style.cssText = 'position:fixed;top:0;opacity:0;user-select:text;-webkit-user-select:text'; document.body.appendChild(t); t.select(); try { y = document.execCommand('copy'); } catch (e) {} t.remove(); return y; }
+  if (old()) ok(true); else if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(n).then(function () { ok(true); }, function () { ok(false); }); else ok(false);
+}
 function vCl(o) {
   var L = (A.d.cls && A.d.cls.list) || [];
-  A.find = L.length > 11 ? A.find || '' : '';
-  show(head('수업') + (!L.length ? Sec('<p class="s" style="margin:0">아직 올라온 수업이 없어요</p>') : L.length > 11 ? '<input class="find" data-i="find" type="search" placeholder="단원 이름으로 찾기" aria-label="단원 이름으로 찾기" enterkeyhint="search" value="' + esc(A.find) + '">' : '') + '<div id="les"></div>', lesPick(), o);
+  var F = A.all && L.length > 11; A.find = F ? A.find || '' : '';
+  show(head('수업') + (!L.length ? Sec('<p class="s" style="margin:0">아직 올라온 수업이 없어요</p>') : '') + '<div id="les0"></div>' + (F ? '<input class="find" data-i="find" type="search" placeholder="단원 이름으로 찾기" aria-label="단원 이름으로 찾기" enterkeyhint="search" value="' + esc(A.find) + '">' : '') + '<div id="les"></div>' + clLink(), lesPick(), o);
   lesList();
 }
 function lesRow(y) {
@@ -1458,16 +1478,17 @@ function lesRow(y) {
 function lesList() {
   var L = (A.d.cls && A.d.cls.list) || [], f = bare(A.find) || String(A.find || '').replace(/\s/g, ''), e = $('#les'); if (!e) return;
   var R = f ? L.filter(function (x) { return (lesT(x).join(' ') + x.date).toLowerCase().replace(/\s/g, '').indexOf(f) >= 0; }) : L, x = '';
-  if (!f && L[0]) { x = Sec('<div class="s">최근 수업 · ' + dayW(L[0].date) + '</div><h2 style="margin-top:3px">' + esc(lesName(L[0])) + '</h2>' + lesBox(L[0], true)); R = L.slice(1); }
-  else if (f && !R.length) x = '<p class="s" style="margin-top:18px">찾는 수업이 없어요</p>';
-  var n = f || A.all || R.length < 8 ? R.length : 6;
-  e.innerHTML = x + (R.length ? Rows(f ? '찾은 수업' : '지난 수업', R.slice(0, n).map(lesRow)) + (!f && R.length >= 8 ? '<button class="b more" data-a="lesAll" aria-expanded="' + !!A.all + '">' + (A.all ? '접기' : '지난 수업 더 보기') + '</button>' : '') : '');
+  if (L[0]) $('#les0').innerHTML = Sec('<div class="s">최근 수업 · ' + dayW(L[0].date) + '</div><h2 style="margin-top:3px">' + esc(lesName(L[0])) + '</h2>' + lesBox(L[0], true));
+  if (!f) R = L.slice(1);
+  else if (!R.length) x = '<p class="s" style="margin-top:18px">찾는 수업이 없어요</p>';
+  var n = f || A.all || R.length < 5 ? R.length : 3;
+  e.innerHTML = x + (R.length ? Rows(f ? '찾은 수업' : '지난 수업', R.slice(0, n).map(lesRow)) + (!f && R.length > 4 ? '<button class="b more" data-a="lesAll" aria-expanded="' + !!A.all + '">' + (A.all ? '접기' : '지난 수업 더 보기') + '</button>' : '') : '');
 }
 
 /* ── 내 정보 ── */
 function vMe() {
   var c = A.d.cls || {}, x = h5(), R = function (a, t, r) { return '<button class="row" data-a="' + a + '"><span>' + t + '</span><span class="r">' + esc(r || '') + IC.arr + '</span></button>'; };
-  show(head('설정', '', true) + '<div class="s" style="margin-top:6px">' + esc(A.name + ' · ' + A.d.className) + '</div>' + (SHARED ? '' : '<h2 class="lh">화면 밝기</h2><div class="seg t3">' + [['', '시간 따라'], ['d', '늘 밝게'], ['n', '늘 어둡게']].map(function (x) { var on = (get('mm_sky') || '') === x[0]; return '<button data-a="sky" data-v="' + x[0] + '" class="' + (on ? 'on' : '') + '" aria-pressed="' + on + '">' + x[1] + '</button>'; }).join('') + '</div>') + Sec((x && x.current ? R('nick', '닉네임 바꾸기', x.nick || '아직 없음') : '') + (DEMO ? '' : R('pinChange', '비밀번호 바꾸기') + R('outAsk', '로그아웃')) + (DEMO ? R('outClass', '반 바꾸기') : ''), 'l') + (!c.yt && !c.tel ? '' : Sec( (c.yt ? '<a class="row" href="' + url(c.yt) + '" target="_blank" rel="noopener"><span>유튜브 채널</span><span class="r">' + esc(c.ytName) + IC.arr + '</span></a>' : '') + (c.tel ? '<a class="row" href="' + url(/Android/i.test(navigator.userAgent) ? 'tel:' + String(c.tel).replace(/[^0-9+]/g, '') : c.vcf || 'tel:' + c.tel) + '" target="_blank" rel="noopener"><span>선생님 연락처 저장</span><span class="r">' + esc(c.tel) + IC.arr + '</span></a>' : ''), 'l')));
+  show(head('설정', '', true) + '<div class="s" style="margin-top:6px">' + esc(A.name + ' · ' + A.d.className) + '</div>' + (SHARED ? '' : '<h2 class="lh">화면 밝기</h2><div class="seg t3">' + [['', '시간 따라'], ['d', '늘 밝게'], ['n', '늘 어둡게']].map(function (x) { var on = (get('mm_sky') || '') === x[0]; return '<button data-a="sky" data-v="' + x[0] + '" class="' + (on ? 'on' : '') + '" aria-pressed="' + on + '">' + x[1] + '</button>'; }).join('') + '</div>') + Sec((x && x.current ? R('nick', '닉네임 바꾸기', x.nick || '아직 없음') : '') + (DEMO ? '' : R('pinChange', '비밀번호 바꾸기') + R('outAsk', '로그아웃')) + (DEMO ? R('outClass', '반 바꾸기') : ''), 'l'));
 }
 
 /* ── 누르기 ── */
@@ -1539,7 +1560,8 @@ var ACT = {
   edit: function () { W.edit = true; W.cur = ''; W.part = 0; render(); },
   les: function (v, b) { A.lo = [v, b.dataset.w]; render({ keep: true }); }, lesNo: function () { A.lo = null; render({ keep: true }); },
   exKind: function (v) { A.exk = v; A.exAll = false; render({ keep: true }); }, exMore: function () { A.exAll = !A.exAll; render(); }, revAll: function () { E.rall = !E.rall; $('#rev').outerHTML = review(exBy(A.arg)); resPaint(); },
-  lesAll: function () { A.all = !A.all; lesList(); if (!A.all) { var h = $('#les .lh'); if (h) h.scrollIntoView({ block: 'start' }); } },
+  telAsk: function () { A.lo = ['#tel']; render({ keep: true }); }, telCopy: function (v, b) { telCopy(b); },
+  lesAll: function () { A.all = !A.all; render({ keep: true }); if (!A.all) { var h = $('#les .lh'); if (h) h.scrollIntoView({ block: 'start' }); } },
   exOpen: exOpen, exRes: function (v) { E.rid = ''; go('res', v); },
   aq: function (v) { E.cur = +v; E.ask = false; ansPaint(); ansFoot(true); },
   mc: function (v) { var a = E.vals[E.cur]; a.v = a.v === +v ? 0 : +v; exKeep(); if (a.v) nextQ(); ansPaint(); ansFoot(true); },
