@@ -167,6 +167,7 @@ input[type=date].t{-webkit-appearance:none;appearance:none;display:block}
 @media(min-width:900px){#bgd u{right:7%;bottom:60px}:root:not(.late) .nav button{color:#E2F1EF}:root:not(.late) .nav .on{color:#fff}:root:not(.late) .nav .on svg{color:#12302F}}
 @media(min-width:900px){.nav button{font-size:14px}.nav svg{width:25px;height:25px;padding:6px 18px;border-radius:18px}.nav{gap:16px}.toast{bottom:auto!important;top:18px!important}}
 @media(min-width:1400px) and (min-height:720px){#app{zoom:1.1}}
+:root .demo .sb .mini{background:#303B6C!important;color:#fff!important}
 @media(pointer:fine){.body{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.4) transparent}}
 @media(hover:hover) and (pointer:fine){button:not(:disabled):hover,a.b:hover,a.row:hover{filter:brightness(.965)}.late button:not(:disabled):hover,.late a.b:hover,.late a.row:hover{filter:brightness(1.12)}}
 </style></head><body><div id="bgd"><i></i><i></i><i></i><i></i><i></i><u></u></div><div id="app"></div>
@@ -1022,7 +1023,7 @@ function vMenu(keep) {
     P('<h2>처음 안내 문구</h2><div class="s" style="margin:3px 0 12px">단체방 공지나 새 학생에게 보내세요</div><div class="ta">' + esc(kPin()) + '</div><div class="bs"><button class="b p1" data-a="copyPin">복사</button></div>'),
     P('<div class="row"><span>설치 주소<small>' + esc(d.appLink) + '</small></span>' + mini('copyT', '복사', d.appLink) + '</div><div class="row"><span>앱 바로 열기 주소<small>' + esc(d.appOpen) + '</small></span>' + mini('copyT', '복사', d.appOpen) + '</div>', 'l') +
     '<h2 style="margin:22px 14px 0">화면 밝기</h2><div class="duo" style="margin:10px 0 0">' + [['', '시간 따라'], ['d', '늘 밝게'], ['n', '늘 어둡게']].map(function (x) { return '<button data-a="sky" data-v="' + x[0] + '" class="' + ((get('mt_sky') || '') === x[0] ? 'on' : '') + '">' + x[1] + '</button>'; }).join('') + '</div>' +
-    P('<div class="s">학생 추가와 퇴원, 새 반은 구글 시트에서 바꿔요. 바꾼 뒤 새로고침을 누르면 바로 반영돼요</div>') + '<p class="s" style="text-align:center;margin-top:18px">12월 31일 14:23 업데이트</p>') });
+    P('<div class="s">학생 추가와 퇴원, 새 반은 구글 시트에서 바꿔요. 바꾼 뒤 새로고침을 누르면 바로 반영돼요</div>') + '<p class="s" style="text-align:center;margin-top:18px">12월 31일 14:28 업데이트</p>') });
 }
 function fracKey(a) { var w = a.foc ? a.foc.p : ''; return '<span class="fi"><i' + (w === 'num' ? ' class="on"' : '') + '></i><u></u><i' + (w === 'den' ? ' class="on"' : '') + '></i></span>'; }
 function copy(t, say) {
