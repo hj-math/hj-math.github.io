@@ -360,6 +360,17 @@ svg.a{width:8px;height:14px;fill:none;stroke:var(--sub);stroke-width:1.6;stroke-
 :root.lit:not(.late) #bgd u::before,:root[data-t=d]:not(.lit) #bgd u::before{background:radial-gradient(closest-side,rgba(255,241,205,.5),transparent)}
 .seg.t3{grid-template-columns:repeat(3,1fr)}
 @media(min-width:481px){#bgd{max-width:none}#bgd u{right:calc(50% - 194px)}}
+.mk{display:block;flex:none}.mb{fill:var(--in)}.stc{display:flex;flex-direction:column;align-items:center;padding-top:8px;margin-bottom:18px}.stt{font-size:17px;margin:16px 0 4px}.stc .lk{margin-left:6px}#mka{display:block}
+.wk7{display:grid;grid-template-columns:repeat(7,1fr);margin-top:16px}.wk7 div{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:13px;color:var(--sub)}
+.sky .body:has(.stp){padding-bottom:0}.stp{height:auto;flex:1}.stn{position:relative;z-index:3;text-align:center;margin-top:12vh}.stn b{display:block;font-size:44px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.01em;margin-bottom:8px}
+.stb{position:absolute;left:22px;right:22px;bottom:calc(22px + env(safe-area-inset-bottom));z-index:4}.stb .b{background:#1D2840!important;color:#fff!important;border:0;width:100%}.stb.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.swr{display:flex;align-items:center;gap:10px;min-height:40px;font-size:15px;font-variant-numeric:tabular-nums}.swr span{width:44px;color:var(--sub);white-space:nowrap}.swr i{flex:1;height:10px}.swr u{display:block;height:10px;border-radius:5px;background:var(--gl)}.swr b{width:78px;text-align:right;font-weight:500;white-space:nowrap}.swr.hi u{background:var(--on)}.swr.hi b,.swr.hi span{font-weight:700;color:var(--ink)}
+.swk{flex:none;width:34px;height:34px;border-radius:10px;background:var(--in);color:var(--sub);display:flex;align-items:center;justify-content:center;border:0;padding:0;position:relative}.swk:after{content:'';position:absolute;inset:-3px -8px -3px -6px}.swk svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.500;stroke-linecap:round;stroke-linejoin:round}.swk circle{fill:currentColor;stroke:none}.swk.on{background:var(--on);color:var(--onk)}
+.swm{border:0;padding:0;z-index:2}.swm:not(:disabled):active{filter:brightness(.94)}.swq{display:block;font-size:17px;font-weight:700;margin-bottom:6px}.swq small{font-size:15px;font-weight:400;opacity:.75}.swh{position:absolute;left:0;right:0;z-index:3;text-align:center;color:#1D2840;pointer-events:none}.swh b{display:block;font-size:22px;margin-bottom:4px}.swh span{font-size:13px}
+.swb{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;font-size:15px;color:inherit;opacity:.85;background:none;border:0}.swb svg{width:8px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.swv{text-align:center;font-size:22px;font-weight:700;margin:10px 0 14px}.swv.no{opacity:.35}.sheet .key button{height:min(50px,7.4vh)}.sheet .pks .row .r{white-space:nowrap}.sheet .pks .row>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sky .foot:has(.sheet){display:block}.stp>.sb{gap:12px}.stp>.sb .fx{flex:1 1 auto;min-width:0}.stp>.sb h1{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.stp>.sb>.s{flex:none;font-variant-numeric:tabular-nums}.lit .pnl .b.p.fw,.lit .foot .sheet .b.p.fw{background:var(--on);color:var(--onk)}.asg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}.asg .b{width:100%}.frn{position:absolute;left:0;right:0;top:calc(12vh + 128px);text-align:center;z-index:3}
+.late .foot .sheet{box-shadow:0 -14px 44px rgba(3,6,20,.75)}.stp2{display:flex;align-items:center;gap:15px}.stp2>div{flex:1;min-width:0}.stp2 b,.stp2 .s{display:block}.stp2 b{font-size:17px;margin-bottom:2px}.stp2 span{flex:none}
 </style></head><body><div id="bgd"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><s></s><s></s><u></u><b></b></div><div id="app"></div>
 <script>
 function mathParse(text) {
@@ -644,7 +655,7 @@ var IC = { arr: '<svg class="a" viewBox="0 0 8 14"><path d="M1 1l6 6-6 6"/></svg
   back: '<svg viewBox="0 0 10 18"><path d="M9 1L1 9l8 8"/></svg>',
   me: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
   del: '<svg viewBox="0 0 24 18"><path d="M8 1h13a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8L1 9zM12 6l6 6M18 6l-6 6"/></svg>' };
-var TABS = [['hw', '숙제', 'M5 3h14v18H5zM9 8h6M9 12h6M9 16h3'], ['ex', '시험', 'M4 20V11M10 20V4M16 20v-7M21 20H2'], ['cl', '수업', 'M3 5h18v14H3zM10 9l5 3-5 3z']];
+var TABS = [['hw', '숙제', 'M5 3h14v18H5zM9 8h6M9 12h6M9 16h3'], ['ex', '시험', 'M4 20V11M10 20V4M16 20v-7M21 20H2'], ['cl', '수업', 'M3 5h18v14H3zM10 9l5 3-5 3z'], ['st', '공부', 'M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 9v4l2.500 2M9.500 2h5']].filter(function (t) { return !SHARED || t[0] !== 'st'; });
 
 /* ── 낮과 밤: 송도의 그날 일출·일몰 ── */
 function isNight(now) {
@@ -686,7 +697,7 @@ function lit() {
 function show(body, foot, o) {
   o = o || {};
   var a = $('#app'), b = $('.body'), nav = A.scr === 'app' && !inAns() ? '<nav class="nav">' + TABS.map(function (t) {
-    return '<button data-a="tab" data-v="' + t[0] + '" class="' + (A.tab === t[0] ? 'on' : '') + '"' + (A.tab === t[0] ? ' aria-current="page"' : '') + '><svg viewBox="0 0 24 24"><path d="' + t[2] + '"/></svg>' + t[1] + (needs(t[0]) ? '<i class="dot"></i>' : '') + '</button>';
+    return '<button data-a="tab" data-v="' + t[0] + '" class="' + (A.tab === t[0] ? 'on' : '') + '"' + (A.tab === t[0] ? ' aria-current="page"' : '') + '><svg viewBox="0 0 24 24"><path d="' + t[2] + '"/></svg>' + (t[0] === 'st' && sv().run ? '공부 중' : t[1]) + (needs(t[0]) ? '<i class="dot"></i>' : '') + '</button>';
   }).join('') + '</nav>' : '';
   var y = o.keep && b ? b.scrollTop : 0; focus(false);
   a.classList.toggle('sky', !!o.sky); lit();
@@ -724,6 +735,7 @@ function render(o) {
   if (A.scr !== 'app') return;
   if (A.sub === 'me') return vMe();
   if (A.sub === 'nick') return vNick();
+  if (A.tab === 'st') { vSt(o); return fillMoon(); }
   ({ hw: vHw, ex: vEx, cl: vCl })[A.tab](o);
 }
 /* 뒤로 가기: 화면의 화살표와 휴대폰 뒤로 버튼이 똑같이 한 단계씩 돌아감 */
@@ -739,6 +751,8 @@ function up(test) {
   else if (inAns() && E.busy) f = function () {};
   else if (inAns() && E.ask) f = ACT.exNo;
   else if (A.lo) f = ACT.lesNo;
+  else if (A.tab === 'st' && !A.sub && ST.sh) f = ACT.stShut;
+  else if (A.tab === 'st' && !A.sub && SV && SV.res && !SV.run) f = function () { SV.res = null; ST.sum = null; svKeep(); render(); };
   else if (A.sub === 'q' && (W.cur || W.ask)) f = ACT.shut;
   else if (A.back && A.back.length) f = function () { var b = A.back.pop(); A.sub = b[0]; A.arg = b[1]; render(); };
   else if (A.tab !== 'hw') f = function () { ACT.tab('hw'); };
@@ -822,7 +836,7 @@ function pinCall(fn, args) {
 function lost(r) { del('qtok_' + A.code); del(kMe()); A.tok = ''; A.d = null; home(); pinOpen(A.name, r && (r.hasPin === false || (r.auth && r.auth.hasPin === false)) ? 'set' : 'login', '비밀번호를 다시 눌러 주세요'); }
 function logout(all) {
   A.po = false; W.sel = {}; W.cur = ''; W.edit = false; E.vals = []; E.id = '';
-  if (!SHARED) del(kMe()), del('qname_' + A.code), del('qtok_' + A.code); A.name = ''; A.tok = ''; A.temp = false; A.d = null; home();
+  if (!SHARED) del(kMe()), del('qname_' + A.code), del('qtok_' + A.code); A.name = ''; A.tok = ''; A.temp = false; A.d = null; SV = null; home();
   if (all) { if (!SHARED) del('q_ban'); A.code = ''; vClass(); } else vName();
 }
 
@@ -868,6 +882,7 @@ function enter(r, first, cached) {
   if (exFresh() && (first || (r.h5.current.id !== oldId)) && !W.cur && !A.sub) { A.tab = 'ex'; }   // 오늘 시작한 시험이 있으면 시험부터
   if (was !== 'app' || first) render(); else if (!same) soft();
   if (!cached) resend();
+  if (!cached && !SHARED && sv().q.length) stSync();
 }
 function sig(r) { return JSON.stringify([r.round, r.mine, r.h5, r.past, r.cls, r.auth && r.auth.alert]); }
 /** 학생이 글을 쓰는 중이면 화면을 다시 그리지 않고, 다 쓴 뒤에 반영 */
@@ -1209,6 +1224,169 @@ function gapText(L) {
   return y ? y.rank + '등과 ' + Math.abs(y.score - me.score) + '문항 차이' : '';
 }
 function starsBg(n, h) { var s = ''; for (var i = 0; i < n; i++) s += '<i class="tw" style="left:' + (i * 61 + 7) % 97 + '%;top:' + (14 + (i * 83) % h) + 'px;opacity:' + (.25 + (i % 4) * .15) + '"></i>'; return s; }
+/* ── 공부: 오늘 공부한 만큼 달이 차오름 ──
+ * 기록은 먼저 이 기기에 적고(SV) 서버에 보냄. 못 보내면 다음에 다시 보냄. 하루는 새벽 4시에 바뀜
+ * SV = { days: 서버가 아는 7일, q: 아직 못 보낸 기록, run: 지금 재는 중, res: 방금 푼 문제, pg: 숙제를 어디까지 풀었는지 } */
+var ST = { goal: 120, tick: 0, sum: null, sh: '', fr: null, busy: false, again: false, pad: '' }, SV = null, WL = null;
+function stK() { return 'mm_study_' + A.code + '_' + A.name; }
+function sv() { if (!SV || SV.k !== stK()) { SV = getJ(stK()) || {}; SV.k = stK(); SV.days = SV.days || {}; SV.q = SV.q || []; SV.pg = SV.pg || {}; ST.sum = null; ST.fr = null; ST.sh = ''; } return SV; }
+function svKeep() { putJ(stK(), SV); }
+function sday(back) { return new Date(Date.now() + 5 * 36e5 - (back || 0) * 864e5).toISOString().slice(0, 10).replace(/-/g, ''); }
+function rNow() { var r = sv().run; return r ? Math.max(0, (r.h || Date.now()) - r.t0) : 0; }
+function add2(L) { return L.reduce(function (a, b) { return a + b; }, 0); }
+function rAll() { var r = sv().run; return r ? add2(r.laps) + rNow() : 0; }
+function dMin(d) { return Math.max(0, (sv().days[d] || 0) + SV.q.reduce(function (a, x) { return a + (x.d === d ? x.m - x.b : 0); }, 0)); }
+function stToday() { return dMin(sday()) + (sv().run && SV.run.d === sday() ? rAll() / 6e4 : 0); }
+function hm(m) { m = Math.floor(m); return (m >= 60 ? Math.floor(m / 60) + '시간' + (m % 60 ? ' ' : '') : '') + (m % 60 || m < 60 ? m % 60 + '분' : ''); }
+function ms2(x) { x = Math.floor(x / 1000); return (x >= 60 ? Math.floor(x / 60) + '분 ' : '') + x % 60 + '초'; }
+function clk(x) { x = Math.floor(x / 1000); var z = function (n) { return (n < 10 ? '0' : '') + n; }; return (x >= 3600 ? Math.floor(x / 3600) + ':' + z(Math.floor(x / 60) % 60) : Math.floor(x / 60)) + ':' + z(x % 60); }
+/** k(0~1)만큼 찬 달 */
+function moonK(k, r) {
+  k = Math.max(0, Math.min(1, k)); var e = 50 * Math.cos(Math.PI * k), id = 'mk' + (moonK.n = (moonK.n || 0) + 1);
+  return '<svg class="mk" viewBox="0 0 100 100" width="' + r + '" height="' + r + '" aria-hidden="true"><defs><clipPath id="' + id + '"><path d="M50 0A50 50 0 0 1 50 100A' + Math.abs(e).toFixed(2) + ' 50 0 0 ' + (e > 0 ? 0 : 1) + ' 50 0z"/></clipPath></defs><circle cx="50" cy="50" r="49.500" class="mb"/>' + (k > .005 ? '<image href="moon_g.webp" width="100" height="100" clip-path="url(#' + id + ')"/>' : '') + '</svg>';
+}
+/** 문제를 푸는 동안에는 화면이 저절로 꺼지지 않게 */
+function wake(on) {
+  if (!on) { if (WL) { WL.release().catch(function () {}); WL = null; } return; }
+  if (WL || !navigator.wakeLock || document.visibilityState !== 'visible') return;
+  navigator.wakeLock.request('screen').then(function (l) { if (WL || !$('#swk')) return l.release(); WL = l; l.addEventListener('release', function () { if (WL === l) WL = null; }); }).catch(function () {});
+}
+/** 서버에 보내기. on: 공부 시작·이어서면 지금까지 잰 초, 멈춤·끝이면 0 */
+function stSync(on) {
+  var v = sv(), n = Math.min(20, v.q.length), who = stK();
+  if (on !== undefined) ST.on = on;
+  if (PEEK || DEMO) {   // 체험: 서버에 적지 않음
+    var S = A.d && A.d.study; if (S && !v.pk) { v.pk = 1; v.days = JSON.parse(JSON.stringify(S.days || {})); ST.fr = S.fr; }
+    v.q.forEach(function (x) { v.days[x.d] = (v.days[x.d] || 0) + x.m - x.b; }); v.q = []; svKeep(); ST.fr = ST.fr || []; return stFr();
+  }
+  if (ST.busy) { ST.again = true; return; }
+  ST.busy = true; ST.again = false;
+  var o = { add: v.q.slice(0, n).map(function (x) { x.s = 1; return { id: x.id, d: x.d, m: x.m, k: x.w }; }) }; if (ST.on !== undefined) o.on = ST.on; var sent = ST.on; ST.on = undefined;
+  svKeep();
+  api('apiStudy', [A.code, A.name, o, A.tok], function (r) {
+    ST.busy = false; if (who !== stK()) return;
+    if (r && r.reason === 'auth') return lost(r);
+    if (!r || !r.ok) { if (!ST.fr) ST.fr = []; return stFr(); }
+    SV.q.splice(0, n); SV.days = r.days || {}; ST.fr = r.fr || []; ST.at = Date.now(); svKeep(); stFr();
+    if (A.scr === 'app' && A.tab === 'st' && !A.sub && !SV.run && !SV.res && !ST.sum && !ST.sh) render({ keep: true });
+    if (ST.again || SV.q.length) stSync();
+  }, function () { ST.busy = false; if (who !== stK()) return; if (sent !== undefined && ST.on === undefined) ST.on = sent; if (!ST.fr) ST.fr = []; stFr(); });
+}
+function onSec() { return Math.max(1, Math.round(rAll() / 1000)); }
+window.addEventListener('online', function () { if (A.scr === 'app' && !SHARED && sv().q.length) stSync(); });
+document.addEventListener('visibilitychange', function () {
+  if (document.visibilityState !== 'visible' || A.scr !== 'app' || SHARED) return;
+  if (A.tab === 'st' && !A.sub && sv().run && !ST.sh) render(); else if (sv().q.length) stSync();
+});
+/** 재던 것을 끝내고 기록. 1분이 안 되면 더하지 않음 */
+function stDone(ms, w) {
+  var r = SV.run, m = Math.floor(ms / 6e4), b = dMin(r.d); SV.run = null; ST.sh = '';
+  ST.sum = { b: b, a: m, id: r.id, d: r.d };
+  if (m >= 1) SV.q.push({ id: r.id, d: r.d, m: m, b: 0, w: w });
+  svKeep(); wake(false); stSync(0);
+}
+function stNew(m, x) { SV = sv(); SV.res = null; ST.sum = null; ST.sh = ''; SV.run = Object.assign({ m: m, id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), t0: Date.now(), h: 0, laps: [], d: sday() }, x || {}); svKeep(); render(); stSync(1); }
+function qAt(r, i) { return r.ns ? r.ns[i] : r.from + i; }
+function shH(t, s) { return '<div class="sb"><div><h2>' + t + '</h2>' + (s ? '<div class="s" style="margin-top:3px">' + s + '</div>' : '') + '</div><button class="lk" data-a="stShut">닫기</button></div>'; }
+/** 문제별로 재기: 무엇을 풀지. 숙제는 범위를 이미 알고, 나눠 풀면 다음 번호부터 */
+function srcSheet() {
+  var r = A.d.round, L = r && !r.overdue ? r.parts : [], p = r && SV.pg.r === r.id ? SV.pg.p : {};
+  var R = function (v, a, b) { return '<button class="row" data-a="swGo" data-v="' + v + '"><span>' + esc(a) + '</span><span class="r">' + b + IC.arr + '</span></button>'; };
+  return '<div class="sheet">' + shH('무엇을 풀까요?') + '<div class="pks">' + L.map(function (x, i) { var N = nums(x), k = p[i] || 0; return R(i, x.label, k >= N.length ? '다 풀었어요' : k ? N[k] + '번부터 이어서' : esc(x.rt || x.from + '~' + x.to) + '번'); }).join('') +
+    R('t', '시험지', '1번부터') + '<button class="row" data-a="swPad"><span>다른 번호부터</span><span class="r">' + IC.arr + '</span></button></div></div>';
+}
+function padSheet() {
+  return '<div class="sheet">' + shH('몇 번부터 풀까요?') + '<div class="swv' + (ST.pad ? '' : ' no') + '">' + (ST.pad || '0') + '번</div><div class="key">' + ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', 'B'].map(function (k) { return k ? '<button data-a="swKey" data-v="' + k + '"' + (k === 'B' ? ' aria-label="지우기">' + IC.del : '>' + k) + '</button>' : '<span></span>'; }).join('') + '</div><button class="b p fw" style="margin-top:12px" data-a="swGo" data-v="n"' + (+ST.pad ? '' : ' disabled') + '>시작</button></div>';
+}
+function endSheet(r) {
+  var n = r.laps.length, q = qAt(r, n), two = function (a, b) { return '<div class="fx" style="margin-top:14px">' + a + b + '</div>'; }, B = function (a, v, t, p) { return '<button class="b' + (p ? ' p' : '') + '" data-a="' + a + '" data-v="' + v + '">' + t + '</button>'; };
+  if (r.ns && n >= r.ns.length) return '<div class="sheet"><h2>' + qAt(r, n - 1) + '번까지 다 풀었어요</h2>' + two(B('swB', '', qAt(r, n - 1) + '번으로 돌아가기'), B('swX', 0, '결과 보기', 1)) + '</div>';
+  return '<div class="sheet"><div class="sb"><h2>' + (n ? '몇 번까지 풀었나요?' : q + '번을 다 풀었나요?') + '</h2><button class="lk" data-a="stShut">계속 풀기</button></div>' + two(B('swX', 0, n ? qAt(r, n - 1) + '번까지' : '아직이요'), B('swX', 1, n ? q + '번까지' : '다 풀었어요', 1)) + '</div>';
+}
+function added() { var q = ST.sum; return q.x ? '더한 시간을 뺐어요' : q.a < 1 ? '1분이 안 돼서 더하지 않았어요' : '방금 ' + hm(q.a) + '이 더해졌어요'; }
+/** 방금 공부한 만큼 달이 차오르는 움직임 */
+function fillMoon() { var e = $('#mka'), q = ST.sum; if (!e || !q || q.done) return; q.done = 1; if (CALM || q.a < 1) return; var r = +e.dataset.r || 148, t0 = 0; e.innerHTML = moonK(q.b / ST.goal, r); requestAnimationFrame(function f(t) { t0 = t0 || t; var k = Math.min(1, (t - t0 - 350) / 1300); if (q.x) return; if (k > 0) { k = 1 - Math.pow(1 - k, 3); e.innerHTML = moonK((q.b + q.a * k) / ST.goal, r); } if (k < 1 && document.contains(e)) requestAnimationFrame(f); }); }
+function frAni(n) { var a = 0; for (var i = 0; i < n.length; i++) a = (a * 31 + n.charCodeAt(i)) % 9973; return ANI.filter(function (x) { return x !== 'otter'; })[a % 6]; }
+function onFr() { return (ST.fr || []).filter(function (x) { return x.on; }); }
+/** 친구 자료가 오면 그 자리만 다시 그림 */
+function stFr() { var e = $('#frs'), p = $('#pas'); if (A.tab !== 'st') return; if (e) e.innerHTML = frList(); if (p) p.innerHTML = frMoon(); }
+function frList() {
+  var L = ST.fr || [], n = onFr().length, x = h5();
+  return '<div class="sb"><h2>우리 반</h2><span class="s">' + (!ST.fr ? '' : n ? '지금 ' + n + '명이 공부하고 있어요' : '') + '</span></div>' + (!ST.fr ? '<div class="pd wait"><i></i><i></i><i></i><i></i></div>' : L.length ? L.map(function (y) { return '<div class="ro"><span class="av2"><img alt="" src="' + aniImg(frAni(y.n)) + '"></span><span class="k">' + esc(y.n) + '</span><span class="s">' + (y.on ? '공부 중' : '') + '</span><b>' + hm(y.m) + '</b></div>'; }).join('') : '<div class="s" style="margin-top:6px">오늘은 아직 공부한 친구가 없어요</div>') +
+    (x && x.current && !x.nick ? '<button class="b fw" style="margin-top:12px" data-a="nick">닉네임을 정하면 나도 보여요</button>' : '');
+}
+function frMoon() {
+  var P = [['나', 'otter']].concat(onFr().slice(0, 3).map(function (x) { return [x.n, frAni(x.n)]; })), X = P.length > 2 ? [0, -1, 1, 2] : [0, 1], sh = P.length === 4 ? .5 : P.length === 2 ? .5 : 0, w = Math.min(innerWidth, 480), dx = w * .22, R0 = 310, T = innerHeight * .56;
+  return P.map(function (x, i) { var a = (X[i] - sh) * dx, Y = T + R0 - Math.sqrt(R0 * R0 - a * a) + 4, p = 'left:calc(50% + ' + a.toFixed(1) + 'px);top:' + Y.toFixed(1) + 'px;';
+    return '<div class="pa" style="' + p + 'height:' + (i ? 74 : 98) + 'px"><img alt="" src="' + aniImg(x[1], !i) + '"></div><div class="pn' + (i ? '' : ' me') + '" style="' + p + 'width:' + Math.round(dx - 4) + 'px"><span>' + esc(x[0]) + '</span></div>'; }).join('') +
+    '<div class="frn s">' + (ST.fr ? (onFr().length ? '지금 ' + (onFr().length + 1) + '명이 함께 공부하고 있어요' : '친구가 시작하면 달 위에 나타나요') : '') + '</div>';
+}
+function vSt(o) {
+  var v = sv(), r = v.run; clearInterval(ST.tick);
+  if (r && !r.h && r.m === 't' && rNow() > 108e5) return vStAsk();
+  if (r && !r.h && r.m === 'p' && rNow() > 36e5) {   // 한 문제에 1시간이 넘으면 켜 두고 잊은 것으로 보고, 푼 문제까지만 기록
+    if (r.laps.length) { swFin(0, true); } else { SV.run = null; ST.sum = null; svKeep(); stSync(0); ST.old = '켜 둔 채 1시간이 지나서 기록하지 않았어요'; }
+    r = null;
+  }
+  if (r) return r.m === 't' ? vStOn() : vSwOn();
+  if (v.res && v.res.d !== sday()) { v.res = null; svKeep(); }
+  if (v.res) return vSwRes(o);
+  wake(false);
+  var m = stToday(), q = ST.sum, W7 = [6, 5, 4, 3, 2, 1, 0].map(function (b) { return b ? dMin(sday(b)) : m; }), wd = new Date(Date.now() + 5 * 36e5).getUTCDay();
+  show(head('공부') + Sec('<div class="stc"><span id="mka">' + moonK(m / ST.goal, 148) + '</span><b class="stt">오늘 ' + hm(m) + '</b><span class="s">' + (q ? added() + (q.a >= 1 && !q.x ? ' <button class="lk" data-a="stSub">빼기</button>' : '') : ST.old ? ST.old : m >= ST.goal ? '보름달이 됐어요' : '2시간이면 보름달이 돼요') + '</span></div><div class="vb hf ico"><button class="b" data-a="stGo"><i class="qm"><svg viewBox="0 0 24 24"><path d="M8 5.500l10 6.500-10 6.500z"/></svg></i><span>시간만 재기</span></button><button class="b" data-a="swAsk"><i class="qm"><svg viewBox="0 0 24 24"><path d="M4 6h.01M4 12h.01M4 18h.01M9 6h11M9 12h11M9 18h7"/></svg></i><span>문제별로 재기</span></button></div>') +
+    Sec('<div class="sb"><h2>최근 7일</h2><span class="s">' + hm(add2(W7)) + '</span></div><div class="wk7">' + W7.map(function (x, i) { return '<div>' + moonK(x / ST.goal, 34) + '<span>' + (i === 6 ? '오늘' : '일월화수목금토'.charAt((wd + i + 1) % 7)) + '</span></div>'; }).join('') + '</div>') +
+    '<section class="pnl" id="frs">' + frList() + '</section>', ST.sh === 'src' ? srcSheet() : ST.sh === 'pad' ? padSheet() : '', o);
+  if (ST.sh) focus(true);
+}
+/** 3시간 넘게 켜져 있었으면 실제로 공부한 시간을 물음 */
+function vStAsk() {
+  wake(false);
+  show(head('공부') + Sec('<h2>실제로 얼마나 공부했나요?</h2><div class="s" style="margin-top:3px">3시간 넘게 켜져 있어서 멈췄어요</div><div class="asg">' + [30, 60, 90, 120, 150, 180].map(function (m) { return '<button class="b" data-a="stAs" data-v="' + m + '">' + hm(m) + '</button>'; }).join('') + '</div><button class="b fw" style="margin-top:8px" data-a="stAs" data-v="0">기록하지 않기</button>'));
+}
+function pod(t, right, body, foot) {
+  show('<div class="pod stp" id="swk">' + starsBg(26, innerHeight * .5) + head(t, '<span class="s" id="swt">' + right + '</span>', true) + body + '</div>', foot || '', { sky: true });
+  $('.nav').style.display = 'none';
+}
+function tick(f) { clearInterval(ST.tick); f(); ST.tick = setInterval(function () { if (!$('#stc')) { clearInterval(ST.tick); return wake(false); } f(); }, 250); }
+function two(a, ta, b, tb) { return '<div class="stb two"><button class="b" data-a="' + a + '">' + ta + '</button><button class="b" data-a="' + b + '">' + tb + '</button></div>'; }
+/** 시간만 재기: 지금 공부하는 친구들이 달 위에 함께 있음 */
+function vStOn() {
+  var r = SV.run;
+  pod(r.h ? '잠깐 멈춤' : '공부 중', '', '<div class="stn"><b id="stc"></b></div><div class="pm" style="top:' + innerHeight * .56 + 'px"></div><div id="pas">' + frMoon() + '</div>' + two('stP', r.h ? '이어서 하기' : '잠깐 멈춤', 'stEnd', '그만하기'));
+  tick(function () {
+    if (!r.h && rNow() > 108e5) return render();
+    $('#stc').textContent = clk(rNow()); $('#swt').textContent = '오늘 ' + hm(stToday());
+    if (!r.h && Date.now() - (ST.at || 0) > 18e4 && !ST.busy && document.visibilityState === 'visible') { ST.at = Date.now(); stSync(onSec()); }   // 3분마다 친구 새로 보기
+  });
+}
+function vSwOn() {
+  var r = SV.run, n = r.laps.length, H = innerHeight, all = r.ns && n >= r.ns.length, sh = all || ST.sh === 'end', q = qAt(r, all ? n - 1 : n);
+  pod(r.l || '문제별로 재기', '', '<div class="stn"><span class="swq">' + q + '번' + (all ? '' : r.h && !sh ? ' 멈춤' : ' 푸는 중') + (r.ns ? '<small> · ' + (all ? n : n + 1) + '/' + r.ns.length + '</small>' : '') + '</span><b id="stc"></b>' + (n && !sh ? '<button class="swb" data-a="swB">' + IC.back + qAt(r, n - 1) + '번으로 돌아가기</button>' : '') + '</div><button class="pm swm" style="top:' + H * .52 + 'px" data-a="swN" aria-label="' + (r.h ? '이어서 풀기' : '다음 문제') + '"' + (sh ? ' disabled' : '') + '></button>' +
+    (sh ? '' : '<div class="swh" style="top:' + (H * .52 + 62) + 'px"><b>' + (r.h ? '이어서 풀기' : '다음 문제') + '</b><span>' + (r.h ? '달을 누르면 다시 시작해요' : '다 풀면 달을 누르세요') + '</span></div>' + two('stP', r.h ? '이어서 풀기' : '잠깐 멈춤', 'swE', '그만 풀기')), sh ? endSheet(r) : '');
+  if (sh) focus(true);
+  wake(!r.h);
+  tick(function () { if (!r.h && rNow() > 36e5) return render(); $('#stc').textContent = clk(all ? r.laps[n - 1] : rNow()); $('#swt').textContent = '전체 ' + clk(rAll()); });
+}
+/** 결과로. cur=1이면 지금 문제까지 푼 것으로, 0이면 시간만 더함 */
+function swFin(cur, old) {
+  var r = SV.run, x = old ? 0 : rNow(), L = r.laps.slice(), all = r.ns && L.length >= r.ns.length; if (all) x = 0;
+  if (cur && !all) L.push(x);
+  var tot = add2(r.laps) + x, N = L.map(function (y, i) { return qAt(r, i); });
+  if (r.ns) { if (SV.pg.r !== r.r) SV.pg = { r: r.r, p: {} }; SV.pg.p[r.p] = r.at + L.length; }
+  SV.res = L.length ? { L: L, N: N, r: r.r, p: r.p, l: r.l || '', d: sday(), tot: tot, old: old ? 1 : 0 } : null; ST.all = false;
+  stDone(tot, ((r.l || '문제별') + (N.length ? ' ' + N[0] + (N.length > 1 ? '~' + N[N.length - 1] : '') + '번' : '')).trim());
+}
+function canQ(s) { var r = A.d.round; return s.r && r && r.id === s.r && !r.overdue && !W.busy; }
+function vSwRes(o) {
+  wake(false);
+  var s = SV.res, q = ST.sum, m = stToday(), L = s.L, n = L.length, mx = Math.max.apply(0, L.concat(1)), rank = L.map(function (x, i) { return i; }).sort(function (a, b) { return L[b] - L[a]; }), hi = n > 2 ? rank.slice(0, 2) : [], cq = canQ(s), few = n > 10 && !ST.all, I = few ? rank.slice(0, 5).sort(function (a, b) { return a - b; }) : L.map(function (x, i) { return i; });
+  var pk = cq ? s.N.filter(function (x) { return W.sel[key(s.p, x)]; }).length : 0;
+  show(head('방금 푼 문제', undefined, true) + Sec('<div class="stp2"><span id="mka" data-r="64">' + moonK(m / ST.goal, 64) + '</span><div><b>오늘 공부 ' + hm(m) + '</b><span class="s">' + (q ? added() : '문제를 푼 시간도 더해져요') + '</span></div>' + (q && q.a >= 1 && !q.x ? '<button class="mini" data-a="stSub">빼기</button>' : '') + '</div>' + (s.old ? '<div class="s" style="margin-top:12px">켜 둔 채 1시간이 지나서 ' + s.N[n - 1] + '번까지만 기록했어요</div>' : '')) +
+    Sec('<div class="sb"><h2>' + (few ? '오래 걸린 문제' : n + '문제') + '</h2><span class="s">' + (few ? n + '문제 ' : '') + '모두 ' + ms2(add2(L)) + '</span></div><div class="s" style="margin:4px 0 10px">' + (cq ? '물음표를 누르면 숙제 질문에 담겨요' : n > 2 && !few ? '진한 막대가 가장 오래 걸린 문제예요' : '한 문제에 평균 ' + ms2(add2(L) / n) + ' 걸렸어요') + '</div>' +
+      I.map(function (i) { var on = cq && W.sel[key(s.p, s.N[i])]; return '<div class="swr' + (hi.indexOf(i) >= 0 ? ' hi' : '') + '"><span>' + s.N[i] + '번</span><i><u style="width:' + Math.max(4, L[i] / mx * 100).toFixed(1) + '%"></u></i><b>' + ms2(L[i]) + '</b>' + (cq ? '<button class="swk' + (on ? ' on' : '') + '" data-a="swQ" data-v="' + s.N[i] + '" aria-pressed="' + !!on + '" aria-label="' + s.N[i] + '번 숙제 질문에 담기"><svg viewBox="0 0 24 24"><path d="M8.300 9a3.700 3.700 0 1 1 5.700 3.100c-1.300.85-2 1.500-2 2.700"/><circle cx="12" cy="18.700" r="1.850"/></svg></button>' : '') + '</div>'; }).join('') +
+      (n > 10 ? '<button class="b fw" style="margin-top:10px" data-a="swAll">' + (ST.all ? '오래 걸린 문제만 보기' : n + '문제 모두 보기') + '</button>' : '') + (pk ? '<button class="b p fw" style="margin-top:10px" data-a="swHw">' + (saved() ? '숙제 수정하러 가기' : '숙제 질문하러 가기') + ' · ' + pk + '개</button>' : '')), '', o);
+}
+function stEndT() { stDone(rNow(), '시간만'); }
 function vRank() {
   var t = exBy(A.arg); if (!t || !t.board) { home(); return render(); }
   var L = t.board, an = anis(L), go = E.rk !== t.id && !CALM; E.rk = t.id;
@@ -1294,8 +1472,42 @@ function vMe() {
 
 /* ── 누르기 ── */
 var ACT = {
+  stGo: function () { ST.old = ''; stNew('t'); },
+  stP: function () { var r = SV.run; if (!r) return; if (r.h) { r.t0 += Date.now() - r.h; r.h = 0; } else r.h = Date.now(); svKeep(); render(); stSync(r.h ? 0 : onSec()); },
+  stEnd: function () { if (!SV.run) return; stEndT(); render(); },
+  stAs: function (v) { stDone(+v * 6e4, '시간만(직접 고름)'); if (!+v) { ST.sum = null; } render(); },
+  stSub: function () { var q = ST.sum; if (!q || q.x) return; q.x = 1; var e = SV.q.filter(function (x) { return x.id === q.id && !x.s; })[0]; if (e) SV.q.splice(SV.q.indexOf(e), 1); else SV.q.push({ id: q.id, d: q.d, m: 0, b: q.a, w: '뺌' }); svKeep(); render({ keep: true }); stSync(); },
+  stShut: function () { var r = SV.run; if (ST.sh === 'end' && r && ST.res0) { r.t0 += Date.now() - r.h; r.h = 0; svKeep(); } ST.sh = ''; render({ keep: true }); },
+  swAsk: function () { ST.sh = 'src'; ST.old = ''; render({ keep: true }); },
+  swPad: function () { ST.sh = 'pad'; ST.pad = ''; render({ keep: true }); },
+  swKey: function (k) { if (k === 'B') ST.pad = ST.pad.slice(0, -1); else if (ST.pad.length < 4 && (ST.pad || k !== '0')) ST.pad += k; foot(padSheet(), true); },
+  swGo: function (v) {
+    ST.old = '';
+    if (v === 't' || v === 'n') return stNew('p', { from: v === 'n' ? Math.max(1, +ST.pad) : 1 });
+    var r = A.d.round, p = r.parts[+v], N = nums(p), k = SV.pg.r === r.id ? SV.pg.p[+v] || 0 : 0; if (k >= N.length) k = 0;
+    stNew('p', { ns: N.slice(k), at: k, r: r.id, p: +v, l: p.label });
+  },
+  swN: function () {
+    var r = SV.run; if (!r || ST.sh) return; if (r.h) return ACT.stP();
+    if (r.laps.length && rNow() < 1000) return;   // 두 번 눌린 것은 한 번으로
+    r.laps.push(rNow()); r.t0 = Date.now(); if (r.ns && r.laps.length >= r.ns.length) r.h = r.t0;
+    try { navigator.vibrate && navigator.vibrate(15); } catch (e) {} svKeep(); render(); if (r.h) stSync(0);
+  },
+  /* 앞 문제로: 그 문제에 쓴 시간에 이어서 잼 */
+  swB: function () { var r = SV.run, all; if (!r || !r.laps.length) return; all = r.ns && r.laps.length >= r.ns.length; r.t0 -= r.laps.pop(); if (all) { r.t0 += Date.now() - r.h; r.h = 0; stSync(onSec()); } svKeep(); render(); },
+  swE: function () { var r = SV.run; ST.res0 = !r.h; if (!r.h) r.h = Date.now(); ST.sh = 'end'; svKeep(); render(); },
+  swX: function (v) { swFin(+v); render(); },
+  swAll: function () { ST.all = !ST.all; render({ keep: ST.all }); },
+  swQ: function (v) {
+    var s = SV.res, k = key(s.p, v); if (!canQ(s)) return; W.off = W.off || {};
+    if (saved() && !W.edit) W.edit = true;
+    if (W.sel[k]) { W.off[k] = W.sel[k]; delete W.sel[k]; } else W.sel[k] = W.off[k] || { tag: '', memo: '' };
+    hwKeep(); if (saved() && !edited()) { del(kHw()); W.edit = false; hwLoad(); }
+    render({ keep: true });
+  },
+  swHw: function () { var p = SV.res.p; SV.res = null; svKeep(); ACT.tab('hw'); W.part = p; if (saved()) { W.edit = true; render(); } else go('q'); },
   past: function () { A.pst = !A.pst; A.pid = ''; A.pall = false; render({ keep: true }); }, pastAll: function () { A.pall = true; render({ keep: true }); }, pastOne: function (v) { A.pid = A.pid === v ? '' : v; render({ keep: true }); },
-  tab: function (v) { A.pst = false; A.pid = ''; var same = A.tab === v; A.tab = v; home(); W.ask = false; if (!same) W.cur = ''; render(); if (v === 'ex' && !A.sync && Date.now() - (A.at || 0) > 15000) load(); },
+  tab: function (v) { if (v === 'st') { sv(); ST.sum = null; ST.old = ''; ST.sh = ''; if (A.tab === 'st' && SV.res) { SV.res = null; svKeep(); } stSync(SV.run && !SV.run.h ? onSec() : undefined); } A.pst = false; A.pid = ''; var same = A.tab === v; A.tab = v; home(); W.ask = false; if (!same) W.cur = ''; render(); if (v === 'ex' && !A.sync && Date.now() - (A.at || 0) > 15000) load(); },
   back: function () { up(); },
   shut: function () { W.need = false; W.cur = ''; W.ask = false; W.drop = false; paint(); hwFoot(); },
   drop: function () { del(kHw()); W.edit = false; W.drop = false; W.err = ''; hwLoad(); render(); },
