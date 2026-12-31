@@ -165,6 +165,10 @@ input[type=date].t{-webkit-appearance:none;appearance:none;display:block}
 :root:not(.late) .nav button{color:var(--sub)}:root:not(.late) .nav .on{color:var(--ink)}:root:not(.late) .b.p1,:root:not(.late) .mini.on,:root:not(.late) .mc .on,:root:not(.late) .pad .p1,:root:not(.late) .g .cur{color:var(--onk)}:root:not(.late) .mc.k .on{color:var(--ink)}:root:not(.late) .seg button:not(.on){color:var(--sub)}:root:not(.late) .duo button:not(.on){color:var(--sub)}:root:not(.late) .toast{background:#0E3638;color:#fff}:root:not(.late) .cl b.now{color:var(--onk)}:root:not(.late) .body>.w,.late .x{color:#FFD9CE}
 :root:not(.late) .q1.off,:root:not(.late) .gh.end{--gl:rgba(255,255,255,.5)}:root:not(.late) .gh.end small{color:var(--sub)}
 @media(min-width:900px){#bgd u{right:7%;bottom:60px}:root:not(.late) .nav button{color:#E2F1EF}:root:not(.late) .nav .on{color:#fff}:root:not(.late) .nav .on svg{color:#12302F}}
+@media(min-width:900px){.nav button{font-size:14px}.nav svg{width:25px;height:25px;padding:6px 18px;border-radius:18px}.nav{gap:16px}.toast{bottom:auto!important;top:18px!important}}
+@media(min-width:1400px) and (min-height:720px){#app{zoom:1.1}}
+@media(pointer:fine){.body{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.4) transparent}}
+@media(hover:hover) and (pointer:fine){button:not(:disabled):hover,a.b:hover,a.row:hover{filter:brightness(.965)}.late button:not(:disabled):hover,.late a.b:hover,.late a.row:hover{filter:brightness(1.12)}}
 </style></head><body><div id="bgd"><i></i><i></i><i></i><i></i><i></i><u></u></div><div id="app"></div>
 <script>
 /* 답 읽기·채점·입력판: 서버 코드(질문관리_현재배포.gs)에서 그대로 가져옴 */
@@ -529,7 +533,7 @@ function render(keep) {
 }
 /** 글을 쓰는 중에는 새 정보가 와도 화면을 다시 그리지 않음 */
 function soft() { if (A.sub === 'hwform' || A.sub === 'exform' || A.sub === 'add') return; var e = document.activeElement; if (e && /^(INPUT|TEXTAREA)$/.test(e.tagName)) return; render(true); }
-function toast(t) { var e = $('.toast'); if (e) e.remove(); e = h('div', { 'class': 'toast', role: 'status', text: t }); if ($('.foot .sheet')) { e.style.bottom = 'auto'; e.style.top = 'calc(72px + env(safe-area-inset-top))'; } document.body.appendChild(e); clearTimeout(toast.t); toast.t = setTimeout(function () { e.remove(); }, 2600); }
+function toast(t) { var e = $('.toast'); if (e) e.remove(); e = h('div', { 'class': 'toast', role: 'status', text: t }); if ($('.foot .sheet') || $('.foot .bar')) { e.style.bottom = 'auto'; e.style.top = 'calc(72px + env(safe-area-inset-top))'; } document.body.appendChild(e); clearTimeout(toast.t); toast.t = setTimeout(function () { e.remove(); }, 2600); }
 /** 되돌리기 어려운 일은 한 번 더 확인. A.ask = {t 제목, s 설명, html, yes, no, f, busy, err} */
 function ask() {
   var e = $('.dim'), q = A.ask; if (e) e.remove(); if (!q) return; if ($('.toast')) $('.toast').remove();
@@ -1014,11 +1018,11 @@ function kPin() { var d = D(); return ['🌙 [' + d.cls.name + '] 앱 안내', '
 function kHw() { var d = D(), r = d.round; if (!r) return ''; return ['📝 [' + d.cls.name + '] 숙제', '👉 ' + d.appOpen, ''].concat(r.due ? [md(r.due) + '까지'] : []).concat(r.parts.map(function (p) { return '· ' + p.label + ' ' + (p.rt || p.from + '~' + p.to) + '번'; }), ['', '질문할 번호를 골라 제출해 주세요.', '질문이 없어도 제출해 주세요.', '', '🌙 앱 아이콘으로 열어도 돼요.']).join('\n'); }
 function vMenu(keep) {
   var d = D();
-  show({ t: '메뉴', s: esc(cname()), keep: keep, b: '<div class="narrow">' + P('<button class="row" data-a="peekPick"><span>학생 화면으로 체험<small>학생을 고르면 지금 화면이 그대로 열려요. 저장되지 않아요</small></span>' + IC.arr + '</button>', 'l') +
-    P('<h2>처음 안내 문구</h2><div class="s" style="margin:3px 0 12px">단체방 공지나 새 학생에게 보내세요</div><div class="ta">' + esc(kPin()) + '</div><div class="bs"><button class="b p1" data-a="copyPin">복사</button></div>') +
+  show({ t: '메뉴', s: esc(cname()), keep: keep, b: cols((INST ? P('<button class="row" data-a="inst"><span>앱 설치하기<small>이 기기에 앱으로 설치해요</small></span>' + IC.arr + '</button>', 'l') : '') + P('<button class="row" data-a="peekPick"><span>학생 화면으로 체험<small>학생을 고르면 지금 화면이 그대로 열려요. 저장되지 않아요</small></span>' + IC.arr + '</button>', 'l') +
+    P('<h2>처음 안내 문구</h2><div class="s" style="margin:3px 0 12px">단체방 공지나 새 학생에게 보내세요</div><div class="ta">' + esc(kPin()) + '</div><div class="bs"><button class="b p1" data-a="copyPin">복사</button></div>'),
     P('<div class="row"><span>설치 주소<small>' + esc(d.appLink) + '</small></span>' + mini('copyT', '복사', d.appLink) + '</div><div class="row"><span>앱 바로 열기 주소<small>' + esc(d.appOpen) + '</small></span>' + mini('copyT', '복사', d.appOpen) + '</div>', 'l') +
-    '<h2 style="margin:22px 8px 0">화면 밝기</h2><div class="duo" style="margin:10px 0 0">' + [['', '시간 따라'], ['d', '늘 밝게'], ['n', '늘 어둡게']].map(function (x) { return '<button data-a="sky" data-v="' + x[0] + '" class="' + ((get('mt_sky') || '') === x[0] ? 'on' : '') + '">' + x[1] + '</button>'; }).join('') + '</div>' +
-    P('<div class="s">학생 추가와 퇴원, 새 반은 구글 시트에서 바꿔요. 바꾼 뒤 새로고침을 누르면 바로 반영돼요</div>') + '<p class="s" style="text-align:center;margin-top:18px">12월 31일 12:26 업데이트</p></div>' });
+    '<h2 style="margin:22px 14px 0">화면 밝기</h2><div class="duo" style="margin:10px 0 0">' + [['', '시간 따라'], ['d', '늘 밝게'], ['n', '늘 어둡게']].map(function (x) { return '<button data-a="sky" data-v="' + x[0] + '" class="' + ((get('mt_sky') || '') === x[0] ? 'on' : '') + '">' + x[1] + '</button>'; }).join('') + '</div>' +
+    P('<div class="s">학생 추가와 퇴원, 새 반은 구글 시트에서 바꿔요. 바꾼 뒤 새로고침을 누르면 바로 반영돼요</div>') + '<p class="s" style="text-align:center;margin-top:18px">12월 31일 14:23 업데이트</p>') });
 }
 function fracKey(a) { var w = a.foc ? a.foc.p : ''; return '<span class="fi"><i' + (w === 'num' ? ' class="on"' : '') + '></i><u></u><i' + (w === 'den' ? ' class="on"' : '') + '></i></span>'; }
 function copy(t, say) {
@@ -1154,9 +1158,15 @@ document.addEventListener('input', function (e) {
 });
 document.addEventListener('change', function (e) { if (U && e.target.dataset.i === 'day' && e.target.value) { U.date = e.target.value; vAdd(true); } });
 /* 컴퓨터에서는 자판으로도 답을 넣음: 숫자, + - . /, r은 √, p는 π, Enter는 다음 */
+var INST = null;
+window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); INST = e; if (A.sub === 'menu' && !A.ask) render(); });
+window.addEventListener('appinstalled', function () { INST = null; if (A.sub === 'menu' && !A.ask) render(); });
+ACT.inst = function () { if (INST) { INST.prompt(); INST = null; } };
 document.addEventListener('keydown', function (e) {
   if (e.key === 'Escape') { if (up(true)) { e.preventDefault(); up(); } return; }
   if (e.target.tagName === 'INPUT') { if (e.key === 'Enter' && e.target.dataset.i === 'quick') ACT.exQuick(); return; }
+  // PC: 숫자 1~4로 숙제·시험·수업·학생 (적는 화면에서는 안 바뀜)
+  if (/^[1-4]$/.test(e.key) && KEY && !A.ask && !A.demo && !e.ctrlKey && !e.metaKey && !e.altKey && $('.nav') && !$('.foot .bar') && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) { ACT.tab(['hw', 'ex', 'cl', 'st'][e.key - 1]); return; }
   if (A.ask || A.sub !== 'exform' || !E || E.cur < 0 || e.ctrlKey || e.metaKey || e.altKey) return;
   var a = E.V[E.cur], k = e.key, m = { '-': '−', '/': '분수', r: '√', p: 'π', Backspace: '⌫' }[k] || k;
   if (k === 'Enter' && e.target.tagName !== 'BUTTON') ACT.exNext(); else if (a.mc && /^[1-5]$/.test(k)) ACT.mc(k); else if (!a.mc && !a.ch && (/^[0-9.+i]$/.test(k) || m !== k)) ACT.pad(m); else return;

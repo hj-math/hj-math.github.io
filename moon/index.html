@@ -372,6 +372,11 @@ svg.a{width:8px;height:14px;fill:none;stroke:var(--sub);stroke-width:1.6;stroke-
 .sky .foot:has(.sheet){display:block}.stp>.sb{gap:12px}.stp>.sb .fx{flex:1 1 auto;min-width:0}.stp>.sb h1{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.stp>.sb>.s{flex:none;font-variant-numeric:tabular-nums}.lit .pnl .b.p.fw,.lit .foot .sheet .b.p.fw{background:var(--on);color:var(--onk)}.asg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}.asg .b{width:100%}.frn{position:absolute;left:0;right:0;top:calc(12vh + 128px);text-align:center;z-index:3}
 .late .foot .sheet{box-shadow:0 -14px 44px rgba(3,6,20,.75)}.stp2{display:flex;align-items:center;gap:15px}.stp2>div{flex:1;min-width:0}.stp2 b,.stp2 .s{display:block}.stp2 b{font-size:17px;margin-bottom:2px}.stp2 span{flex:none}
 .tls{display:grid;gap:8px;margin-top:14px}.sheet .tls .b{display:flex;align-items:center;justify-content:flex-start;min-height:56px;padding:0 12px 0 16px;border:0;font-weight:700;background:var(--in);color:var(--ink);width:100%;text-align:left}.tls .qm{margin-left:auto}.tls small{margin-left:auto;font-size:13px;font-weight:400}.tls small:not(:empty)+.qm{margin-left:10px}.tls .tln{user-select:text;-webkit-user-select:text}
+/* 넓은 화면 */
+@media(min-width:600px){#app.sky{max-width:none}.sky .body{overflow-x:hidden}.sky .pod>.sb{width:100%;max-width:436px;margin-left:auto;margin-right:auto}.sky .stb{left:calc(50% - 218px);right:calc(50% - 218px)}.sky .rl{width:100%;max-width:480px;margin-left:auto;margin-right:auto;border-radius:22px;margin-bottom:22px;flex:0 0 auto}.sky>.foot{position:absolute;z-index:5;bottom:0;left:calc(50% - 240px);width:480px}
+.nav{margin:0 14px 14px;height:62px;padding-bottom:0;border-radius:20px}#app.sky .nav{width:452px;margin-left:auto;margin-right:auto}.foot .bar,.foot .sheet{margin:0 14px 10px;border-radius:20px}.foot .sheet+.bar{margin-top:-24px;border-radius:0 0 20px 20px}.foot:last-child>:last-child{margin-bottom:14px}.lit #app:not(.sky) .body{padding-bottom:14px}}
+@media(pointer:fine){.body{scrollbar-width:thin;scrollbar-color:rgba(140,155,190,.55) transparent}}
+@media(hover:hover) and (pointer:fine){button:not(:disabled):hover,a.b:hover,a.row:hover{filter:brightness(.965)}.late button:not(:disabled):hover,.late a.b:hover,.late a.row:hover{filter:brightness(1.12)}}
 </style></head><body><div id="bgd"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><s></s><s></s><u></u><b></b></div><div id="app"></div>
 <script>
 function mathParse(text) {
@@ -1449,6 +1454,7 @@ function lesPick() {
   return '<div class="sheet"><div class="sb"><div><div class="s">' + dayW(x.date) + '</div><h2>' + (f ? '수업 자료' : '수업 영상') + '</h2></div><button class="lk" data-a="lesNo">닫기</button></div><div class="pks">' + L.map(function (y) { return '<a class="row" href="' + url(y[1]) + '" target="_blank" rel="noopener"><span>' + esc(y[0]) + '</span>' + IC.arr + '</a>'; }).join('') + '</div></div>';
 }
 /** 수업 탭 맨 아래: 유튜브 채널과 선생님 번호 저장. 파일은 받지 않음. 안드로이드는 번호가 찍힌 전화 화면(연락처에 추가), 아이폰·PC는 번호 복사만(아이폰 번호 링크는 바로 전화가 걸림) */
+addEventListener('resize', function () { clearTimeout(ST.rs); ST.rs = setTimeout(function () { if (innerWidth < 600) return; if ($('.stp') || (A.sub === 'rank' && $('.pod'))) render({ keep: true }); }, 180); });
 var ADD = '<svg viewBox="0 0 24 24"><circle cx="10" cy="8.500" r="3.500"/><path d="M3.500 19c.4-3.600 3-5.500 6.500-5.500s6.100 1.900 6.500 5.500M18.500 7v6M15.500 10h6"/></svg>';
 function clLink() {
   var c = A.d.cls || {}, x = (c.yt ? '<a class="b" href="' + url(c.yt) + '" target="_blank" rel="noopener"><i class="qm">' + LV + '</i><span>YouTube</span></a>' : '') +
@@ -1582,6 +1588,18 @@ document.addEventListener('input', function (e) {
 document.addEventListener('change', function (e) { if (e.target.dataset.c === 'temp') P.temp = e.target.checked; });
 document.addEventListener('keydown', function (e) {
   if (e.target.tagName === 'INPUT') { if (e.key === 'Enter') { if (e.target.dataset.i === 'nick') nickOk(); else e.target.blur(); } return; }
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === 'Escape') { if (up(true)) { e.preventDefault(); up(); } return; }
+  if (A.scr === 'app' && A.tab === 'st' && !A.sub && SV && SV.run && (e.key === ' ' || e.key === 'Enter') && !e.repeat) {
+    if (e.target.tagName === 'BUTTON' && e.target.dataset.a !== 'swN') return;
+    e.preventDefault(); if ($('[data-a=swN]') && !$('.sheet')) ACT.swN(); return;
+  }
+  if (A.tab === 'st' && ST.sh === 'pad' && (/^\d$/.test(e.key) || e.key === 'Backspace')) { ACT.swKey(e.key === 'Backspace' ? 'B' : e.key); return; }
+  if (inAns() && !E.ask && !E.busy && E.vals[E.cur] && !E.vals[E.cur].mc) {
+    var k = { '-': '−', '/': '분수', Backspace: '⌫', Enter: '다음', r: '√', p: 'π' }[e.key] || e.key;
+    if ((k === '다음' && e.target.tagName === 'BUTTON' && e.target.dataset.a !== 'pad') || !document.querySelector('[data-a=pad][data-v="' + (/^[0-9.+i]$/.test(k) || k !== e.key ? k : '없음') + '"]')) return;
+    e.preventDefault(); ACT.pad(k); return;
+  }
   if (A.scr === 'pin') { if (/^\d$/.test(e.key)) pinKey(e.key); else if (e.key === 'Backspace') pinKey('B'); }
   else if (inAns() && !E.ask && !E.busy && E.vals[E.cur] && E.vals[E.cur].mc && /^[1-5]$/.test(e.key)) ACT.mc(e.key);
 });
@@ -1639,8 +1657,8 @@ window.addEventListener('appinstalled', function () { inst = null; A.ok = true; 
 function guide() {
   A.scr = 'guide';
   var li = function (L) { return '<div class="gd"><ol>' + L.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol></div>'; };
-  var how = A.ok ? '<p class="s">설치했어요. 홈 화면의 달 아이콘으로 열어 주세요</p>' : KAKAO ? li(['오른쪽 ' + (IOS ? '아래' : '위') + ' <b>메뉴</b> 누르기', '<b>' + (IOS ? 'Safari로 열기' : '다른 브라우저로 열기') + '</b>', '열린 화면에서 설치하기']) : inst ? '<button class="b p" style="margin-top:20px" data-a="inst">앱 설치하기</button>' :
-    IOS ? li(['<b>공유</b> 버튼 누르기<br><span class="s">안 보이면 주소창 옆 ··· 안에 있어요</span>', '<b>홈 화면에 추가</b>', '오른쪽 위 <b>추가</b>']) : li(['크롬 오른쪽 위 <b>⋮</b> 누르기', '<b>홈 화면에 추가</b>', '<b>설치</b>']);
+  var how = A.ok ? '<p class="s">설치했어요. ' + (/Android|Mobi/i.test(UA) ? '홈 화면의 ' : '') + '달 아이콘으로 열어 주세요</p>' : KAKAO ? li(['오른쪽 ' + (IOS ? '아래' : '위') + ' <b>메뉴</b> 누르기', '<b>' + (IOS ? 'Safari로 열기' : '다른 브라우저로 열기') + '</b>', '열린 화면에서 설치하기']) : inst ? '<button class="b p" style="margin-top:20px" data-a="inst">앱 설치하기</button>' :
+    IOS ? li(['<b>공유</b> 버튼 누르기<br><span class="s">안 보이면 주소창 옆 ··· 안에 있어요</span>', '<b>홈 화면에 추가</b>', '오른쪽 위 <b>추가</b>']) : !/Android|Mobi/i.test(UA) ? li(['주소창 오른쪽의 <b>설치 표시</b> 누르기', '<b>설치</b>']) : li(['크롬 오른쪽 위 <b>⋮</b> 누르기', '<b>홈 화면에 추가</b>', '<b>설치</b>']);
   show('<div class="mid"><img src="icon-192.png" alt="" width="104" height="104" style="border-radius:24px"><div class="logo">Moon Math</div><div class="s" style="margin-top:8px">숙제 질문, 시험, 수업 영상을 한곳에서</div><div style="width:100%;max-width:360px">' + how + '<button class="b" style="margin-top:12px" data-a="open">설치하지 않고 열기</button></div></div>');
 }
 /* 공용 기기: 쓰고 나면 [나가기]. 그냥 두고 가면 3분 뒤(적던 내용이 있으면 10분 뒤) 저절로 나감 */
