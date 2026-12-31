@@ -1459,7 +1459,7 @@ function telPick() {
   var n = String((A.d.cls || {}).tel || ''), an = /Android/i.test(navigator.userAgent);
   return '<div class="sheet"><div class="sb"><h2>문희준T</h2><button class="lk" data-a="lesNo">닫기</button></div><div class="s" style="margin-top:4px">저장하고 카톡으로 질문해요</div><div class="tls">' +
     '<button class="b" data-a="telCopy" aria-label="번호 복사"><span class="tln">' + esc(n) + '</span><small aria-live="polite"></small><i class="qm"><svg viewBox="0 0 24 24"><path d="M9 9h10.500v10.500H9zM15 5.500V4.500H4.500V15h1"/></svg></i></button>' +
-    (an ? '<a class="b" href="' + url('tel:' + n.replace(/[^0-9+]/g, '')) + '"><span>연락처에 저장</span><i class="qm">' + ADD + '</i></a>' : '') + '</div></div>';
+    (an ? '<a class="b" href="' + url('tel:' + n.replace(/[^0-9+]/g, '')) + '" target="_top"><span>연락처에 저장</span><i class="qm">' + ADD + '</i></a>' : '') + '</div></div>';
 }
 function telCopy(b) {
   var n = String((A.d.cls || {}).tel || ''), ok = function (y) { b.querySelector('small').textContent = y ? '복사했어요' : '길게 눌러 복사해 주세요'; if (y) b.querySelector('path').setAttribute('d', 'M5 12.500l4.500 4.500L19 7.500'); };
