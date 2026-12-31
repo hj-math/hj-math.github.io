@@ -1494,7 +1494,7 @@ function lesList() {
 /* ── 내 정보 ── */
 function vMe() {
   var c = A.d.cls || {}, x = h5(), R = function (a, t, r) { return '<button class="row" data-a="' + a + '"><span>' + t + '</span><span class="r">' + esc(r || '') + IC.arr + '</span></button>'; };
-  show(head('설정', '', true) + '<div class="s" style="margin-top:6px">' + esc(A.name + ' · ' + A.d.className) + '</div>' + (SHARED ? '' : '<h2 class="lh">화면 밝기</h2><div class="seg t3">' + [['', '시간 따라'], ['d', '늘 밝게'], ['n', '늘 어둡게']].map(function (x) { var on = (get('mm_sky') || '') === x[0]; return '<button data-a="sky" data-v="' + x[0] + '" class="' + (on ? 'on' : '') + '" aria-pressed="' + on + '">' + x[1] + '</button>'; }).join('') + '</div>') + Sec((x && x.current ? R('nick', '닉네임 바꾸기', x.nick || '아직 없음') : '') + (DEMO ? '' : R('pinChange', '비밀번호 바꾸기') + R('outAsk', '로그아웃')) + (DEMO ? R('outClass', '반 바꾸기') : ''), 'l'));
+  show(head('설정', '', true) + '<div class="s" style="margin-top:6px">' + esc(A.name + ' · ' + A.d.className) + '</div>' + (SHARED ? '' : '<h2 class="lh">화면 밝기</h2><div class="seg t3">' + [['', '시간 따라'], ['d', '늘 밝게'], ['n', '늘 어둡게']].map(function (x) { var on = (get('mm_sky') || '') === x[0]; return '<button data-a="sky" data-v="' + x[0] + '" class="' + (on ? 'on' : '') + '" aria-pressed="' + on + '">' + x[1] + '</button>'; }).join('') + '</div>') + Sec((x && x.current ? R('nick', '닉네임 바꾸기', x.nick || '아직 없음') : '') + (DEMO ? '' : (inst && !INAPP && !SHARED ? R('inst', '앱 설치하기') : '') + R('pinChange', '비밀번호 바꾸기') + R('outAsk', '로그아웃')) + (DEMO ? R('outClass', '반 바꾸기') : ''), 'l'));
 }
 
 /* ── 누르기 ── */
@@ -1676,7 +1676,7 @@ ACT.open = function () { put('mm_open', '1'); begin(); };
 function begin() { start(); splash(); setTimeout(moonImg, 600); }
 skin();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
-if (INAPP || SHARED || DEMO || PEEK || P0.get('app') === '1' || get('mm_open')) begin();
+if (INAPP || SHARED || DEMO || PEEK || P0.get('app') === '1' || (get('mm_open') && !P0.get('install'))) begin();
 else {
   guide();
   if (KAKAO) location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(location.href);

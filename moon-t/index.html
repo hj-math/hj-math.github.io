@@ -1023,7 +1023,7 @@ function vMenu(keep) {
     P('<h2>처음 안내 문구</h2><div class="s" style="margin:3px 0 12px">단체방 공지나 새 학생에게 보내세요</div><div class="ta">' + esc(kPin()) + '</div><div class="bs"><button class="b p1" data-a="copyPin">복사</button></div>'),
     P('<div class="row"><span>설치 주소<small>' + esc(d.appLink) + '</small></span>' + mini('copyT', '복사', d.appLink) + '</div><div class="row"><span>앱 바로 열기 주소<small>' + esc(d.appOpen) + '</small></span>' + mini('copyT', '복사', d.appOpen) + '</div>', 'l') +
     '<h2 style="margin:22px 14px 0">화면 밝기</h2><div class="duo" style="margin:10px 0 0">' + [['', '시간 따라'], ['d', '늘 밝게'], ['n', '늘 어둡게']].map(function (x) { return '<button data-a="sky" data-v="' + x[0] + '" class="' + ((get('mt_sky') || '') === x[0] ? 'on' : '') + '">' + x[1] + '</button>'; }).join('') + '</div>' +
-    P('<div class="s">학생 추가와 퇴원, 새 반은 구글 시트에서 바꿔요. 바꾼 뒤 새로고침을 누르면 바로 반영돼요</div>') + '<p class="s" style="text-align:center;margin-top:18px">12월 31일 14:28 업데이트</p>') });
+    P('<div class="s">학생 추가와 퇴원, 새 반은 구글 시트에서 바꿔요. 바꾼 뒤 새로고침을 누르면 바로 반영돼요</div>') + '<p class="s" style="text-align:center;margin-top:18px">12월 31일 14:30 업데이트</p>') });
 }
 function fracKey(a) { var w = a.foc ? a.foc.p : ''; return '<span class="fi"><i' + (w === 'num' ? ' class="on"' : '') + '></i><u></u><i' + (w === 'den' ? ' class="on"' : '') + '></i></span>'; }
 function copy(t, say) {
@@ -1160,8 +1160,16 @@ document.addEventListener('input', function (e) {
 document.addEventListener('change', function (e) { if (U && e.target.dataset.i === 'day' && e.target.value) { U.date = e.target.value; vAdd(true); } });
 /* 컴퓨터에서는 자판으로도 답을 넣음: 숫자, + - . /, r은 √, p는 π, Enter는 다음 */
 var INST = null;
-window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); INST = e; if (A.sub === 'menu' && !A.ask) render(); });
-window.addEventListener('appinstalled', function () { INST = null; if (A.sub === 'menu' && !A.ask) render(); });
+window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); INST = e; if (A.inst) vInst(); else if (A.sub === 'menu' && !A.ask) render(); });
+window.addEventListener('appinstalled', function () { INST = null; if (A.inst) { A.inst = 2; vInst(); } else if (A.sub === 'menu' && !A.ask) render(); });
+/** 설치 화면(주소에 ?install=1) */
+function vInst() {
+  var ph = /Android|Mobi/i.test(navigator.userAgent);
+  $('#app').innerHTML = '<main class="body"><div class="mid" style="min-height:100%"><img src="g-192.png" width="104" height="104" alt="" style="border-radius:24px"><h1 style="margin-top:18px">Moon Math 쌤</h1><div class="s" style="margin:6px 0 20px">' +
+    (A.inst === 2 ? '설치했어요. 달 아이콘으로 열어 주세요' : INST ? '이 기기에 앱으로 설치해요' : IOS ? '공유 버튼에서 홈 화면에 추가를 눌러 주세요' : ph ? '크롬 오른쪽 위 ⋮에서 홈 화면에 추가를 눌러 주세요' : '주소창 오른쪽의 설치 표시를 눌러 주세요') + '</div><div style="width:100%;max-width:320px">' +
+    (INST ? '<button class="b p1" data-a="inst">앱 설치하기</button>' : '') + '<button class="b" style="margin-top:10px" data-a="instNo">설치하지 않고 열기</button></div></div></main>';
+}
+ACT.instNo = function () { A.inst = 0; if (!KEY) return vKey(); auto(); render(); load(); };
 ACT.inst = function () { if (INST) { INST.prompt(); INST = null; } };
 document.addEventListener('keydown', function (e) {
   if (e.key === 'Escape') { if (up(true)) { e.preventDefault(); up(); } return; }
@@ -1187,6 +1195,7 @@ document.addEventListener('keydown', function (e) {
   var c = KEY && getJ('mt_boot'); if (c) Object.keys(c).forEach(function (k) { if (c[k] && c[k].ok) { setD(c[k]); A.at[k] = 0; } });
   var l = KEY && getJ('mt_les'), td = new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10); if (l) Object.keys(l).forEach(function (k) { if (l[k] && l[k].list) { l[k].today = td; A.L[k] = l[k]; } });   // 수업 목록도 저장해 둔 것부터
   A.code = get('t_code') || Object.keys(A.C)[0] || '';
+  if (P0.get('install') && !ICON) { A.inst = 1; return vInst(); }
   if (!KEY) return vKey();
   auto(); render(); load(); MK.send();
 })();
