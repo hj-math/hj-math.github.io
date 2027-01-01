@@ -170,6 +170,18 @@ input[type=date].t{-webkit-appearance:none;appearance:none;display:block}
 :root .demo .sb .mini{background:#303B6C!important;color:#fff!important}
 @media(pointer:fine){.body{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.4) transparent}}
 @media(hover:hover) and (pointer:fine){button:not(:disabled):hover,a.b:hover,a.row:hover{filter:brightness(.965)}.late button:not(:disabled):hover,.late a.b:hover,.late a.row:hover{filter:brightness(1.12)}}
+.sh{margin:22px 8px 9px}.col>.sh:first-child{margin-top:22px}@media(min-width:900px){.col>.sh:first-child{margin-top:0}}
+.rc{justify-content:space-between;margin:0 8px 8px}.rc .cn1{padding:0;font-size:17px}
+.nms{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.nms button{min-height:54px;border-radius:15px;background:var(--pn);font-weight:500;padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.offh{display:flex;align-items:center;gap:8px;margin:20px 8px 9px;min-height:36px;font-size:14px;color:var(--sub)}
+.opt{display:grid;gap:8px;margin-top:16px}.opt .w{color:var(--warn)}.opt+.bs{margin-top:8px}
+.dys{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:14px 0 12px}.dys button{height:44px;border-radius:12px;background:var(--in);font-weight:500}.dys .on{background:var(--on);color:var(--onk);font-weight:700}
+.tmr{display:grid;grid-template-columns:62px 1fr 14px 1fr;gap:8px;align-items:center;margin-top:8px;text-align:center}.tmr b{text-align:left}select.t{appearance:none;-webkit-appearance:none;text-align:center;text-align-last:center}
+@media(min-width:900px){.nms{grid-template-columns:repeat(5,1fr)}}
+:root:not(.late) .nms button{color:#12302F}
+:root:not(.late) .dys button:not(.on){color:#12302F}.opt .w{color:var(--warn)!important}
+:root .hd .ad{background:var(--pn);font-weight:700}
+select.t{font-family:inherit}
 </style></head><body><div id="bgd"><i></i><i></i><i></i><i></i><i></i><u></u></div><div id="app"></div>
 <script>
 /* 답 읽기·채점·입력판: 서버 코드(질문관리_현재배포.gs)에서 그대로 가져옴 */
@@ -425,7 +437,7 @@ function api(fn, args, ok, bad) {
   send();
 }
 var READ = { apiTeacher: 1, apiTeacherH5: 1, apiTeacherLessons: 1, apiTeacherPdfs: 1 };
-var IC = { arr: '<svg class="a" viewBox="0 0 8 14"><path d="M1 1l6 6-6 6"/></svg>', back: '<svg viewBox="0 0 10 18"><path d="M9 1L1 9l8 8"/></svg>', ck: '<svg viewBox="0 0 13 11"><path d="M1.500 5.800l3.500 3.500 6.500-7.800"/></svg>',
+var IC = { me: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>', cp: '<svg class="cpi" viewBox="0 0 20 20"><path d="M7 7h10v10H7zM13 7V3H3v10h4"/></svg>', arr: '<svg class="a" viewBox="0 0 8 14"><path d="M1 1l6 6-6 6"/></svg>', back: '<svg viewBox="0 0 10 18"><path d="M9 1L1 9l8 8"/></svg>', ck: '<svg viewBox="0 0 13 11"><path d="M1.500 5.800l3.500 3.500 6.500-7.800"/></svg>',
   re: '<svg viewBox="0 0 24 24"><path d="M20 11.500a8 8 0 1 0-2.300 6.200M20 5.500v6h-6"/></svg>', more: '<svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>' };
 var TABS = [['hw', '숙제', 'M5 3h14v18H5zM9 8h6M9 12h6M9 16h3'], ['ex', '시험', 'M4 20V11M10 20V4M16 20v-7M21 20H2'], ['cl', '수업', 'M3 5h18v14H3zM10 9l5 3-5 3z'], ['st', '학생', 'M9 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7zM2.500 20c.4-3.700 3-5.500 6.500-5.500s6.100 1.800 6.500 5.500M16 4.300a3.500 3.500 0 0 1 0 6.500M18 14.800c2 .8 3.200 2.500 3.500 5.200']];
 var SHORT = { '풀었는데 더 좋은 풀이가 궁금해요': '다른 풀이가 궁금해요', '해설을 봐도 이해가 안 돼요': '해설이 이해 안 돼요' };
@@ -515,7 +527,7 @@ function cols(a, b) { return '<div class="cols"><div class="col">' + a + '</div>
 function show(o) {   // o: {t 제목(안쪽 화면), s 작은 글씨, r 오른쪽, b 본문, f 아래, keep}
   var b0 = $('.body'), y = o.keep && b0 ? b0.scrollTop : 0, inner = !!o.t;
   $('#app').innerHTML = (inner ? '<header class="hd"><button class="bk" data-a="back" aria-label="뒤로">' + IC.back + '</button><div><h1>' + esc(o.t) + '</h1>' + (o.s ? '<div class="s">' + o.s + '</div>' : '') + '</div>' + (o.r || '') + '</header>'
-    : '<header class="top">' + '<button class="ic' + (A.load ? ' go' : '') + '" data-a="fresh" aria-label="새로고침">' + IC.re + '</button>' + cnHead() + '<button class="ic" data-a="sub" data-v="menu" aria-label="메뉴">' + IC.more + '</button></header>') +
+    : '<header class="top">' + '<button class="ic' + (A.load ? ' go' : '') + '" data-a="fresh" aria-label="새로고침">' + IC.re + '</button>' + cnHead() + '<button class="ic" data-a="sub" data-v="menu" aria-label="설정">' + IC.me + '</button></header>') +
     (A.off ? '<div class="note"><span>인터넷이 끊겨 저장된 내용을 보여 드려요</span>' + mini('fresh', '다시') + '</div>' : '') +
     '<main class="body">' + o.b + '</main><div class="foot">' + (o.f || '') + '</div>' +
     (inner && o.nonav ? '' : '<nav class="nav">' + TABS.map(function (t) { return '<button data-a="tab" data-v="' + t[0] + '" class="' + (A.tab === t[0] ? 'on' : '') + '"' + (A.tab === t[0] ? ' aria-current="page"' : '') + '><svg viewBox="0 0 24 24"><path d="' + t[2] + '"/></svg>' + t[1] + '</button>'; }).join('') + '</nav>');
@@ -529,7 +541,7 @@ function spin() { var e = $('.ic[data-a=fresh]'); if (e) e.classList.toggle('go'
 function render(keep) {
   if (!KEY) return vKey();
   if (!D()) return show({ b: A.err ? '<div class="mid"><p>' + esc(A.err) + '</p>' + mini('fresh', '다시 연결하기', undefined, 'on') + '</div>' : wait() });
-  var V = { menu: vMenu, rounds: vRounds, round: vRound, hwst: vHwSt, hwform: vHwForm, tests: vTests, test: vTest, exstu: vExStu, exform: vExForm, add: vAdd, who: vWho }[A.sub] || { hw: vHw, ex: vEx, cl: vCl, st: vSt }[A.tab];
+  var V = { menu: vMenu, rounds: vRounds, round: vRound, hwst: vHwSt, hwform: vHwForm, tests: vTests, test: vTest, exstu: vExStu, exform: vExForm, add: vAdd, who: vWho, roster: vRoster, clsm: vClsM }[A.sub] || { hw: vHw, ex: vEx, cl: vCl, st: vSt }[A.tab];
   V(!!keep);
 }
 /** 글을 쓰는 중에는 새 정보가 와도 화면을 다시 그리지 않음 */
@@ -1017,14 +1029,38 @@ function vWho(keep) {
 /** 서버의 안내 문구가 예전 앱 이름이면 지금 앱에 맞게 바꿔 보냄 */
 function kPin() { var d = D(); return ['🌙 [' + d.cls.name + '] 앱 안내', '👉 ' + d.appLink, '', '설치 후 반, 이름, 비밀번호 입력', '', '📝 숙제: 질문할 번호를 골라 제출', '✏️ 시험: 바로 채점, 반 순위 확인', '🎬 수업: 수업 영상과 자료 보기', '', '숙제는 질문이 없어도 제출해 주세요.', '수업 30분 전까지 내면 좋아요.', '수업 당일까지 수정할 수 있어요.'].join('\n'); }
 function kHw() { var d = D(), r = d.round; if (!r) return ''; return ['📝 [' + d.cls.name + '] 숙제', '👉 ' + d.appOpen, ''].concat(r.due ? [md(r.due) + '까지'] : []).concat(r.parts.map(function (p) { return '· ' + p.label + ' ' + (p.rt || p.from + '~' + p.to) + '번'; }), ['', '질문할 번호를 골라 제출해 주세요.', '질문이 없어도 제출해 주세요.', '', '🌙 앱 아이콘으로 열어도 돼요.']).join('\n'); }
+/* ── 설정: 학생 관리, 반 관리, 안내 문구, 화면 ── */
+function setRow(a, v, t, sm, r) { return '<button class="row" data-a="' + a + '" data-v="' + v + '"><span>' + t + (sm ? '<small>' + sm + '</small>' : '') + '</span><span class="r">' + (r || '') + IC.arr + '</span></button>'; }
 function vMenu(keep) {
-  var d = D();
-  show({ t: '메뉴', s: esc(cname()), keep: keep, b: cols((INST ? P('<button class="row" data-a="inst"><span>앱 설치하기<small>이 기기에 앱으로 설치해요</small></span>' + IC.arr + '</button>', 'l') : '') + P('<button class="row" data-a="peekPick"><span>학생 화면으로 체험<small>학생을 고르면 지금 화면이 그대로 열려요. 저장되지 않아요</small></span>' + IC.arr + '</button>', 'l') +
-    P('<h2>처음 안내 문구</h2><div class="s" style="margin:3px 0 12px">단체방 공지나 새 학생에게 보내세요</div><div class="ta">' + esc(kPin()) + '</div><div class="bs"><button class="b p1" data-a="copyPin">복사</button></div>'),
-    P('<div class="row"><span>설치 주소<small>' + esc(d.appLink) + '</small></span>' + mini('copyT', '복사', d.appLink) + '</div><div class="row"><span>앱 바로 열기 주소<small>' + esc(d.appOpen) + '</small></span>' + mini('copyT', '복사', d.appOpen) + '</div>', 'l') +
-    '<h2 style="margin:22px 14px 0">화면 밝기</h2><div class="duo" style="margin:10px 0 0">' + [['', '시간 따라'], ['d', '늘 밝게'], ['n', '늘 어둡게']].map(function (x) { return '<button data-a="sky" data-v="' + x[0] + '" class="' + ((get('mt_sky') || '') === x[0] ? 'on' : '') + '">' + x[1] + '</button>'; }).join('') + '</div>' +
-    P('<div class="s">학생 추가와 퇴원, 새 반은 구글 시트에서 바꿔요. 바꾼 뒤 새로고침을 누르면 바로 반영돼요</div>') + '<p class="s" style="text-align:center;margin-top:18px">12월 31일 14:30 업데이트</p>') });
+  show({ t: '설정', keep: keep, b: cols(
+    P(setRow('sub', 'roster', '학생 관리', '입반, 퇴원, 이름 수정, 반 옮기기') + setRow('sub', 'clsm', '반 관리', '수업 요일과 시간'), 'l') +
+    '<h3 class="sh">학생에게 보내기</h3>' + P(setRow('guide', '', '처음 안내 문구') + setRow('links', '', '앱 주소'), 'l'),
+    '<h3 class="sh">화면 밝기</h3><div class="duo" style="margin:0">' + [['', '시간 따라'], ['d', '늘 밝게'], ['n', '늘 어둡게']].map(function (x) { var on = (get('mt_sky') || '') === x[0]; return '<button data-a="sky" data-v="' + x[0] + '" class="' + (on ? 'on' : '') + '" aria-pressed="' + on + '">' + x[1] + '</button>'; }).join('') + '</div>' +
+    P(setRow('peekPick', '', '학생 화면으로 체험') + (INST ? setRow('inst', '', '이 기기에 앱 설치하기') : ''), 'l') +
+    '<p class="s" style="text-align:center;margin-top:18px">1월 1일 23:47 업데이트</p>') });
 }
+/* 명단: 서버 apiTeacherStu가 시트에 저장하고 그 반의 새 정보를 돌려줌 */
+function goneT(w) { var m = String(w || '').match(/^(\d{4}-\d+-\d+)(?: · (.+))?$/), d = m ? m[1].split('-') : 0; return !m ? '퇴원' : +d[1] + '월 ' + +d[2] + '일' + (m[2] ? ', ' + m[2] + ' 반으로 옮김' : ' 퇴원'); }
+function vRoster(keep) {
+  var d = D(), on = d.stats.students, off = d.gone || [], o = A.roOff === A.code, t = '<span>' + esc(cname()) + '</span>';
+  show({ t: '학생 관리', keep: keep, r: mini('stuAdd', '+ 학생 추가', undefined, 'ad'), b:
+    '<div class="fx rc">' + (classes().length > 1 ? '<button class="cn1" data-a="roCls" aria-haspopup="dialog">' + t + '<svg viewBox="0 0 14 8"><path d="M1 1l6 6 6-6"/></svg></button>' : '<div class="cn1">' + t + '</div>') + '<span class="s">' + on.length + '명</span></div>' +
+    (on.length ? '<div class="nms">' + on.map(function (s) { return '<button data-a="stuOne" data-v="' + esc(s.name) + '">' + esc(s.name) + '</button>'; }).join('') + '</div>' : empty('아직 학생이 없어요')) +
+    (off.length ? '<button class="offh" data-a="roOff" aria-expanded="' + o + '">퇴원한 학생 ' + off.length + '명<svg class="dn" viewBox="0 0 14 8"><path d="M1 1l6 6 6-6"/></svg></button>' + (o ? '<div class="rows two">' + off.map(function (x) { return '<div class="row"><span>' + esc(x.name) + '<small>' + esc(goneT(x.when)) + '</small></span>' + mini('stuBack', '다시 입반', x.name) + '</div>'; }).join('') + '</div>' : '') : '') });
+}
+function stuDo(args, say, then) { var c = A.code; write('apiTeacherStu', [c].concat(args), function (r) { if (r.d && r.d.ok) setD(r.d); A.R = {}; A.T = {}; if (r.to) { delete A.at[r.to]; others.no = {}; others(); } save(); render(true); if (say) toast(say); if (then) then(r); }); }
+function vClsM(keep) {
+  show({ t: '반 관리', keep: keep, b: '<div class="rows two">' + classes().map(function (c) { return '<button class="row" data-a="clsT" data-v="' + esc(c.code) + '"><span>' + esc(c.name) + '<small>' + esc(when(c) || '수업 시간을 넣어 주세요') + '</small></span>' + IC.arr + '</button>'; }).join('') + '</div>' });
+}
+var CT = null;
+function ctHtml() {
+  function sel(d, k, v) { var o = ''; var L = []; for (var m = 480; m <= 1410; m += 30) L.push(m); if (L.indexOf(v) < 0) { L.push(v); L.sort(function (a, b) { return a - b; }); } for (var i = 0; i < L.length; i++) { m = L[i]; o += '<option value="' + m + '"' + (m === v ? ' selected' : '') + '>' + hm(m) + '</option>'; } return '<select class="t" data-d="' + d + '" data-k="' + k + '" aria-label="' + (k === 's' ? '시작' : '끝') + '">' + o + '</select>'; }
+  return '<div class="dys">' + '월화수목금토일'.split('').map(function (x) { var d = DAY.indexOf(x), on = !!CT.v[d]; return '<button data-a="ctD" data-v="' + d + '" class="' + (on ? 'on' : '') + '" aria-pressed="' + on + '">' + x + '</button>'; }).join('') + '</div>' +
+    [1, 2, 3, 4, 5, 6, 0].filter(function (d) { return CT.v[d]; }).map(function (d) { return '<div class="tmr"><b>' + DAY.charAt(d) + '요일</b>' + sel(d, 's', CT.v[d].s) + '<span>~</span>' + sel(d, 'e', CT.v[d].e) + '</div>'; }).join('');
+}
+function ctPaint() { if (!A.ask || !CT) return; A.ask.html = '<div id="ct">' + ctHtml() + '</div>'; A.ask.err = ''; }
+document.addEventListener('change', function (e) { var t = e.target; if (CT && t.tagName === 'SELECT' && t.dataset.d && CT.v[t.dataset.d]) { CT.v[t.dataset.d][t.dataset.k] = +t.value; ctPaint(); } });
+document.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing && e.target.id === 'nn') ACT.askYes(); });
 function fracKey(a) { var w = a.foc ? a.foc.p : ''; return '<span class="fi"><i' + (w === 'num' ? ' class="on"' : '') + '></i><u></u><i' + (w === 'den' ? ' class="on"' : '') + '></i></span>'; }
 function copy(t, say) {
   function fb() { var a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(a); a.select(); var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} a.remove(); done(ok); }
@@ -1069,6 +1105,33 @@ function setKey(v) {
 
 /* ── 누르기 ── */
 var ACT = {
+  guide: function () { confirmDo({ t: '처음 안내 문구', s: '단체방이나 새 학생에게 보내세요', html: '<div class="ta" style="margin-top:12px">' + esc(kPin()) + '</div>', yes: '복사', no: '닫기', f: function () { A.ask = null; ask(); copy(kPin()); } }); },
+  links: function () { var d = D(); confirmDo({ t: '앱 주소', html: '<div style="margin-top:8px"><div class="row"><span>설치 주소<small>' + esc(d.appLink) + '</small></span>' + mini('copyT', '복사', d.appLink) + '</div><div class="row"><span>앱 바로 열기 주소<small>' + esc(d.appOpen) + '</small></span>' + mini('copyT', '복사', d.appOpen) + '</div></div>', no: '닫기' }); },
+  roOff: function () { A.roOff = A.roOff === A.code ? '' : A.code; render(true); },
+  stuOne: function (n) { confirmDo({ t: n, s: esc(cname()), html: '<div class="opt"><button class="b" data-a="stuRen" data-v="' + esc(n) + '">이름 수정</button>' + (classes().length > 1 ? '<button class="b" data-a="stuMove" data-v="' + esc(n) + '">반 옮기기</button>' : '') + '<button class="b w" data-a="stuOut" data-v="' + esc(n) + '">퇴원</button></div>', no: '닫기' }); },
+  stuRen: function (n) { confirmDo({ t: '이름 수정', s: '지난 기록도 새 이름으로 함께 바뀌어요. 학생은 새 이름을 골라 다시 로그인해요', html: '<input class="t" id="nn" maxlength="12" style="margin-top:14px" value="' + esc(n) + '" aria-label="이름">', yes: '저장', f: function () {
+    var v = $('#nn').value.replace(/\s+/g, ' ').trim(); if (!v) return $('#nn').focus(); if (v === n) return ACT.askNo();
+    A.ask.html = A.ask.html.replace(/value="[^"]*"/, function () { return 'value="' + esc(v) + '"'; }); stuDo(['ren', n, v], '이름을 바꿨어요'); } }); },
+  stuMove: function (n) { confirmDo({ t: n + ' 학생을 어느 반으로 옮길까요?', s: '비밀번호는 그대로 쓰고, 지난 기록은 ' + esc(cname()) + '에 남아요. 학생은 앱에서 반을 다시 골라요', html: '<div class="opt">' + classes().filter(function (c) { return c.code !== A.code; }).map(function (c) { return '<button class="b" data-a="stuMoveTo" data-v="' + esc(c.code) + '" data-w="' + esc(n) + '">' + esc(c.name) + '</button>'; }).join('') + '</div>' }); },
+  stuMoveTo: function (v, b) { if (A.busy) return; var n = b.dataset.w, t = b.textContent, s = A.ask.s; A.ask.s = '옮기고 있어요'; stuDo(['move', n, v], n + ' 학생을 ' + t + ' 반으로 옮겼어요'); var q = A.ask; if (q) q.s = s; },
+  stuOut: function (n) { confirmDo({ t: n + ' 학생을 퇴원 처리할까요?', s: '학생 앱 명단에서 빠져요. 기록은 남아 있어서 언제든 다시 입반할 수 있어요', yes: '퇴원', f: function () { stuDo(['out', n], n + ' 학생을 퇴원 처리했어요'); } }); },
+  stuBack: function (n) { confirmDo({ t: n + ' 학생을 다시 입반할까요?', s: esc(cname()) + ' 명단에 들어가고, 지난 기록이 이어져요', yes: '다시 입반', f: function () { stuDo(['back', n], n + ' 학생이 다시 들어왔어요'); } }); },
+  stuAdd: function () { confirmDo({ t: '학생 추가', s: esc(cname()), html: '<input class="t" id="nn" style="margin-top:14px" value="" placeholder="이름, 여러 명은 쉼표로" aria-label="이름">', yes: '추가', f: function () {
+    var v = $('#nn').value, L = v.split(/[,\n]+/).map(function (x) { return x.trim(); }).filter(Boolean); if (!L.length) return $('#nn').focus();
+    A.ask.html = A.ask.html.replace(/value="[^"]*"/, function () { return 'value="' + esc(v) + '"'; });
+    stuDo(['add', L], '', function () { confirmDo({ t: L.length > 2 ? L.length + '명을 추가했어요' : L.join(', ') + ' 학생을 추가했어요', s: '안내 문구를 보내면 학생이 앱을 설치하고 비밀번호를 만들어요', yes: '안내 문구 복사', no: '닫기', f: function () { A.ask = null; ask(); copy(kPin()); } }); }); } }); },
+  clsT: function (v) {
+    var c = classes().filter(function (x) { return x.code === v; })[0]; CT = { v: {} }; if (!c) return;
+    slots(c).forEach(function (x) { var y = { s: x.s === null ? 1080 : x.s, e: x.e === null ? 1200 : x.e }; if (CT.v[x.d]) (CT.v[x.d].more = CT.v[x.d].more || []).push(y); else CT.v[x.d] = y; });   // 하루에 두 번이면 첫 시간만 고치고 나머지는 그대로 둠
+    confirmDo({ t: c.name, s: '수업 요일과 시간', html: '<div id="ct">' + ctHtml() + '</div>', yes: '저장', f: function () {
+      var L = []; Object.keys(CT.v).forEach(function (d) { [CT.v[d]].concat(CT.v[d].more || []).forEach(function (x) { L.push({ d: DAY.charAt(d), s: x.s, e: x.e }); }); }); ctPaint();
+      var bad = L.filter(function (x) { return x.s >= x.e; })[0]; if (!L.length || bad) { A.ask.err = bad ? bad.d + '요일의 끝나는 시간이 시작보다 늦어야 해요' : '수업 요일을 골라 주세요'; return ask(); }
+      write('apiTeacherTime', [v, L], function (r) { if (r.d && r.d.ok) setD(r.d); save(); render(true); toast('저장했어요'); });
+    } });
+  },
+  ctD: function (v) { if (CT.v[v]) delete CT.v[v]; else { var k = Object.keys(CT.v)[0]; CT.v[v] = k ? { s: CT.v[k].s, e: CT.v[k].e } : { s: 1080, e: 1200 }; } ctPaint(); ask(); },
+  roCls: function () { A.ask = { t: '반 바꾸기', html: clsList().replace(/data-a="cls"/g, 'data-a="roTo"'), no: '닫기' }; ask(); hold(); },
+  roTo: function (v) { A.ask = null; ask(); if (v === A.code) return; A.code = v; put('t_code', v); A.pinv = ''; A.clAll = 0; A.Lerr = 0; render(); if (Date.now() - (A.at[v] || 0) > 15000) load(); },
   sky: function (v) { put('mt_sky', v); skin(); render(true); },
   tab: function (v) { leave(function () { var same = A.tab === v && !A.sub; A.tab = v; home(); if (!same) A.pinv = ''; render(); pre(); if (v === 'cl') { A.Lerr = 0; if (A.L[A.code]) lessons(); } else if (Date.now() - (A.at[A.code] || 0) > 15000 && !A.load) load(0, true); }); },
   clsPick: function () { A.ask = { t: '반 바꾸기', html: clsList(), no: '닫기' }; ask(); },
